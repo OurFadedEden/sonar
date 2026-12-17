@@ -51,7 +51,7 @@ option,optgroup{background:#242529;color:var(--ink)}#dims,#zoomReset{font:.8125r
 .group,.micro,.fold>label{display:block;margin:0 0 19px;min-width:0}
 .label,.micro,.fold>label,.fold>label>span{font-size:.875rem;color:#dedee2;font-weight:500}
 .label,.micro>span,.fold>label>span{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:0 0 8px}
-.micro{display:block}.micro>.field,.micro>.range{margin-top:7px}.micro span+.range{margin-top:0}
+.micro{display:block}.micro>.field{margin-top:7px}
 .label>span,.micro output,.meter{font:.8125rem 'DM Mono',monospace;color:var(--accent);letter-spacing:-.035em;font-weight:400}
 .label>span:not([id]){display:none}
 .field,.btn,.switchrow button,.mini{background-color:var(--well);border:1px solid #3d3f44;color:var(--ink);border-radius:8px;width:100%;padding:10px 12px;font-size:.905rem;min-width:0;box-shadow:0 1px 2px #0001}
@@ -60,10 +60,6 @@ input.field,textarea.field{font-size:1rem}select.field{padding-right:30px}
 .field:focus{border-color:var(--accent);outline:0}
 .field::placeholder{color:#87898e}input[type=color]{height:40px;padding:4px 6px;cursor:pointer}input[type=file]{padding:7px 9px;font-size:.8125rem}
 input::file-selector-button{background:#303135;color:var(--ink);padding:6px 10px;border:none;border-radius:5px;cursor:pointer;margin-right:10px}
-.range{width:100%;height:20px;margin:0;appearance:none;background:transparent;display:block;cursor:pointer;min-width:0}
-.range::-webkit-slider-runnable-track{border-radius:4px;height:4px;background:linear-gradient(to right,var(--accent) var(--val),#434449 var(--val))}
-.range::-webkit-slider-thumb{appearance:none;background:var(--accent);width:13px;height:13px;border-radius:50%;margin-top:-4.5px;box-shadow:0 1px 4px #0006}
-.range::-moz-range-track{height:4px;background:#4b4c50}.range::-moz-range-thumb{background:var(--accent);border:0}
 input{accent-color:var(--accent)}.row,.btnrow,.moods,.typerow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0}
 .btnrow{gap:8px}.btnrow .btn{padding:9px 5px;font-size:.84rem}.btn.primary{color:#251d17;background:var(--accent)}
 .row>*{min-width:0}.row>.group{margin-bottom:18px}
@@ -83,7 +79,7 @@ textarea.field{display:block;line-height:1.75;padding:13px 15px;border-radius:0 
 .speakers .mini{margin-left:auto;width:auto;background:none;border:0;color:var(--accent);padding-right:4px}
 .switchrow{display:flex;gap:6px;flex-wrap:wrap}.switchrow button{flex:1 0 auto;color:#c7c7ca;font-size:.875rem;padding:8px 10px}
 .switchrow button.active{background:var(--shade);border-color:color-mix(in srgb,var(--accent) 65%,transparent);color:var(--accent)}
-#ratioBtns,#overlayBtns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#overlayBtns{display:grid}
 #overlayBtns{grid-template-columns:1fr 1fr}.typerow{grid-template-columns:1fr 1.3fr 1fr;align-items:center;gap:8px}.typerow b{font-size:.85rem}.typerow .micro{font-size:.8rem}.typerow .micro>span{font-size:.8rem}.typerow select{font-size:.8125rem;padding-left:7px}
 details{border-top:1px solid var(--line)}
 summary{display:flex;align-items:center;justify-content:space-between;min-height:50px;font-size:.92rem;color:#e6e4e0;cursor:pointer;font-weight:550;list-style:none}
@@ -111,7 +107,7 @@ dialog[open]{display:flex;flex-direction:column}h2{font-size:1rem;font-weight:60
 #gallery img.large{max-width:none;max-height:none;cursor:zoom-out}
 #gallery figcaption{padding:9px;font-size:.9rem;color:var(--muted)}
 #modalFoot{gap:9px;padding:12px 18px;justify-content:center;flex-wrap:wrap}#modalFoot:empty{display:none}#modalFoot p{font-size:.86rem;color:var(--muted)}#modalFoot .btn{width:auto}
-.editing .app{display:block}.editing .stage,.editing .tabs,.editing #sec-text>:not(.maincopy,.bodyactions,.speakers){display:none}
+.editing .app{display:block}.editing .stage,.editing .tabs,.editing #sec-text>:not(.maincopy,.bodyactions,.speakers,#speech){display:none}
 .editing #panel{height:100%;max-width:900px;margin:auto}.editing textarea.field{height:calc(100dvh - 330px);resize:none}
 @media(max-width:1050px){.actions #saveQuick span{display:none}#top{padding:0 16px}.controls,.statusbar{padding-left:14px;padding-right:14px}#pairs button{padding:4px 17px}h1{font-size:1.6rem}.brand{gap:8px}}
 @media(max-width:800px){
@@ -136,7 +132,7 @@ textarea.field{height:185px}.bodyactions{margin-top:-13px}.group,.micro{margin-b
 @media(max-width:480px){#saveQuick{display:none}.actions button{padding:3px 8px}#pairs button{padding:4px 10px}.tabs button{font-size:.85rem}#openExport{min-width:22px}#downloadQuick{padding:7px 9px}#dims{font-size:.72rem}#top{padding:0 9px}}
 @media(max-width:380px){#pairs button{padding:4px 8px}.actions button{padding:3px 7px}.ico{width:16px;height:16px}.tabs .ico,#downloadQuick .ico,#compare .ico{display:none}#dims{font-size:.69rem}.section{padding-left:12px;padding-right:12px}.btnrow .btn,.switchrow button{font-size:.81rem}.speakers button{padding:4px 6px}}
 @media(max-height:540px) and (max-width:800px){.app{--preview:26dvh}.statusbar,#grip{display:none}.controls{height:30px}.tabs button{min-height:39px}.app{grid-template-rows:min(var(--preview),40dvh) minmax(0,1fr)}}
-.switchrow button{width:auto}.switchrow#ratioBtns button,.switchrow#overlayBtns button{padding:8px 5px}
+.switchrow button{width:auto}.switchrow#overlayBtns button{padding:8px 5px}
 #bgMsg{margin-top:11px}.section select, .fold select{max-width:100%}#modalFoot .btn{min-height:38px}
 .footable{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 @media(max-width:420px){#dims{font-size:.71rem}.selectwrap{padding:0}.selectwrap select{width:60px}.actions button{min-width:31px;padding-inline:4px}.typerow{grid-template-columns:.8fr 1.4fr 1fr}.typerow select{font-size:.78rem}.typerow .micro>span{font-size:.75rem}#gallery{padding:7px}.tabs button{font-size:.84rem}.btnrow{gap:4px}#presetList button{padding:2px;font-size:.76rem}.typerow b .micro{margin-bottom:0}.typerow b .micro select{font-size:.73rem;padding-left:4px;padding-right:19px}}
@@ -147,7 +143,7 @@ textarea.field{height:185px}.bodyactions{margin-top:-13px}.group,.micro{margin-b
 .pos button{border:1px solid transparent;min-height:29px;min-width:33px;padding:4px 7px;border-radius:5px;color:#a7aaae}
 .pos .ico{width:16px;height:16px;stroke-width:1.75}
 .pos button[aria-pressed=true]{color:var(--accent);border-color:#ffffff24;background:var(--shade)}
-.quicktext{padding:15px 0 0;border-top:1px solid var(--line)}
+
 .maincopy{margin-top:19px}
 .speakers{margin-bottom:16px}
 @media(max-width:800px){.aligned{margin-bottom:9px}.pos button{min-height:32px;min-width:38px}.aligned .label{margin-bottom:4px}.maincopy{margin-top:12px}.section{padding-top:10px}}
@@ -161,11 +157,69 @@ textarea.field{height:185px}.bodyactions{margin-top:-13px}.group,.micro{margin-b
  .stage.wideImage .statusbar{top:50%;bottom:auto;transform:translateY(-50%)}
  .stage:has(.pagebar:not([hidden])) .viewer{margin-bottom:40px}
 }
-.titleTools{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:18px;align-items:center;margin:0 0 13px}
-.titleTools .group,.titleTools .label{margin:0}
-.titleTools select.field{min-height:39px;font-size:.875rem;padding:8px 26px 8px 10px}
-.titleNote{font-size:.8125rem;color:#bbbcc1;line-height:1.55;margin:-7px 0 10px}
-@media(max-width:380px){.titleTools{gap:12px;grid-template-columns:minmax(0,1fr) 113px}}
+/* Numeric inputs share a label and one pair of adjustment buttons. */
+.numberRow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 15px;min-width:0}
+.numberTitle,.wrapSelect>span{font-size:.875rem;color:var(--ink);display:flex;align-items:center;gap:5px;line-height:1.5;cursor:text;word-break:keep-all;flex-wrap:wrap}
+.numberTitle small{font-size:.76rem;line-height:1;font-weight:400;color:#a3a5ab}
+.stepper{display:grid;grid-template-columns:38px minmax(44px,1fr) 38px;align-items:center;width:152px;flex:none;background:var(--well);border:1px solid #414348;border-radius:9px;overflow:hidden;min-height:40px}
+.stepper button{display:flex;align-items:center;justify-content:center;padding:0;font:400 1.19rem/1 system-ui;min-height:38px;background:#ffffff05;color:var(--accent);border-radius:0;-webkit-touch-callout:none;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.stepper button:focus-visible{outline-offset:-3px}
+.stepper button:hover{background:var(--shade)}
+.stepper button:active{background:#ffffff21}
+.stepper:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px var(--shade)}
+.stepValue{display:block;appearance:textfield;-moz-appearance:textfield;color:var(--ink);min-width:0;width:100%;text-align:center;outline:none!important;font:400 1rem/1.35 'DM Mono',monospace;letter-spacing:-.04em;font-variant-numeric:tabular-nums;background:none;border:0;padding:5px 0;min-height:35px}
+.stepValue::-webkit-inner-spin-button,.stepValue::-webkit-outer-spin-button{appearance:none;-webkit-appearance:none;margin:0}
+.stepValue:invalid:focus{color:#ffbf9d}
+.titleTools{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end;margin-bottom:13px}
+.row>.numberRow,.titleTools>.numberRow,.wrapSelect{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:6px;min-width:0}
+.row:has(.numberRow){align-items:start}
+.row>.numberRow .stepper,.titleTools .stepper{width:100%}
+.titleTools .numberRow{margin:0}
+.wrapSelect .field,.numberRow+.field{height:40px;font-size:.9rem;padding-block:6px}
+.titleNote{font-size:.8125rem;line-height:1.6;color:var(--muted);margin:-6px 0 9px;word-break:keep-all}
+#bodyAlignBtns,.verticalGroup .switchrow,#backgroundModes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#bodyAlignBtns{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.24fr)}
+#backgroundModes{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:14px}
+#bodyAlignBtns button,.verticalGroup button,#backgroundModes button{padding-inline:3px}
+#bodyAlignBtns button{flex-direction:column;gap:5px;min-height:60px;line-height:1.45;font-size:.875rem}
+#bodyAlignBtns button:before{display:block;content:'';width:17px;height:11px;background:linear-gradient(currentColor 0 0) left top/100% 1.4px no-repeat,linear-gradient(currentColor 0 0) var(--origin,left) center/var(--short,66%) 1.4px no-repeat,linear-gradient(currentColor 0 0) left bottom/100% 1.4px no-repeat}
+#bodyAlignBtns [data-bodyalign=center]{--origin:center}
+#bodyAlignBtns [data-bodyalign=right]{--origin:right}
+#bodyAlignBtns [data-bodyalign=justify]{--short:100%}
+#justifyTip{margin-bottom:0}
+.verticalGroup,.alignmentGroup,.headerModes{margin-bottom:16px}
+.headerModes .switchrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.headerModes .switchrow button{flex-direction:column;gap:7px;font-size:.875rem;min-height:74px;line-height:1.4}
+.headerModes svg{width:35px;height:27px;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;fill:none}
+.headerModes svg rect{opacity:.65}
+#landOptions{display:flex;align-items:center;gap:5px;color:var(--secondary);font-size:.8rem;font-weight:400;cursor:pointer}
+#autoLayout{margin:0;width:15px;height:15px}
+#landOptions:has(:checked){color:var(--accent)}
+#sec-text>.aligned:first-child{margin-bottom:10px}
+#sec-text>.aligned+.aligned{margin-top:2px}
+#sec-text .maincopy{margin-top:11px}
+#sec-text details+.maincopy{border-top:1px solid var(--line);margin-top:0;padding-top:14px}
+.speechOptions{border-left:2px solid var(--accent);padding:2px 0 4px 14px;margin-bottom:17px}
+.speechOptions>.hint{margin:0 0 16px}
+#speechToggle:after{content:'';display:inline-block;width:6px;height:6px;border-bottom:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);vertical-align:3px;margin-left:8px}
+#speechToggle[aria-expanded=true]:after{transform:rotate(225deg);vertical-align:0}
+#speechToggle{max-width:none}
+.specialArt{padding-block:16px 0;border-top:1px solid var(--line)}
+.specialArt>.numberRow{margin:0 0 16px}
+#themeSelector,#paletteTools,.extraTools{margin-top:14px}
+#paletteTools .row{margin-bottom:13px}
+#bgReset{align-self:center;margin:10px 0 0}
+#logoClear,#stillClear,#stampClear{margin:9px 0 15px}
+#sec-photo .stepper,#sec-export .stepper{min-width:0}
+#sec-photo .numberRow:has(+.row){margin-bottom:15px}
+#sec-photo .numberRow{margin-bottom:15px}
+#photoInput .drop{margin-top:2px}
+#photoInput,#paletteTools{margin-bottom:14px}
+#sec-style .fold .row .numberRow{margin-bottom:16px}
+#sec-text .fold .numberRow{margin-bottom:16px}
+.stepper button:disabled{opacity:.34}
+@media(max-width:420px){.stepper{width:141px;grid-template-columns:36px minmax(40px,1fr) 36px}.titleTools,.row{gap:10px}.numberTitle{gap:4px;font-size:.85rem}.stepper button{min-height:38px}.speechOptions{padding-left:10px}.headerModes,.verticalGroup,.alignmentGroup{margin-bottom:14px}}
+@media(max-width:348px){.stepper{width:128px;grid-template-columns:32px minmax(34px,1fr) 32px}.wrapSelect .field{font-size:.83rem}.numberTitle,.wrapSelect>span{font-size:.81rem}#bodyAlignBtns button{font-size:.8rem}}
 </style></head><body>
 <header id="top">
  <div class="brand"><svg width="36" height="36" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"><path d="M5 24a16 16 0 0 1 29-12M9 32a16 16 0 0 0 27-9M2 29c10-4 20 1 38-12M7 26c7 0 11-1 16-3a8 8 0 0 0-16 3Z"/><path d="M27 5q0 11-8 12 8 0 8 10 0-10 9-10-9-1-9-12" fill="currentColor" stroke="none" transform="translate(0 -3) scale(1 .93)"/></svg><h1>Excerpt Studio</h1></div>
@@ -189,15 +243,20 @@ textarea.field{height:185px}.bodyactions{margin-top:-13px}.group,.micro{margin-b
   <button id="grip" aria-label="미리보기 높이 조절"></button>
  </section>
  <aside id="panel"><nav class="tabs" aria-label="편집 메뉴"><button data-tab="text" class="active" data-icon="type">문구</button><button data-tab="style" data-icon="tune">디자인</button><button data-tab="photo" data-icon="image">배경·사진</button><button data-tab="export" data-icon="tray">저장</button></nav>
-  <div id="scroll"><section class="section" id="sec-text"><div class="aligned"><div class="label">제목<div class="pos"><button data-position="align" data-at="left" aria-label="제목 왼쪽 정렬" title="제목 왼쪽 정렬"><svg class="ico" viewBox="0 0 24 24"><path d="M3 5h18M3 10h12M3 15h18M3 20h12" /></svg></button><button data-position="align" data-at="center" aria-label="제목 가운데 정렬" title="제목 가운데 정렬"><svg class="ico" viewBox="0 0 24 24"><path d="M3 5h18M6 10h12M3 15h18M6 20h12" /></svg></button><button data-position="align" data-at="right" aria-label="제목 오른쪽 정렬" title="제목 오른쪽 정렬"><svg class="ico" viewBox="0 0 24 24"><path d="M3 5h18M9 10h12M3 15h18M9 20h12" /></svg></button></div></div><input class="field" id="titleIn" value="" placeholder="발췌 제목"></div><div class="titleTools"><div class="group"><div class="label">제목 크기 <span id="titleSizeVal">24px</span></div><input class="range" type="range" id="titleSize" min="12" max="112" value="26"></div><select aria-label="제목 줄바꿈" class="field" id="titleWrap"><option value="auto">자동 줄바꿈</option><option value="one">한 줄</option><option value="two">두 줄</option></select></div><p class="titleNote" id="titleNote" hidden></p><div class="aligned"><div class="label">부제<div class="pos"><button data-position="subalign" data-at="left" aria-label="부제 왼쪽 정렬" title="부제 왼쪽 정렬"><svg class="ico" viewBox="0 0 24 24"><path d="M3 5h18M3 10h12M3 15h18M3 20h12" /></svg></button><button data-position="subalign" data-at="center" aria-label="부제 가운데 정렬" title="부제 가운데 정렬"><svg class="ico" viewBox="0 0 24 24"><path d="M3 5h18M6 10h12M3 15h18M6 20h12" /></svg></button><button data-position="subalign" data-at="right" aria-label="부제 오른쪽 정렬" title="부제 오른쪽 정렬"><svg class="ico" viewBox="0 0 24 24"><path d="M3 5h18M9 10h12M3 15h18M9 20h12" /></svg></button></div></div><input class="field" id="subIn" value="" placeholder="작품명 / 회차 / 부제"></div><div class="group maincopy"><div class="label">본문<p class="hint" id="cnt"></p></div><div class="mdbar"><button data-md="**" title="굵게" data-icon="bold" aria-label="굵게"></button><button data-md="*" title="기울임" data-icon="italic" aria-label="기울임"></button><button data-md="__" title="밑줄" data-icon="underline" aria-label="밑줄"></button><button data-md="==" title="형광펜" data-icon="pen" aria-label="형광펜"></button><button data-md="~~" title="취소선" data-icon="strike" aria-label="취소선"></button><button data-pre="# " title="제목" data-icon="heading" aria-label="제목"></button><button data-pre="&gt; " title="인용" data-icon="quote" aria-label="인용"></button><button data-pre="- " title="목록" data-icon="list" aria-label="목록"></button></div><textarea class="field" id="bodyIn" rows="7" placeholder="이미지에 담을 발췌문을 입력하세요."></textarea></div><div class="bodyactions"><button id="clearText">비우기</button><button id="tidyText">공백 정리</button><button id="wideEditor" data-icon="expand">넓게 쓰기</button></div>
- <div class="speakers"><button id="person1"></button><button id="person2"></button><button class="mini" data-jump="speech">대사 설정</button></div><div class="aligned"><div class="label">하단 서명<div class="pos"><button data-position="signalign" data-at="left" aria-label="하단 서명 왼쪽 정렬" title="하단 서명 왼쪽 정렬"><svg class="ico" viewBox="0 0 24 24"><path d="M3 5h18M3 10h12M3 15h18M3 20h12" /></svg></button><button data-position="signalign" data-at="center" aria-label="하단 서명 가운데 정렬" title="하단 서명 가운데 정렬"><svg class="ico" viewBox="0 0 24 24"><path d="M3 5h18M6 10h12M3 15h18M6 20h12" /></svg></button><button data-position="signalign" data-at="right" aria-label="하단 서명 오른쪽 정렬" title="하단 서명 오른쪽 정렬"><svg class="ico" viewBox="0 0 24 24"><path d="M3 5h18M9 10h12M3 15h18M9 20h12" /></svg></button></div></div><input class="field" id="signIn" value="" placeholder="서명 또는 계정명 · 비우면 숨김"></div><details ><summary>제목·부제 설정</summary><div class="fold"><div class="group"><div class="label">제목 글꼴</div><select class="field" id="titleFontIn"><option value="'Noto Serif KR',serif">기본 명조 · Noto Serif KR</option><option value="system-ui,sans-serif">기본 고딕 · 기기 글꼴</option><option value="'Nanum Myeongjo',serif">나눔명조</option><option value="'Song Myung',serif">송명조</option><option value="'Noto Sans KR',sans-serif">Noto Sans KR</option><option value="'Do Hyeon',sans-serif">도현체</option><option value="'Jua',sans-serif">주아체</option><option value="'Black Han Sans',sans-serif">검은고딕</option><option value="'Nanum Gothic Coding',monospace">나눔고딕코딩</option><option value="'Silkscreen', 'Nanum Gothic Coding', monospace">Silkscreen 도트</option></select></div><div class="row"><div class="group"><div class="label">부제 크기 <span id="subSizeVal">10px</span></div><input class="range" type="range" id="subSize" min="7" max="34" step=".5" value="10"></div><label class="micro">제목과 부제 간격<input class="range" aria-label="제목과 부제 간격" id="subGap" type="range" min="0" max="40" step="1"></label></div><div class="group"><div class="label">제목 세로 위치 <span id="titleGapVal">22px</span></div><input class="range" type="range" id="titleGapIn" min="0" max="42" value="8"></div></div></details><div class="quicktext"><div class="row"><div class="group"><div class="label">본문 크기 <span id="bodySizeVal">13px</span></div><input class="range" type="range" id="bodySize" min="8" max="50" step=".5" value="20"></div><div class="group"><div class="label">행간 <span id="lineVal">2.0</span></div><input class="range" type="range" id="lineHeight" min="1.3" max="2.5" step=".1" value="1.5"></div></div><div class="group"><div class="label">본문 정렬</div><div class="switchrow" id="bodyAlignBtns"><button class="active" data-bodyalign="left">왼쪽</button><button data-bodyalign="center">가운데</button><button data-bodyalign="right">오른쪽</button><button data-bodyalign="justify">양쪽</button></div></div></div><details ><summary>서명 글꼴 · 크기 · 색상</summary><div class="fold"><div class="group"><div class="switchrow"><button data-signface="mono">고딕</button><button data-signface="serif">명조</button><button data-signface="ink">기울임</button></div></div><div class="row"><label class="micro">서명 크기<input class="range" aria-label="서명 크기" id="signPx" type="range" min="7" max="38" step="1"></label><label class="micro">하단 서명 색<input type="color" class="field" id="signColor" aria-label="하단 서명 색"></label></div></div></details><details ><summary>날짜·기록 번호</summary><div class="fold"><div class="row"><div class="group"><div class="label">날짜</div><input class="field" id="dateIn" value="" placeholder="날짜"></div><div class="group"><div class="label">기록 번호</div><input class="field" id="pageIn" value="" placeholder="LOG 025"></div></div><div class="group"><div class="label">날짜·기록 번호 크기 <span id="smallSizeVal">9px</span></div><input class="range" type="range" id="smallSize" min="6" max="18" step=".5" value="9"></div></div></details><details ><summary>서식 사용법</summary><div class="fold"><p class="hint">본문에서 원하는 부분을 선택하고 위쪽 서식 버튼을 누르세요. 같은 버튼을 한 번 더 누르면 서식이 풀려요.</p><p class="hint">**굵게**　*기울임*　__밑줄__　==형광펜==　~~취소선~~　`코드`</p><p class="hint">따옴표로 감싸거나 ‘이름 | 대사’로 쓰면 대사로 꾸며져요. 줄 앞에서 #은 제목, &gt;는 인용, -는 목록, ---는 구분선이에요.</p></div></details></section><section class="section" id="sec-style" hidden><div class="group"><div class="label">배경 선택</div><div class="moods"><button class="theme" data-theme="sonar"><canvas width="280" height="114"></canvas><span></span></button><button class="theme" data-theme="depth"><canvas width="280" height="114"></canvas><span></span></button><button class="theme" data-theme="gold"><canvas width="280" height="114"></canvas><span></span></button><button class="theme" data-theme="ice"><canvas width="280" height="114"></canvas><span></span></button><button class="theme" data-theme="nocturne"><canvas width="280" height="114"></canvas><span></span></button><button class="theme" data-theme="aqua"><canvas width="280" height="114"></canvas><span></span></button></div></div><div class="onlyJ"><label class="micro">수중 빛의 세기 (%)<input class="range" aria-label="수중 빛의 세기 (%)" id="beamPower" type="range" min="0" max="100" step="1"></label></div><div class="onlyE"><div class="group"><div class="label">초롱꽃 위치</div><div class="switchrow"><button data-flowerside="left">왼쪽</button><button data-flowerside="right">오른쪽</button><button data-flowerside="both">양쪽</button><button data-flowerside="none">숨김</button></div></div><div class="row"><label class="micro">초롱꽃 크기<input class="range" aria-label="초롱꽃 크기" id="flowerSize" type="range" min="20" max="110" step="1"></label><label class="micro">테두리 여백<input class="range" aria-label="테두리 여백" id="flowerInset" type="range" min="12" max="86" step="1"></label></div></div><div class="group" id="landOptions" hidden><div class="label">가로형 배치</div><div class="switchrow"><button data-landscape="auto">자동</button><button data-landscape="split">좌우</button><button data-landscape="stack">상하</button></div></div><div class="group"><div class="label">본문 배치</div><div class="switchrow"><button data-layout="poem">가운데</button><button data-layout="prose">왼쪽</button><button data-layout="full">긴 글</button></div></div><details ><summary>본문 글꼴과 간격</summary><div class="fold"><div class="group"><div class="label">본문 글꼴</div><select class="field" id="fontIn">
+  <div id="scroll"><section class="section" id="sec-text"><div class="aligned"><div class="label">제목<div class="pos"><button data-position="align" data-at="left" aria-label="제목 왼쪽 정렬" title="제목 왼쪽 정렬"><svg class="ico" viewbox="0 0 24 24"><path d="M3 5h18M3 10h12M3 15h18M3 20h12"></path></svg></button><button data-position="align" data-at="center" aria-label="제목 가운데 정렬" title="제목 가운데 정렬"><svg class="ico" viewbox="0 0 24 24"><path d="M3 5h18M6 10h12M3 15h18M6 20h12"></path></svg></button><button data-position="align" data-at="right" aria-label="제목 오른쪽 정렬" title="제목 오른쪽 정렬"><svg class="ico" viewbox="0 0 24 24"><path d="M3 5h18M9 10h12M3 15h18M9 20h12"></path></svg></button></div></div><input class="field" id="titleIn" value="" placeholder="발췌 제목"></div><div class="titleTools"><div class="numberRow" data-for="titleSize"><label class="numberTitle" for="titleSize">제목 크기<small>px</small></label><div class="stepper"><button type="button" aria-label="제목 크기 줄이기" data-step="-1">−</button><input id="titleSize" type="number" class="stepValue" aria-label="제목 크기" min="12" max="112" step="1" inputmode="numeric" data-scale="1" value="26" autocomplete="off"><button type="button" aria-label="제목 크기 늘리기" data-step="1">+</button></div></div><label class="wrapSelect"><span>제목 줄바꿈</span><select aria-label="제목 줄바꿈" class="field" id="titleWrap"><option value="auto">자동 줄바꿈</option><option value="one">한 줄</option><option value="two">두 줄</option></select></label></div><p class="titleNote" id="titleNote" hidden></p><div class="aligned"><div class="label">부제<div class="pos"><button data-position="subalign" data-at="left" aria-label="부제 왼쪽 정렬" title="부제 왼쪽 정렬"><svg class="ico" viewbox="0 0 24 24"><path d="M3 5h18M3 10h12M3 15h18M3 20h12"></path></svg></button><button data-position="subalign" data-at="center" aria-label="부제 가운데 정렬" title="부제 가운데 정렬"><svg class="ico" viewbox="0 0 24 24"><path d="M3 5h18M6 10h12M3 15h18M6 20h12"></path></svg></button><button data-position="subalign" data-at="right" aria-label="부제 오른쪽 정렬" title="부제 오른쪽 정렬"><svg class="ico" viewbox="0 0 24 24"><path d="M3 5h18M9 10h12M3 15h18M9 20h12"></path></svg></button></div></div><input class="field" id="subIn" value="" placeholder="작품명 / 회차 / 부제"></div><details><summary>제목·부제 설정</summary><div class="fold"><div class="group"><div class="label">제목 글꼴</div><select class="field" id="titleFontIn"><option value="'Noto Serif KR',serif">기본 명조 · Noto Serif KR</option><option value="system-ui,sans-serif">기본 고딕 · 기기 글꼴</option><option value="'Nanum Myeongjo',serif">나눔명조</option><option value="'Song Myung',serif">송명조</option><option value="'Noto Sans KR',sans-serif">Noto Sans KR</option><option value="'Do Hyeon',sans-serif">도현체</option><option value="'Jua',sans-serif">주아체</option><option value="'Black Han Sans',sans-serif">검은고딕</option><option value="'Nanum Gothic Coding',monospace">나눔고딕코딩</option><option value="'Silkscreen', 'Nanum Gothic Coding', monospace">Silkscreen 도트</option></select></div><div class="row"><div class="numberRow" data-for="subSize"><label class="numberTitle" for="subSize">부제 크기<small>px</small></label><div class="stepper"><button type="button" aria-label="부제 크기 줄이기" data-step="-1">−</button><input id="subSize" type="number" class="stepValue" aria-label="부제 크기" min="7" max="34" step="0.5" inputmode="decimal" data-scale="1" value="10" autocomplete="off"><button type="button" aria-label="부제 크기 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="subGap"><label class="numberTitle" for="subGap">제목과 부제 간격<small>px</small></label><div class="stepper"><button type="button" aria-label="제목과 부제 간격 줄이기" data-step="-1">−</button><input id="subGap" type="number" class="stepValue" aria-label="제목과 부제 간격" min="0" max="40" step="1" inputmode="numeric" data-scale="1" value="0" autocomplete="off"><button type="button" aria-label="제목과 부제 간격 늘리기" data-step="1">+</button></div></div></div><div class="numberRow" data-for="titleGapIn"><label class="numberTitle" for="titleGapIn">제목 세로 위치<small>px</small></label><div class="stepper"><button type="button" aria-label="제목 세로 위치 줄이기" data-step="-1">−</button><input id="titleGapIn" type="number" class="stepValue" aria-label="제목 세로 위치" min="0" max="42" step="1" inputmode="numeric" data-scale="1" value="8" autocomplete="off"><button type="button" aria-label="제목 세로 위치 늘리기" data-step="1">+</button></div></div></div></details><div class="group maincopy"><div class="label">본문<p class="hint" id="cnt"></p></div><div class="mdbar"><button data-md="**" title="굵게" data-icon="bold" aria-label="굵게"></button><button data-md="*" title="기울임" data-icon="italic" aria-label="기울임"></button><button data-md="__" title="밑줄" data-icon="underline" aria-label="밑줄"></button><button data-md="==" title="형광펜" data-icon="pen" aria-label="형광펜"></button><button data-md="~~" title="취소선" data-icon="strike" aria-label="취소선"></button><button data-pre="# " title="제목" data-icon="heading" aria-label="제목"></button><button data-pre="&gt; " title="인용" data-icon="quote" aria-label="인용"></button><button data-pre="- " title="목록" data-icon="list" aria-label="목록"></button></div><textarea class="field" id="bodyIn" rows="7" placeholder="이미지에 담을 발췌문을 입력하세요."></textarea></div><div class="bodyactions"><button id="clearText">비우기</button><button id="tidyText">공백 정리</button><button id="wideEditor" data-icon="expand">넓게 쓰기</button></div>
+ <div class="speakers"><button id="person1"></button><button id="person2"></button><button class="mini" id="speechToggle" aria-expanded="false" aria-controls="speech">대사 설정</button></div><div id="speech" class="speechOptions" hidden><p class="hint onlyJ">따옴표 안에서 엔터를 눌러도 한 대사로 이어져요. 빈 줄은 대사를 나눠요.</p><p class="hint onlyE">‘이름 | 대사’로 입력하세요. 연달아 쓴 같은 이름은 한 번만 표시해요. 빈 줄을 넣으면 다시 표시해요.</p><div class="group"><div class="label">대사 꾸밈</div><div class="switchrow" id="dialogueBtns"><button class="active" data-dialogue="bar">세로선</button><button data-dialogue="quote">인용 박스</button><button data-dialogue="plain">기본</button></div></div><div class="row"><label class="micro">화자 1<input class="field" id="personA"></label><label class="micro">화자 2<input class="field" id="personB"></label></div><div class="row"><label class="micro">이름 뒤 기호<select class="field" id="speechSep" aria-label="화자와 대사 구분"><option value="line">얇은 세로선</option><option value="dots">점선</option><option value="dot">가운뎃점</option><option value="slash">사선</option><option value="star">작은 별</option><option value="space">간격만</option></select></label><div class="group"><div class="label">대사 색상</div><input class="field" type="color" id="dialogueColorIn" value="#d9edf0"></div></div><div class="row"><label class="micro">이름 크기 기준<select class="field" id="speakerScale" aria-label="화자 글자 크기"><option value="body">본문과 동일</option><option value="custom">직접 조절</option></select></label><label class="micro"><span>이름 정렬</span><select class="field" aria-label="대사 화자 정렬" id="talkerAlign"><option value="left">왼쪽</option><option value="center">가운데</option><option value="right">오른쪽</option></select></label></div><div class="numberRow" data-for="talkerPx"><label class="numberTitle" for="talkerPx">이름 크기<small>px</small></label><div class="stepper"><button type="button" aria-label="이름 크기 줄이기" data-step="-1">−</button><input id="talkerPx" type="number" class="stepValue" aria-label="이름 크기" min="5" max="90" step="1" inputmode="numeric" data-scale="1" value="11" autocomplete="off"><button type="button" aria-label="이름 크기 늘리기" data-step="1">+</button></div></div></div><div class="aligned"><div class="label">하단 서명<div class="pos"><button data-position="signalign" data-at="left" aria-label="하단 서명 왼쪽 정렬" title="하단 서명 왼쪽 정렬"><svg class="ico" viewbox="0 0 24 24"><path d="M3 5h18M3 10h12M3 15h18M3 20h12"></path></svg></button><button data-position="signalign" data-at="center" aria-label="하단 서명 가운데 정렬" title="하단 서명 가운데 정렬"><svg class="ico" viewbox="0 0 24 24"><path d="M3 5h18M6 10h12M3 15h18M6 20h12"></path></svg></button><button data-position="signalign" data-at="right" aria-label="하단 서명 오른쪽 정렬" title="하단 서명 오른쪽 정렬"><svg class="ico" viewbox="0 0 24 24"><path d="M3 5h18M9 10h12M3 15h18M9 20h12"></path></svg></button></div></div><input class="field" id="signIn" value="" placeholder="서명 또는 계정명 · 비우면 숨김"></div><details><summary>서명 글꼴 · 크기 · 색상</summary><div class="fold"><div class="group"><div class="switchrow"><button data-signface="mono">고딕</button><button data-signface="serif">명조</button><button data-signface="ink">기울임</button></div></div><div class="row"><div class="numberRow" data-for="signPx"><label class="numberTitle" for="signPx">서명 크기<small>px</small></label><div class="stepper"><button type="button" aria-label="서명 크기 줄이기" data-step="-1">−</button><input id="signPx" type="number" class="stepValue" aria-label="서명 크기" min="7" max="38" step="1" inputmode="numeric" data-scale="1" value="7" autocomplete="off"><button type="button" aria-label="서명 크기 늘리기" data-step="1">+</button></div></div><label class="micro">하단 서명 색<input type="color" class="field" id="signColor" aria-label="하단 서명 색"></label></div></div></details><details><summary>날짜·기록 번호</summary><div class="fold"><div class="row"><div class="group"><div class="label">날짜</div><input class="field" id="dateIn" value="" placeholder="날짜"></div><div class="group"><div class="label">기록 번호</div><input class="field" id="pageIn" value="" placeholder="LOG 025"></div></div><div class="numberRow" data-for="smallSize"><label class="numberTitle" for="smallSize">날짜·기록 크기<small>px</small></label><div class="stepper"><button type="button" aria-label="날짜·기록 크기 줄이기" data-step="-1">−</button><input id="smallSize" type="number" class="stepValue" aria-label="날짜·기록 크기" min="6" max="18" step="0.5" inputmode="decimal" data-scale="1" value="9" autocomplete="off"><button type="button" aria-label="날짜·기록 크기 늘리기" data-step="1">+</button></div></div></div></details><details><summary>서식 사용법</summary><div class="fold"><p class="hint">본문에서 원하는 부분을 선택하고 위쪽 서식 버튼을 누르세요. 같은 버튼을 한 번 더 누르면 서식이 풀려요.</p><p class="hint">**굵게**　*기울임*　__밑줄__　==형광펜==　~~취소선~~　`코드`</p><p class="hint">따옴표로 감싸거나 ‘이름 | 대사’로 쓰면 대사로 꾸며져요. 줄 앞에서 #은 제목, &gt;는 인용, -는 목록, ---는 구분선이에요.</p></div></details></section><section class="section" id="sec-style" hidden><div class="group headerModes"><div class="label">화면 구성<label id="landOptions" hidden><input id="autoLayout" type="checkbox">글 길이에 맞춰 자동 배치</label></div>
+ <div class="switchrow" role="group" aria-label="화면 구성">
+ <button data-header="wide" title="제목을 왼쪽 위에 놓고 본문을 넓게 써요"><svg viewbox="0 0 38 28" aria-hidden="true"><rect x="8" y="1" width="22" height="26" rx="2"></rect><path d="M12 6h9m-9 3h6m-6 4h14m-14 3h14m-14 3h14m-14 3h11"></path></svg>본문형</button>
+ <button data-header="classic" title="제목과 부제를 가운데 모으고 풍경을 넓게 보여 줘요"><svg viewbox="0 0 38 28" aria-hidden="true"><rect x="8" y="1" width="22" height="26" rx="2"></rect><path d="M13 8h12m-9 3h6m-10 5h14m-14 3h14m-12 3h10"></path></svg>중앙형</button>
+ <button data-header="split" title="제목과 본문을 좌우로 나눠요. 세로와 정사각형에서는 16대9로 전환해요"><svg viewbox="0 0 38 28" aria-hidden="true"><rect x="1" y="4" width="36" height="20" rx="2"></rect><path d="M17 8v12M5 14h8m-8 3h5m11-7h12m-12 3h12m-12 3h12m-12 3h8"></path></svg>가로형</button>
+ </div></div><div class="group alignmentGroup"><div class="label">본문 배치</div><div class="switchrow" id="bodyAlignBtns" role="group" aria-label="본문 배치"><button class="active" data-bodyalign="left" aria-label="본문 왼쪽 정렬" title="본문 왼쪽 정렬">왼쪽</button><button data-bodyalign="center" aria-label="본문 가운데 정렬" title="본문 가운데 정렬">가운데</button><button data-bodyalign="right" aria-label="본문 오른쪽 정렬" title="본문 오른쪽 정렬">오른쪽</button><button data-bodyalign="justify" aria-label="본문 양끝 정렬" title="본문 양끝 정렬">양끝 정렬</button></div><p class="hint" id="justifyTip" hidden>자동으로 넘어간 줄은 양끝을 맞추고, 엔터로 끝낸 줄은 왼쪽에 맞춰요.</p></div><div class="group verticalGroup"><div class="label">세로 위치</div><div class="switchrow" aria-label="본문 세로 위치" role="group"><button class="active" data-bpos="top" aria-label="본문 위 배치">위</button><button data-bpos="center" aria-label="본문 가운데 배치">가운데</button><button data-bpos="bottom" aria-label="본문 아래 배치">아래</button></div></div><div class="row"><div class="numberRow" data-for="bodySize"><label class="numberTitle" for="bodySize">본문 크기<small>px</small></label><div class="stepper"><button type="button" aria-label="본문 크기 줄이기" data-step="-1">−</button><input id="bodySize" type="number" class="stepValue" aria-label="본문 크기" min="8" max="50" step="0.5" inputmode="decimal" data-scale="1" value="20" autocomplete="off"><button type="button" aria-label="본문 크기 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="lineHeight"><label class="numberTitle" for="lineHeight">행간<small>배</small></label><div class="stepper"><button type="button" aria-label="행간 줄이기" data-step="-1">−</button><input id="lineHeight" type="number" class="stepValue" aria-label="행간" min="1.3" max="2.5" step="0.1" inputmode="decimal" data-scale="1" value="1.5" autocomplete="off"><button type="button" aria-label="행간 늘리기" data-step="1">+</button></div></div></div><details><summary>본문 글꼴과 간격</summary><div class="fold"><div class="group"><div class="label">본문 글꼴</div><select class="field" id="fontIn">
 <option value="'Noto Serif KR',serif">기본 명조 · Noto Serif KR</option>
 <option value="system-ui,sans-serif">기본 고딕 · 기기 글꼴</option><option value="'Nanum Myeongjo',serif">나눔명조 · 고전</option><option value="'Song Myung',serif">송명조 · 활자체</option>
 <option value="'Noto Sans KR',sans-serif">Noto Sans KR · 깔끔한 고딕</option><option value="Pretendard, sans-serif">Pretendard · 현대 고딕</option>
 <option value="'Do Hyeon',sans-serif">도현체 · 굵은 제목형</option><option value="'Jua',sans-serif">주아체 · 둥근 글씨</option><option value="'Black Han Sans',sans-serif">검은고딕 · 강한 강조</option>
 <option value="'IBM Plex Mono',monospace">IBM Plex Mono · 기록체</option><option value="'Nanum Gothic Coding',monospace">나눔고딕코딩 · 도트 감성</option><option value="'Silkscreen', 'Nanum Gothic Coding', monospace">Silkscreen · 픽셀/도트</option><option value="'Press Start 2P', 'Nanum Gothic Coding', monospace">Press Start 2P · 레트로 픽셀</option>
-</select></div><div class="row"><div class="group"><div class="label">본문 자간 <span id="letterSpacingVal">0px</span></div><input class="range" type="range" id="letterSpacingIn" min="-1" max="3" step=".2" value="0"></div><div class="group"><div class="label">문단 간격 <span id="paraGapVal">.65em</span></div><input class="range" type="range" id="paraGapIn" min="0" max="2" step=".1" value=".4"></div></div><div class="group"><div class="label">본문 세로 위치</div><div class="switchrow"><button class="active" data-bpos="top">위</button><button data-bpos="center">가운데</button><button data-bpos="bottom">아래</button></div></div><div class="group"><div class="label">자동 글자 맞춤 (넘칠 때만 줄임)</div><div class="switchrow" id="autofitBtns"><button class="active" data-autofit="on">자동</button><button data-autofit="off">수동 크기 유지</button></div></div></div></details><div id="speech"><details ><summary>화자와 대사</summary><div class="fold"><div class="group"><div class="label">대사 구분 스타일</div><div class="switchrow" id="dialogueBtns"><button class="active" data-dialogue="bar">세로선</button><button data-dialogue="quote">인용 박스</button><button data-dialogue="plain">기본</button></div></div><div class="group"><label class="micro">화자와 대사 구분<select class="field" id="speechSep" aria-label="화자와 대사 구분"><option value="line">얇은 세로선</option><option value="dots">점선</option><option value="dot">가운뎃점</option><option value="slash">사선</option><option value="star">작은 별</option><option value="space">간격만</option></select></label></div><div class="typerow"><b>대사 화자<label class="micro">화자 글자 크기<select class="field" id="speakerScale" aria-label="화자 글자 크기"><option value="body">본문과 동일</option><option value="custom">직접 조절</option></select></label></b><label class="micro"><span>대사 화자 크기</span><input class="range" aria-label="대사 화자 크기" id="talkerPx" type="range" data-readout min="5" max="90" value="11"></label><label class="micro"><span>대사 화자 정렬</span><select class="field" aria-label="대사 화자 정렬" id="talkerAlign"><option value="left">왼쪽</option><option value="center">가운데</option><option value="right">오른쪽</option></select></label></div><div class="group"><div class="label">대사 색상</div><input class="field" type="color" id="dialogueColorIn" value="#d9edf0"></div><label class="micro">화자 1<input class="field" id="personA" ></input></label><label class="micro">화자 2<input class="field" id="personB" ></input></label></div></details></div><details ><summary>형광펜</summary><div class="fold"><div class="group"><div class="label">형광펜 모양</div><div class="switchrow" id="hlStyleBtns"><button class="active" data-hlstyle="full">전체 칠</button><button data-hlstyle="marker">형광펜</button><button data-hlstyle="under">밑줄</button><button data-hlstyle="round">둥근 상자</button><button data-hlstyle="box">선 상자</button></div></div><div class="group"><div class="row"><div><div class="label">형광펜 색</div><input class="field" type="color" id="highlightIn" value="#fff176"></div><div><div class="label">진하기 <span id="hlOpVal">40%</span></div><input class="range" type="range" id="hlOp" min=".05" max="1" step=".05" value=".4"></div></div><p class="hint">본문에 ==글자== 로 감싸면 칠해져요. 여러 줄에 걸쳐도 줄마다 나눠서 저장됩니다.</p><div style="margin-top:8px"><div class="label">형광펜 높이 <span id="hlShiftVal">0px</span></div><input class="range" type="range" id="hlShift" min="-8" max="8" step=".5" value="0"><p class="hint">양수는 아래로, 음수는 위로 옮겨요.</p></div></div></div></details><details ><summary>글자색과 장식색</summary><div class="fold"><div class="group"><div class="row"><button id="inkDay" class="btn">밝은 배경용</button><button id="inkNight" class="btn">어두운 배경용</button></div></div><div class="group"><div class="label">강조색</div><div class="row"><input class="field" type="color" id="accentIn" value="#80e0e5"><input class="field" type="color" id="textIn" value="#d9edf0"></div><p class="hint">왼쪽은 포인트 색, 오른쪽은 기본 글자색입니다. 테마을 바꾸면 배경과 기본 포인트 색이 함께 바뀝니다.</p></div><label class="micro">하단 기록 번호 색<input type="color" class="field" id="recordInk" aria-label="하단 기록 번호 색"></label><div class="group"><div class="label">장식 색 <span>DECOR COLOR</span></div><div class="switchrow"><button data-decor="auto" class="active">기존 색</button><button data-decor="custom">직접 지정</button></div><input class="field" id="decorInk" type="color" value="#eac39b" aria-label="장식 색" style="margin-top:8px"></div></div></details><details open ><summary>장식과 테두리</summary><div class="fold"><div class="group"><div class="label">구분선</div><div class="switchrow" id="ruleBtns"><button class="active" data-rule="on">표시</button><button data-rule="off">숨김</button></div></div><div class="group"><div class="label">장식 선택</div><div id="overlayBtns" class="switchrow"></div></div><div class="group"><div class="label">장식 밀도 <span>DENSITY</span></div><div class="switchrow"><button data-density="low" class="active">은은하게</button><button data-density="mid">보통</button><button data-density="high">풍성하게</button></div></div><label class="micro"><span>장식 진하기 (%)</span><input class="range" aria-label="장식 진하기 (%)" id="edgeFade" type="range" data-readout min="10" max="100" value="80"></label><div class="group"><div class="label">테두리와 글자<span>FRAME</span></div><div class="switchrow"><button data-frame="line" class="active">선</button><button data-frame="double">이중선</button><button data-frame="dashed">점선</button><button data-frame="none">없음</button></div><div class="switchrow" style="margin-top:7px"><button data-glow="off" class="active">글로우 끔</button><button data-glow="on">글자 글로우</button></div></div></div></details><details ><summary>여백과 위치</summary><div class="fold"><div class="group"><div class="label">바깥 여백 <span id="paddingVal">6%</span></div><input class="range" type="range" id="paddingIn" min="0" max="12" value="3"></div><label class="micro">풍경 높이 (%)<input class="range" aria-label="풍경 높이 (%)" id="headRoom" type="range" min="14" max="42" step="1"></label><label class="micro"><span>본문 칸 좌우 이동 (%)</span><input class="range" aria-label="본문 칸 좌우 이동 (%)" id="bodyNudge" type="range" data-readout min="-4" max="4" value="0"></label><label class="micro"><span>본문 칸 상하 이동 (%)</span><input class="range" aria-label="본문 칸 상하 이동 (%)" id="bodyLift" type="range" data-readout min="-4" max="4" value="0"></label><label class="micro"><span>구분선과 본문 간격</span><input class="range" aria-label="구분선과 본문 간격" id="ruleGap" type="range" data-readout min="0" max="32" value="5"></label></div></details></section><section class="section" id="sec-photo" hidden><div class="label">배경</div><div class="switchrow"><button data-bgmode="theme" class="active">기본</button><button data-bgmode="solid">단색</button><button data-bgmode="linear">선형</button><button data-bgmode="image">사진</button><button data-bgmode="radial">방사형</button></div><div class="drop"><label for="bgUpload" data-icon="image">내 배경 넣기</label><input hidden type="file" id="bgUpload" accept="image/*"><button class="mini" id="clearBg">제거</button></div>
- <p class="hint" id="bgMsg">사진을 선택하거나 여기로 끌어다 놓으세요. 배경을 바꿔도 글과 장식은 유지돼요.</p><label class="micro">사진 속 본문 뒤 그늘 (%)<input class="range" aria-label="사진 속 본문 뒤 그늘 (%)" id="copyShade" type="range" min="0" max="90" step="1"></label><div><div class="label">어둡게 <span id="shadeVal">25%</span></div><input class="range" type="range" id="shadeIn" min="0" max="85" value="25"></div><div class="group" style="margin-top:9px"><div class="label">배경 투명도 <span id="bgOpacityVal">100%</span></div><input class="range" type="range" id="bgOpacityIn" min="10" max="100" value="100"></div><div class="row" style="margin-top:9px"><div><div class="label">가로 위치 <span id="bgXVal">50%</span></div><input class="range" type="range" id="bgX" min="0" max="100" value="50"></div><div><div class="label">세로 위치 <span id="bgYVal">50%</span></div><input class="range" type="range" id="bgY" min="0" max="100" value="50"></div></div><div class="row" style="margin-top:9px;align-items:end"><div><div class="label">확대 <span id="bgZVal">100%</span></div><input class="range" type="range" id="bgZ" min="100" max="300" value="100"></div><button class="btn" id="bgReset">위치 초기화</button></div><details ><summary>배경색과 그라데이션</summary><div class="fold"><div class="row" style="margin-top:8px"><div><div class="label">색 1</div><input class="field" type="color" id="bgC1" value="#0b1a23"></div><div><div class="label">색 2</div><input class="field" type="color" id="bgC2" value="#153846"></div></div><div style="margin-top:8px"><div class="label">그라데이션 각도 <span id="bgAngVal">160°</span></div><input class="range" type="range" id="bgAng" min="0" max="360" value="160"></div></div></details><details ><summary>장면 사진</summary><div class="fold"><label class="micro">장면 사진<input id="stillUpload" class="field" type="file" accept="image/*"></label><button class="btn" id="stillClear">사진 제거</button><label class="micro">사진 배치<select class="field" id="stillLayout"><option value="portrait">본문 옆 세로</option><option value="landscape">본문 위 · 가로</option></select></label><label class="micro">가로 사진 높이 (%)<input type="range" data-readout class="range" id="stillBand" min="7" max="25" value="17"></label><label class="micro">사진 너비 (%)<input type="range" class="range" aria-label="사진 너비 (%)" id="stillWidth" min="6" max="30" step="1" value="12" data-readout></label><label class="micro">사진 효과<select class="field" id="photoFinish" aria-label="사진 효과"><option value="none">원본</option><option value="fade">빛바랜 필름</option><option value="sepia">온빛 세피아</option><option value="silver">은염 흑백</option><option value="cool">푸른 새벽</option><option value="grain">필름 그레인</option></select></label><label class="micro">효과 강도 (%)<input type="range" class="range" aria-label="효과 강도 (%)" id="finishAmount" min="0" max="100" step="1" value="75" data-readout></label><label class="micro"><span>사진 칸 좌우 위치 <output id="stillXOut"></output></span><input class="range" type="range" id="stillX" aria-label="사진 칸 좌우 위치" min="-5" max="5" value="0"></label><label class="micro"><span>사진 칸 상하 위치 <output id="stillYOut"></output></span><input class="range" type="range" id="stillY" aria-label="사진 칸 상하 위치" min="-10" max="10" value="0"></label><label class="micro"><span>사진 가로 초점 <output id="focusXOut"></output></span><input class="range" type="range" id="focusX" aria-label="사진 가로 초점" min="0" max="100" value="50"></label><label class="micro"><span>사진 초점 높이 (%)</span><input class="range" aria-label="사진 초점 높이 (%)" id="photoY" type="range" data-readout min="0" max="100" value="50"></label></div></details><details ><summary>내 로고</summary><div class="fold"><input class="field" type="file" id="logoFile" accept="image/*"><button class="btn" id="logoClear">로고 제거</button><label class="micro"><span>로고 불투명도 <output id="logoOpacityOut"></output></span><input class="range" type="range" id="logoOpacity" aria-label="로고 불투명도" min="0" max="100" value="100"></label><label class="micro"><span>로고 좌우 위치 <output id="logoLeftOut"></output></span><input class="range" type="range" id="logoLeft" aria-label="로고 좌우 위치" min="0" max="80" value="9"></label><label class="micro"><span>로고 상하 위치 <output id="logoTopOut"></output></span><input class="range" type="range" id="logoTop" aria-label="로고 상하 위치" min="0" max="96" value="87"></label><label class="micro"><span>로고 너비 (%)</span><input class="range" aria-label="로고 너비 (%)" id="logoWidth" type="range" data-readout min="4" max="18" value="11"></label><label class="micro"><span>로고 높이 (%)</span><input class="range" aria-label="로고 높이 (%)" id="logoHeight" type="range" data-readout min="3" max="10" value="7"></label></div></details><details ><summary>스티커</summary><div class="fold"><div class="switchrow" id="stkPal" style="gap:4px"></div><input class="field" type="file" id="stkUpload" accept="image/*" style="margin-top:8px"><div class="row" style="margin-top:8px"><div><div class="label">크기</div><input class="range" type="range" id="stkSize" min="10" max="240" value="48"></div><div><div class="label">회전</div><input class="range" type="range" id="stkRot" min="-180" max="180" value="0"></div></div><div class="row" style="margin-top:8px"><div><div class="label">투명도</div><input class="range" type="range" id="stkOp" min=".1" max="1" step=".05" value="1"></div><div><div class="label">글자 스티커 색</div><input class="field" type="color" id="stkColor" value="#ffffff"></div></div><div class="btnrow" style="margin-top:8px"><button class="btn" id="stkDup">복제</button><button class="btn" id="stkDel">선택 삭제</button></div><button class="btn" id="stkClear" style="margin-top:7px">스티커 모두 지우기</button><p class="hint">기호를 누르거나 이미지를 올려 추가하고, 미리보기에서 끌어서 옮겨요. 눌러서 선택하면 크기·회전·투명도를 바꿀 수 있어요. 이미지 스티커는 PNG(투명 배경)를 추천해요.</p></div></details><details ><summary>스탬프</summary><div class="fold"><input class="field" id="stampIn" placeholder="SIGNAL LOST / 열람 완료 (비우면 없음)"><input class="field" type="file" id="stampUpload" accept="image/*" style="margin-top:8px"><button class="btn" id="stampClear" style="margin-top:7px">로고 이미지 제거</button><div class="row" style="margin-top:8px"><div><div class="label">크기</div><input class="range" type="range" id="stampSize" min="20" max="300" value="100"></div><div><div class="label">투명도</div><input class="range" type="range" id="stampOp" min=".1" max="1" step=".05" value=".5"></div></div><div class="group" style="margin-top:8px"><div class="label">기울기</div><input class="range" type="range" id="stampRot" min="-45" max="45" value="-8"></div><p class="hint">문구와 로고를 함께 쓰면 로고 아래에 문구가 놓여요. 로고는 PNG(투명 배경)를 추천해요.</p><div class="switchrow" style="margin-top:7px"><button data-stamppos="br" class="active">우하단</button><button data-stamppos="center">중앙</button><button data-stamppos="tr">우상단</button><button data-stamppos="bl">좌하단</button><button data-stamppos="tl">좌상단</button></div></div></details></section><section class="section" id="sec-export" hidden><div class="group"><div class="label">저장 배율 <span>PNG SCALE</span></div><div class="switchrow" id="sizeBtns"><button class="active" data-size="1">1배 · 1080</button><button data-size="2">2배 · 2160</button><button data-size="3">3배 · 3240</button></div><p class="hint" id="exportDimensions" aria-live="polite"></p></div><div class="group"><button class="btn primary" id="downloadBtn">PNG 한 장 저장</button></div><div class="group"><button class="btn" id="pagesBtn">긴 글 나눠 저장</button><label class="hint" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="pageNumChk" checked>하단 기록 번호 뒤에 01/03 번호 붙이기</label></div><details ><summary>전체 비율과 직접 입력</summary><div class="fold"><div class="switchrow" id="ratioBtns"><button data-ratio="1 / 1">1:1</button><button class="active" data-ratio="4 / 5">4:5</button><button data-ratio="3 / 4">3:4</button><button data-ratio="2 / 3">2:3</button><button data-ratio="5 / 7">5:7</button><button data-ratio="9 / 16">9:16</button><button data-ratio="10 / 16">10:16</button><button data-ratio="1 / 2">1:2</button><button data-ratio="4 / 3">4:3</button><button data-ratio="3 / 2">3:2</button><button data-ratio="5 / 4">5:4</button><button data-ratio="7 / 5">7:5</button><button data-ratio="16 / 10">16:10</button><button data-ratio="16 / 9">16:9</button><button data-ratio="2 / 1">2:1</button><button data-ratio="21 / 9">21:9</button></div><div class="row" style="margin-top:9px;align-items:end"><label class="micro">가로<input id="ratioW" class="field" type="number" min="0.01" max="10000" step="any" value="4" inputmode="decimal"></label><label class="micro">세로<input id="ratioH" class="field" type="number" min="0.01" max="10000" step="any" value="5" inputmode="decimal"></label></div><button class="btn" id="ratioApply" style="margin-top:7px">직접 입력한 비율 적용</button><p class="hint" id="ratioHint">가로 : 세로 (1:4 ~ 4:1)</p></div></details><details ><summary>요소별 투명 PNG</summary><div class="fold"><select class="field" id="layerChoice" aria-label="저장할 요소"></select><button class="btn" id="layerSave">선택한 요소 저장</button><p class="hint">현재 위치와 여백을 유지해 같은 크기로 겹칠 수 있어요.</p></div></details><details open ><summary>작업 저장과 불러오기</summary><div class="fold"><div class="group"><button class="btn" id="saveBtn">설정 이 브라우저에 저장</button><button class="btn" id="loadBtn" style="margin-top:7px">저장한 설정 불러오기</button><div class="btnrow" style="margin-top:7px"><button class="btn primary" id="projectExport">현재 설정 파일 저장</button><button class="btn" id="projectImportBtn">설정 파일 열기</button></div><input type="file" id="projectImport" accept="application/json,.json" hidden><p class="hint">이미지·로고·스티커·본문까지 모두 포함해요. 브라우저 저장이 막혀 있어도 파일 저장과 복원이 가능해요.</p><button class="btn" id="resetBtn" style="margin-top:7px">처음 상태로 되돌리기</button></div></div></details><details ><summary>프리셋 관리</summary><div class="fold"><input class="field" id="presetName" placeholder="프리셋 이름 (예시 · 황혼)"><label class="hint" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="presetText">제목·본문 등 문구까지 함께 저장</label><button class="btn primary" id="presetSave">+ 현재 설정을 프리셋으로 저장</button><div id="presetList" style="margin-top:10px;display:grid;gap:6px"></div><div class="btnrow" style="margin-top:8px"><button class="btn" id="presetExport">현재 프리셋 내보내기</button><button class="btn" id="presetImportBtn">가져오기</button></div><button class="btn" id="presetExportAll" style="margin-top:7px">저장된 프리셋 전체 내보내기</button><input type="file" id="presetImport" accept="application/json,.json" style="display:none"><p class="hint">기본은 디자인(테마·장식·색·글꼴·스티커·배경·로고)만 저장하고, 불러와도 지금 쓰던 글은 그대로 남아요. 현재 프리셋 내보내기는 이름이 없거나 브라우저에 저장하지 않아도 사용할 수 있어요. 이미지도 함께 포함됩니다. 전체 내보내기는 목록을 백업합니다.</p></div></details><p class="hint">직접 넣은 문구와 사진은 현재 브라우저에서 처리해요. 다른 기기나 브라우저로 옮길 때는 설정 파일을 저장해 두세요.</p></section></div>
+</select></div><div class="row"><div class="numberRow" data-for="letterSpacingIn"><label class="numberTitle" for="letterSpacingIn">자간<small>px</small></label><div class="stepper"><button type="button" aria-label="자간 줄이기" data-step="-1">−</button><input id="letterSpacingIn" type="number" class="stepValue" aria-label="자간" min="-1" max="3" step="0.2" inputmode="decimal" data-scale="1" value="0" autocomplete="off"><button type="button" aria-label="자간 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="paraGapIn"><label class="numberTitle" for="paraGapIn">문단 간격<small>em</small></label><div class="stepper"><button type="button" aria-label="문단 간격 줄이기" data-step="-1">−</button><input id="paraGapIn" type="number" class="stepValue" aria-label="문단 간격" min="0" max="2" step="0.1" inputmode="decimal" data-scale="1" value="0.4" autocomplete="off"><button type="button" aria-label="문단 간격 늘리기" data-step="1">+</button></div></div></div><div class="group"><div class="label">글이 넘칠 때</div><div class="switchrow" id="autofitBtns"><button class="active" data-autofit="on">크기 자동 맞춤</button><button data-autofit="off">크기 유지</button></div></div><div><div class="btnrow spacingActions"><button id="compactText" class="btn">긴 글용 간격</button><button id="normalText" class="btn">기본 간격</button></div><p class="hint">본문 크기와 줄·문단 간격만 함께 바꿔요.</p></div></div></details><details><summary>여백과 위치</summary><div class="fold"><div class="numberRow" data-for="paddingIn"><label class="numberTitle" for="paddingIn">바깥 여백<small>%</small></label><div class="stepper"><button type="button" aria-label="바깥 여백 줄이기" data-step="-1">−</button><input id="paddingIn" type="number" class="stepValue" aria-label="바깥 여백" min="0" max="12" step="1" inputmode="numeric" data-scale="1" value="3" autocomplete="off"><button type="button" aria-label="바깥 여백 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="headRoom"><label class="numberTitle" for="headRoom">풍경 높이<small>%</small></label><div class="stepper"><button type="button" aria-label="풍경 높이 줄이기" data-step="-1">−</button><input id="headRoom" type="number" class="stepValue" aria-label="풍경 높이" min="14" max="42" step="1" inputmode="numeric" data-scale="1" value="14" autocomplete="off"><button type="button" aria-label="풍경 높이 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="bodyNudge"><label class="numberTitle" for="bodyNudge">본문 좌우 이동<small>%</small></label><div class="stepper"><button type="button" aria-label="본문 좌우 이동 줄이기" data-step="-1">−</button><input id="bodyNudge" type="number" class="stepValue" aria-label="본문 좌우 이동" min="-4" max="4" step="1" inputmode="numeric" data-scale="1" value="0" autocomplete="off"><button type="button" aria-label="본문 좌우 이동 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="bodyLift"><label class="numberTitle" for="bodyLift">본문 상하 이동<small>%</small></label><div class="stepper"><button type="button" aria-label="본문 상하 이동 줄이기" data-step="-1">−</button><input id="bodyLift" type="number" class="stepValue" aria-label="본문 상하 이동" min="-4" max="4" step="1" inputmode="numeric" data-scale="1" value="0" autocomplete="off"><button type="button" aria-label="본문 상하 이동 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="ruleGap"><label class="numberTitle" for="ruleGap">구분선과 본문 간격<small>px</small></label><div class="stepper"><button type="button" aria-label="구분선과 본문 간격 줄이기" data-step="-1">−</button><input id="ruleGap" type="number" class="stepValue" aria-label="구분선과 본문 간격" min="0" max="32" step="1" inputmode="numeric" data-scale="1" value="5" autocomplete="off"><button type="button" aria-label="구분선과 본문 간격 늘리기" data-step="1">+</button></div></div></div></details><details><summary>형광펜</summary><div class="fold"><div class="group"><div class="label">형광펜 모양</div><div class="switchrow" id="hlStyleBtns"><button class="active" data-hlstyle="full">전체 칠</button><button data-hlstyle="marker">형광펜</button><button data-hlstyle="under">밑줄</button><button data-hlstyle="round">둥근 상자</button><button data-hlstyle="box">선 상자</button></div></div><div class="group"><div class="row"><div><div class="label">형광펜 색</div><input class="field" type="color" id="highlightIn" value="#fff176"></div><div class="numberRow" data-for="hlOp"><label class="numberTitle" for="hlOp">형광펜 진하기<small>%</small></label><div class="stepper"><button type="button" aria-label="형광펜 진하기 줄이기" data-step="-1">−</button><input id="hlOp" type="number" class="stepValue" aria-label="형광펜 진하기" min="5" max="100" step="5" inputmode="numeric" data-scale="100" value="40" autocomplete="off"><button type="button" aria-label="형광펜 진하기 늘리기" data-step="1">+</button></div></div></div><p class="hint">본문에 ==글자== 로 감싸면 칠해져요. 여러 줄에 걸쳐도 줄마다 나눠서 저장됩니다.</p><div class="numberRow" data-for="hlShift"><label class="numberTitle" for="hlShift">형광펜 높이<small>px</small></label><div class="stepper"><button type="button" aria-label="형광펜 높이 줄이기" data-step="-1">−</button><input id="hlShift" type="number" class="stepValue" aria-label="형광펜 높이" min="-8" max="8" step="0.5" inputmode="decimal" data-scale="1" value="0" autocomplete="off"><button type="button" aria-label="형광펜 높이 늘리기" data-step="1">+</button></div></div></div></div></details><details><summary>글자색과 장식색</summary><div class="fold"><div class="group"><div class="row"><button id="inkDay" class="btn">밝은 배경용</button><button id="inkNight" class="btn">어두운 배경용</button></div></div><div class="row"><label class="micro">강조색<input class="field" type="color" id="accentIn" value="#80e0e5"></label><label class="micro">기본 글자색<input class="field" type="color" id="textIn" value="#d9edf0"></label></div><label class="micro">하단 기록 번호 색<input type="color" class="field" id="recordInk" aria-label="하단 기록 번호 색"></label><div class="group"><div class="label">장식 색 </div><div class="switchrow"><button data-decor="auto" class="active">기존 색</button><button data-decor="custom">직접 지정</button></div><input class="field" id="decorInk" type="color" value="#eac39b" aria-label="장식 색" style="margin-top:8px"></div></div></details><div class="onlyJ specialArt"><div class="numberRow" data-for="beamPower"><label class="numberTitle" for="beamPower">수중 빛의 세기<small>%</small></label><div class="stepper"><button type="button" aria-label="수중 빛의 세기 줄이기" data-step="-1">−</button><input id="beamPower" type="number" class="stepValue" aria-label="수중 빛의 세기" min="0" max="100" step="1" inputmode="numeric" data-scale="1" value="0" autocomplete="off"><button type="button" aria-label="수중 빛의 세기 늘리기" data-step="1">+</button></div></div></div><div class="onlyE specialArt"><div class="group"><div class="label">초롱꽃 위치</div><div class="switchrow"><button data-flowerside="left" aria-label="초롱꽃 왼쪽">왼쪽</button><button data-flowerside="right" aria-label="초롱꽃 오른쪽">오른쪽</button><button data-flowerside="both" aria-label="초롱꽃 양쪽">양쪽</button><button data-flowerside="none" aria-label="초롱꽃 숨김">숨김</button></div></div><div class="row" id="flowerTools"><div class="numberRow" data-for="flowerSize"><label class="numberTitle" for="flowerSize">초롱꽃 크기<small>%</small></label><div class="stepper"><button type="button" aria-label="초롱꽃 크기 줄이기" data-step="-1">−</button><input id="flowerSize" type="number" class="stepValue" aria-label="초롱꽃 크기" min="20" max="110" step="1" inputmode="numeric" data-scale="1" value="20" autocomplete="off"><button type="button" aria-label="초롱꽃 크기 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="flowerInset"><label class="numberTitle" for="flowerInset">테두리 여백<small>px</small></label><div class="stepper"><button type="button" aria-label="테두리 여백 줄이기" data-step="-1">−</button><input id="flowerInset" type="number" class="stepValue" aria-label="테두리 여백" min="12" max="86" step="1" inputmode="numeric" data-scale="1" value="12" autocomplete="off"><button type="button" aria-label="테두리 여백 늘리기" data-step="1">+</button></div></div></div></div><details><summary>장식과 테두리</summary><div class="fold"><div class="group"><div class="label">구분선</div><div class="switchrow" id="ruleBtns"><button class="active" data-rule="on">표시</button><button data-rule="off">숨김</button></div></div><div class="group"><div class="label">장식 선택</div><div id="overlayBtns" class="switchrow"></div></div><div class="group"><div class="label">장식 밀도 </div><div class="switchrow"><button data-density="low" class="active">은은하게</button><button data-density="mid">보통</button><button data-density="high">풍성하게</button></div></div><div class="numberRow" data-for="edgeFade"><label class="numberTitle" for="edgeFade">장식 진하기<small>%</small></label><div class="stepper"><button type="button" aria-label="장식 진하기 줄이기" data-step="-1">−</button><input id="edgeFade" type="number" class="stepValue" aria-label="장식 진하기" min="10" max="100" step="1" inputmode="numeric" data-scale="1" value="80" autocomplete="off"><button type="button" aria-label="장식 진하기 늘리기" data-step="1">+</button></div></div><div class="group"><div class="label">테두리와 글자</div><div class="switchrow"><button data-frame="line" class="active">선</button><button data-frame="double">이중선</button><button data-frame="dashed">점선</button><button data-frame="none">없음</button></div><div class="switchrow" style="margin-top:7px"><button data-glow="off" class="active">글로우 끔</button><button data-glow="on">글자 글로우</button></div></div></div></details></section><section class="section" id="sec-photo" hidden><div class="label">배경</div><div class="switchrow" id="backgroundModes"><button data-bgmode="theme" class="active">테마</button><button data-bgmode="image">사진</button><button data-bgmode="solid">단색</button><button data-bgmode="linear">선형</button><button data-bgmode="radial">방사형</button></div><div class="group" id="themeSelector"><div class="moods"><button class="theme" data-theme="sonar"><canvas width="280" height="114"></canvas><span></span></button><button class="theme" data-theme="depth"><canvas width="280" height="114"></canvas><span></span></button><button class="theme" data-theme="gold"><canvas width="280" height="114"></canvas><span></span></button><button class="theme" data-theme="ice"><canvas width="280" height="114"></canvas><span></span></button><button class="theme" data-theme="nocturne"><canvas width="280" height="114"></canvas><span></span></button><button class="theme" data-theme="aqua"><canvas width="280" height="114"></canvas><span></span></button></div></div><div id="photoInput" hidden><div class="drop"><label for="bgUpload" data-icon="image">내 배경 넣기</label><input hidden type="file" id="bgUpload" accept="image/*"><button class="mini" id="clearBg">제거</button></div>
+ <p class="hint" id="bgMsg">사진을 선택하거나 여기로 끌어다 놓으세요. 배경을 바꿔도 글과 장식은 유지돼요.</p><div id="photoTools" hidden><div class="numberRow" data-for="copyShade"><label class="numberTitle" for="copyShade">사진 위 글자 그늘<small>%</small></label><div class="stepper"><button type="button" aria-label="사진 위 글자 그늘 줄이기" data-step="-1">−</button><input id="copyShade" type="number" class="stepValue" aria-label="사진 위 글자 그늘" min="0" max="90" step="1" inputmode="numeric" data-scale="1" value="0" autocomplete="off"><button type="button" aria-label="사진 위 글자 그늘 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="bgOpacityIn"><label class="numberTitle" for="bgOpacityIn">배경 불투명도<small>%</small></label><div class="stepper"><button type="button" aria-label="배경 불투명도 줄이기" data-step="-1">−</button><input id="bgOpacityIn" type="number" class="stepValue" aria-label="배경 불투명도" min="10" max="100" step="1" inputmode="numeric" data-scale="1" value="100" autocomplete="off"><button type="button" aria-label="배경 불투명도 늘리기" data-step="1">+</button></div></div><div class="row" style="margin-top:9px"><div class="numberRow" data-for="bgX"><label class="numberTitle" for="bgX">가로 위치<small>%</small></label><div class="stepper"><button type="button" aria-label="가로 위치 줄이기" data-step="-1">−</button><input id="bgX" type="number" class="stepValue" aria-label="가로 위치" min="0" max="100" step="1" inputmode="numeric" data-scale="1" value="50" autocomplete="off"><button type="button" aria-label="가로 위치 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="bgY"><label class="numberTitle" for="bgY">세로 위치<small>%</small></label><div class="stepper"><button type="button" aria-label="세로 위치 줄이기" data-step="-1">−</button><input id="bgY" type="number" class="stepValue" aria-label="세로 위치" min="0" max="100" step="1" inputmode="numeric" data-scale="1" value="50" autocomplete="off"><button type="button" aria-label="세로 위치 늘리기" data-step="1">+</button></div></div></div><div class="row" style="margin-top:9px;align-items:end"><div class="numberRow" data-for="bgZ"><label class="numberTitle" for="bgZ">확대<small>%</small></label><div class="stepper"><button type="button" aria-label="확대 줄이기" data-step="-1">−</button><input id="bgZ" type="number" class="stepValue" aria-label="확대" min="100" max="300" step="1" inputmode="numeric" data-scale="1" value="100" autocomplete="off"><button type="button" aria-label="확대 늘리기" data-step="1">+</button></div></div><button class="btn" id="bgReset">위치 초기화</button></div></div></div><div id="paletteTools" hidden><div class="row" style="margin-top:8px"><div><div class="label">색 1</div><input class="field" type="color" id="bgC1" value="#0b1a23"></div><div><div class="label">색 2</div><input class="field" type="color" id="bgC2" value="#153846"></div></div><div class="numberRow" data-for="bgAng"><label class="numberTitle" for="bgAng">그라데이션 각도<small>°</small></label><div class="stepper"><button type="button" aria-label="그라데이션 각도 줄이기" data-step="-1">−</button><input id="bgAng" type="number" class="stepValue" aria-label="그라데이션 각도" min="0" max="360" step="1" inputmode="numeric" data-scale="1" value="160" autocomplete="off"><button type="button" aria-label="그라데이션 각도 늘리기" data-step="1">+</button></div></div></div><div class="numberRow" data-for="shadeIn"><label class="numberTitle" for="shadeIn">배경 어둡게<small>%</small></label><div class="stepper"><button type="button" aria-label="배경 어둡게 줄이기" data-step="-1">−</button><input id="shadeIn" type="number" class="stepValue" aria-label="배경 어둡게" min="0" max="85" step="1" inputmode="numeric" data-scale="1" value="25" autocomplete="off"><button type="button" aria-label="배경 어둡게 늘리기" data-step="1">+</button></div></div><details><summary>장면 사진</summary><div class="fold"><label class="micro">사진 파일<input id="stillUpload" class="field" type="file" accept="image/*"></label><div id="stillTools" class="extraTools" hidden><button class="btn" id="stillClear">사진 제거</button><label class="micro">사진 배치<select class="field" id="stillLayout" aria-label="사진 배치"><option value="portrait">본문 옆 세로</option><option value="landscape">본문 위 · 가로</option></select></label><div class="numberRow" data-for="stillBand"><label class="numberTitle" for="stillBand">가로 사진 높이<small>%</small></label><div class="stepper"><button type="button" aria-label="가로 사진 높이 줄이기" data-step="-1">−</button><input id="stillBand" type="number" class="stepValue" aria-label="가로 사진 높이" min="7" max="25" step="1" inputmode="numeric" data-scale="1" value="17" autocomplete="off"><button type="button" aria-label="가로 사진 높이 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="stillWidth"><label class="numberTitle" for="stillWidth">사진 너비<small>%</small></label><div class="stepper"><button type="button" aria-label="사진 너비 줄이기" data-step="-1">−</button><input id="stillWidth" type="number" class="stepValue" aria-label="사진 너비" min="6" max="30" step="1" inputmode="numeric" data-scale="1" value="12" autocomplete="off"><button type="button" aria-label="사진 너비 늘리기" data-step="1">+</button></div></div><label class="micro">사진 효과<select class="field" id="photoFinish" aria-label="사진 효과"><option value="none">원본</option><option value="fade">빛바랜 필름</option><option value="sepia">온빛 세피아</option><option value="silver">은염 흑백</option><option value="cool">푸른 새벽</option><option value="grain">필름 그레인</option></select></label><div class="numberRow" data-for="finishAmount"><label class="numberTitle" for="finishAmount">효과 강도<small>%</small></label><div class="stepper"><button type="button" aria-label="효과 강도 줄이기" data-step="-1">−</button><input id="finishAmount" type="number" class="stepValue" aria-label="효과 강도" min="0" max="100" step="1" inputmode="numeric" data-scale="1" value="75" autocomplete="off"><button type="button" aria-label="효과 강도 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="stillX"><label class="numberTitle" for="stillX">사진 좌우 이동<small>%</small></label><div class="stepper"><button type="button" aria-label="사진 좌우 이동 줄이기" data-step="-1">−</button><input id="stillX" type="number" class="stepValue" aria-label="사진 좌우 이동" min="-5" max="5" step="1" inputmode="numeric" data-scale="1" value="0" autocomplete="off"><button type="button" aria-label="사진 좌우 이동 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="stillY"><label class="numberTitle" for="stillY">사진 상하 이동<small>%</small></label><div class="stepper"><button type="button" aria-label="사진 상하 이동 줄이기" data-step="-1">−</button><input id="stillY" type="number" class="stepValue" aria-label="사진 상하 이동" min="-10" max="10" step="1" inputmode="numeric" data-scale="1" value="0" autocomplete="off"><button type="button" aria-label="사진 상하 이동 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="focusX"><label class="numberTitle" for="focusX">사진 가로 초점<small>%</small></label><div class="stepper"><button type="button" aria-label="사진 가로 초점 줄이기" data-step="-1">−</button><input id="focusX" type="number" class="stepValue" aria-label="사진 가로 초점" min="0" max="100" step="1" inputmode="numeric" data-scale="1" value="50" autocomplete="off"><button type="button" aria-label="사진 가로 초점 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="photoY"><label class="numberTitle" for="photoY">사진 초점 높이<small>%</small></label><div class="stepper"><button type="button" aria-label="사진 초점 높이 줄이기" data-step="-1">−</button><input id="photoY" type="number" class="stepValue" aria-label="사진 초점 높이" min="0" max="100" step="1" inputmode="numeric" data-scale="1" value="50" autocomplete="off"><button type="button" aria-label="사진 초점 높이 늘리기" data-step="1">+</button></div></div></div></div></details><details><summary>내 로고</summary><div class="fold"><input class="field" type="file" id="logoFile" accept="image/*"><div id="logoTools" class="extraTools" hidden><button class="btn" id="logoClear">로고 제거</button><div class="numberRow" data-for="logoOpacity"><label class="numberTitle" for="logoOpacity">로고 불투명도<small>%</small></label><div class="stepper"><button type="button" aria-label="로고 불투명도 줄이기" data-step="-1">−</button><input id="logoOpacity" type="number" class="stepValue" aria-label="로고 불투명도" min="0" max="100" step="1" inputmode="numeric" data-scale="1" value="100" autocomplete="off"><button type="button" aria-label="로고 불투명도 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="logoLeft"><label class="numberTitle" for="logoLeft">로고 좌우 이동<small>%</small></label><div class="stepper"><button type="button" aria-label="로고 좌우 이동 줄이기" data-step="-1">−</button><input id="logoLeft" type="number" class="stepValue" aria-label="로고 좌우 이동" min="0" max="80" step="1" inputmode="numeric" data-scale="1" value="9" autocomplete="off"><button type="button" aria-label="로고 좌우 이동 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="logoTop"><label class="numberTitle" for="logoTop">로고 상하 이동<small>%</small></label><div class="stepper"><button type="button" aria-label="로고 상하 이동 줄이기" data-step="-1">−</button><input id="logoTop" type="number" class="stepValue" aria-label="로고 상하 이동" min="0" max="96" step="1" inputmode="numeric" data-scale="1" value="87" autocomplete="off"><button type="button" aria-label="로고 상하 이동 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="logoWidth"><label class="numberTitle" for="logoWidth">로고 너비<small>%</small></label><div class="stepper"><button type="button" aria-label="로고 너비 줄이기" data-step="-1">−</button><input id="logoWidth" type="number" class="stepValue" aria-label="로고 너비" min="4" max="18" step="1" inputmode="numeric" data-scale="1" value="11" autocomplete="off"><button type="button" aria-label="로고 너비 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="logoHeight"><label class="numberTitle" for="logoHeight">로고 높이<small>%</small></label><div class="stepper"><button type="button" aria-label="로고 높이 줄이기" data-step="-1">−</button><input id="logoHeight" type="number" class="stepValue" aria-label="로고 높이" min="3" max="10" step="1" inputmode="numeric" data-scale="1" value="7" autocomplete="off"><button type="button" aria-label="로고 높이 늘리기" data-step="1">+</button></div></div></div></div></details><details><summary>스티커</summary><div class="fold"><div class="switchrow" id="stkPal" style="gap:4px"></div><input class="field" type="file" id="stkUpload" accept="image/*" style="margin-top:8px"><div id="stickerTools" class="extraTools" hidden><div class="row" style="margin-top:8px"><div class="numberRow" data-for="stkSize"><label class="numberTitle" for="stkSize">스티커 크기<small>px</small></label><div class="stepper"><button type="button" aria-label="스티커 크기 줄이기" data-step="-1">−</button><input id="stkSize" type="number" class="stepValue" aria-label="스티커 크기" min="10" max="240" step="1" inputmode="numeric" data-scale="1" value="48" autocomplete="off"><button type="button" aria-label="스티커 크기 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="stkRot"><label class="numberTitle" for="stkRot">스티커 회전<small>°</small></label><div class="stepper"><button type="button" aria-label="스티커 회전 줄이기" data-step="-1">−</button><input id="stkRot" type="number" class="stepValue" aria-label="스티커 회전" min="-180" max="180" step="1" inputmode="numeric" data-scale="1" value="0" autocomplete="off"><button type="button" aria-label="스티커 회전 늘리기" data-step="1">+</button></div></div></div><div class="row" style="margin-top:8px"><div class="numberRow" data-for="stkOp"><label class="numberTitle" for="stkOp">스티커 불투명도<small>%</small></label><div class="stepper"><button type="button" aria-label="스티커 불투명도 줄이기" data-step="-1">−</button><input id="stkOp" type="number" class="stepValue" aria-label="스티커 불투명도" min="10" max="100" step="5" inputmode="numeric" data-scale="100" value="100" autocomplete="off"><button type="button" aria-label="스티커 불투명도 늘리기" data-step="1">+</button></div></div><div><div class="label">글자 스티커 색</div><input class="field" type="color" id="stkColor" value="#ffffff"></div></div><div class="btnrow" style="margin-top:8px"><button class="btn" id="stkDup">복제</button><button class="btn" id="stkDel">선택 삭제</button></div><button class="btn" id="stkClear" style="margin-top:7px">스티커 모두 지우기</button><p class="hint">기호를 누르거나 이미지를 올려 추가하고, 미리보기에서 끌어서 옮겨요. 눌러서 선택하면 크기·회전·투명도를 바꿀 수 있어요. 이미지 스티커는 PNG(투명 배경)를 추천해요.</p></div></div></details><details><summary>스탬프</summary><div class="fold"><input class="field" id="stampIn" placeholder="스탬프 문구"><input class="field" type="file" id="stampUpload" accept="image/*" style="margin-top:8px"><button class="btn" id="stampClear" style="margin-top:7px">스탬프 이미지 제거</button><div class="row" style="margin-top:8px"><div class="numberRow" data-for="stampSize"><label class="numberTitle" for="stampSize">스탬프 크기<small>%</small></label><div class="stepper"><button type="button" aria-label="스탬프 크기 줄이기" data-step="-1">−</button><input id="stampSize" type="number" class="stepValue" aria-label="스탬프 크기" min="20" max="300" step="1" inputmode="numeric" data-scale="1" value="100" autocomplete="off"><button type="button" aria-label="스탬프 크기 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="stampOp"><label class="numberTitle" for="stampOp">스탬프 불투명도<small>%</small></label><div class="stepper"><button type="button" aria-label="스탬프 불투명도 줄이기" data-step="-1">−</button><input id="stampOp" type="number" class="stepValue" aria-label="스탬프 불투명도" min="10" max="100" step="5" inputmode="numeric" data-scale="100" value="50" autocomplete="off"><button type="button" aria-label="스탬프 불투명도 늘리기" data-step="1">+</button></div></div></div><div class="numberRow" data-for="stampRot"><label class="numberTitle" for="stampRot">스탬프 기울기<small>°</small></label><div class="stepper"><button type="button" aria-label="스탬프 기울기 줄이기" data-step="-1">−</button><input id="stampRot" type="number" class="stepValue" aria-label="스탬프 기울기" min="-45" max="45" step="1" inputmode="numeric" data-scale="1" value="-8" autocomplete="off"><button type="button" aria-label="스탬프 기울기 늘리기" data-step="1">+</button></div></div><p class="hint">문구와 로고를 함께 쓰면 로고 아래에 문구가 놓여요. 로고는 PNG(투명 배경)를 추천해요.</p><div class="switchrow" style="margin-top:7px"><button data-stamppos="br" class="active">우하단</button><button data-stamppos="center">중앙</button><button data-stamppos="tr">우상단</button><button data-stamppos="bl">좌하단</button><button data-stamppos="tl">좌상단</button></div></div></details></section><section class="section" id="sec-export" hidden><div class="group"><div class="label">저장 배율 </div><div class="switchrow" id="sizeBtns"><button class="active" data-size="1">1배 · 1080</button><button data-size="2">2배 · 2160</button><button data-size="3">3배 · 3240</button></div><p class="hint" id="exportDimensions" aria-live="polite"></p></div><div class="group"><button class="btn primary" id="downloadBtn">PNG 한 장 저장</button></div><div class="group"><button class="btn" id="pagesBtn">긴 글 나눠 저장</button><label class="hint" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="pageNumChk" checked>하단 기록 번호 뒤에 01/03 번호 붙이기</label></div><details><summary>사용자 지정 비율</summary><div class="fold"><div class="row" style="margin-top:9px;align-items:end"><label class="micro">가로<input id="ratioW" class="field" type="number" min="0.01" max="10000" step="any" value="4" inputmode="decimal"></label><label class="micro">세로<input id="ratioH" class="field" type="number" min="0.01" max="10000" step="any" value="5" inputmode="decimal"></label></div><button class="btn" id="ratioApply" style="margin-top:7px">직접 입력한 비율 적용</button><p class="hint" id="ratioHint">가로 : 세로 (1:4 ~ 4:1)</p></div></details><details><summary>요소별 투명 PNG</summary><div class="fold"><select class="field" id="layerChoice" aria-label="저장할 요소"></select><button class="btn" id="layerSave">선택한 요소 저장</button><p class="hint">현재 위치와 여백을 유지해 같은 크기로 겹칠 수 있어요.</p></div></details><details open><summary>작업 저장과 불러오기</summary><div class="fold"><div class="group"><button class="btn" id="saveBtn">이 브라우저에 저장</button><button class="btn" id="loadBtn" style="margin-top:7px">브라우저에서 불러오기</button><div class="btnrow" style="margin-top:7px"><button class="btn primary" id="projectExport">작업 파일 저장</button><button class="btn" id="projectImportBtn">작업 파일 열기</button></div><input type="file" id="projectImport" accept="application/json,.json" hidden><p class="hint">이미지·로고·스티커·본문까지 모두 포함해요. 브라우저 저장이 막혀 있어도 파일 저장과 복원이 가능해요.</p><button class="btn" id="resetBtn" style="margin-top:7px">처음 상태로 되돌리기</button></div></div></details><details><summary>프리셋 관리</summary><div class="fold"><input class="field" id="presetName" placeholder="프리셋 이름 (예시 · 황혼)"><label class="hint" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="presetText">제목·본문 등 문구까지 함께 저장</label><button class="btn primary" id="presetSave">+ 현재 설정을 프리셋으로 저장</button><div id="presetList" style="margin-top:10px;display:grid;gap:6px"></div><div class="btnrow" style="margin-top:8px"><button class="btn" id="presetExport">현재 프리셋 내보내기</button><button class="btn" id="presetImportBtn">가져오기</button></div><button class="btn" id="presetExportAll" style="margin-top:7px">저장된 프리셋 전체 내보내기</button><input type="file" id="presetImport" accept="application/json,.json" style="display:none"><p class="hint">기본은 디자인(테마·장식·색·글꼴·스티커·배경·로고)만 저장하고, 불러와도 지금 쓰던 글은 그대로 남아요. 현재 프리셋 내보내기는 이름이 없거나 브라우저에 저장하지 않아도 사용할 수 있어요. 이미지도 함께 포함됩니다. 전체 내보내기는 목록을 백업합니다.</p></div></details><p class="hint">직접 넣은 문구와 사진은 현재 브라우저에서 처리해요. 다른 기기나 브라우저로 옮길 때는 설정 파일을 저장해 두세요.</p></section></div>
  </aside>
 </main>
 <dialog id="lightbox"><div class="modalhead"><h2 id="modalTitle">크게 보기</h2><button id="close" data-icon="close" aria-label="닫기"></button></div><div id="gallery"></div><div id="modalFoot"></div></dialog>
@@ -303,8 +362,8 @@ const ASSETS={
    "subalign": "left",
    "signalign": "left",
    "signface": "mono",
-   "layout": "poem",
    "landscape": "auto",
+   "returnRatio": "",
    "overlay": "afterglow,coordgrid,orbitLine,filmBurn,marine,edgeFinish,edgeWeave"
   }
  },
@@ -401,12 +460,13 @@ const ASSETS={
    "subalign": "left",
    "signalign": "left",
    "signface": "mono",
-   "layout": "poem",
    "landscape": "auto",
+   "returnRatio": "",
    "overlay": "quartzSky,nightMargin,coordgrid,flora,edgeFinish,edgeWeave,orbitLine"
   }
  }
-};
+}
+;
 
 function ratioParts(){const p=String(S.ratio||'').split('/').map(Number);return p.length===2&&p.every(n=>Number.isFinite(n)&&n>0)&&p[0]/p[1]>=.25&&p[0]/p[1]<=4?p:[4,5]}
 function syncRatio(){const [a,b]=ratioParts();$('ratioW').value=a;$('ratioH').value=b;document.querySelectorAll('[data-ratio]').forEach(el=>{const [x,y]=el.dataset.ratio.split('/').map(Number);el.classList.toggle('active',Math.abs(a/b-x/y)<1e-9)});$('ratioHint').textContent='현재 비율 '+a+':'+b+' · 가로 : 세로 (1:4 ~ 4:1)'}
@@ -496,7 +556,7 @@ for(const [p,o] of Object.entries(ASSETS)){
  o.txt=o.F.filter(k=>/^(person|(?:title|sub|body|sign|page|date|stamp)In$)/.test(k));
 }
 let pair='j',S={},images={},stickers=[],selected=null,gen=0,tab='text',page=0,zoom=1,curPlan=null,busy=false,timer,renderId=0,editing=false;
-const v=id=>$(id)?.value??'',num=id=>Number(v(id))||0,clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),dbs={},versions={j:0,e:0};
+const v=id=>fieldValue(id),num=id=>Number(v(id))||0,clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),dbs={},versions={j:0,e:0};
 const hexA=(h,a=1)=>{const n=parseInt(h.slice(1),16);return 'rgba('+(n>>16)+','+(n>>8&255)+','+(n&255)+','+clamp(a,0,1)+')'};
 const tempCanvas=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
 function toast(msg){const t=$('toast');if($('lightbox').open)$('lightbox').append(t);else document.body.append(t);t.textContent=msg;t.classList.add('on');clearTimeout(t.timer);t.timer=setTimeout(()=>t.classList.remove('on'),2400)}
@@ -506,7 +566,7 @@ function parts(o,split=false){
  const f=o.f,s=o.S,[w,h]=s.ratio.split('/').map(Number),W=720,H=720*h/w,u=clamp(H/800,.43,1),on=q=>s.overlay.split(',').includes(q),j=o.pair==='j',thin=H<490;
  const horizontal=W/H>1.09,head=split?H*clamp(.51+(+f.headRoom-20)*.008,.43,.65):Math.max(Math.min(H*.18,100),Math.min(385,H*f.headRoom/100)),bottom=Math.max(H*.04,32*u),pad=+f.paddingIn*7.2;
  const show=!!o.still,wide=show&&f.stillLayout==='landscape',side=show&&!wide,band=wide?H*f.stillBand/100:0;
- const edge=split?Math.min(69,37+pad*.72):48+pad,flip=s.align==='right',divider=flip?W-304:304;
+ const edge=split?Math.min(69,44+pad*.72):48+pad,flip=s.align==='right',divider=flip?W-304:304;
  const gutter=s.rule==='on'?19+Number(f.ruleGap):22;
  const X=split?(flip?edge:divider+gutter):edge,R=split?(flip?divider-gutter:W-edge):W-edge;
  const tx1=split?(flip?divider+24:edge):X,tx2=split?(flip?W-edge:divider-24):R;
@@ -529,6 +589,11 @@ function noise(x,y){
 }
 function fbm(x,y,count=5){let res=0,mag=.52;for(let i=0;i<count;i++){res+=noise(x,y)*mag;x=x*2.13+118.7;y=y*2.01+39.1;mag*=.49}return res}
 const paintCache=new Map();
+function sunSource(L){
+ if(L.scenicSide)return .423;
+ if(L.s.align==='center')return L.s.theme==='gold'?.843:.851;
+ return L.s.theme==='gold'?.777:L.s.theme==='nocturne'?.67:.735
+}
 function landscape(L,width,mini=false){
  const {H,head,j,s}=L,cool=isDeep(s.theme);
  const aspect=H/720,CW=mini?350:Math.min(2300,Math.ceil(Math.sqrt(3200000/aspect)),Math.max(1200,width)),CH=mini?128:Math.round(CW*aspect);
@@ -538,12 +603,14 @@ function landscape(L,width,mini=false){
  const hh=mini?CH*1.04:head/H*CH*(j&&!cool?1.22:1);
  const gold=s.theme==='gold',ice=s.theme==='ice',night=s.theme==='nocturne',aqua=s.theme==='aqua';
  const palettes=gold?[[0,43,50,62],[.24,173,115,91],[.45,252,173,117],[.614,244,199,144],[.616,180,105,61],[.736,101,57,48],[.98,44,40,48],[1.34,29,32,43],[2.03,17,24,36],[3.53,6,14,24]]:night?[[0,3,12,27],[.25,16,43,67],[.45,42,74,96],[.55,114,101,101],[.609,244,151,85],[.616,62,76,95],[.72,25,50,72],[.92,13,30,50],[1.41,8,23,39],[3,4,9,21]]:j?(cool?[[0,9,20,36],[.25,25,51,76],[.40,44,84,108],[.54,121,146,148],[.615,196,183,153],[.616,63,103,123],[.7,24,66,88],[.88,17,56,77],[1.3,10,37,56],[2,6,20,36],[3,3,11,22]]:[[0,14,27,40],[.19,54,60,74],[.34,117,84,84],[.49,213,122,76],[.565,251,171,97],[.615,255,190,112],[.616,95,86,79],[.7,50,68,75],[.87,19,55,68],[1.3,10,37,49],[2,7,23,34],[3,4,13,22]]):null;
- const center=L.scenicSide?.423:gold?.777:night?.67:.735,sunY=gold?.499:night?.67:.556,sunR=gold?.034:night?0:.0124;
+ const center=sunSource(L),sunY=gold?.499:night?.67:.556,sunR=gold?.034:night?0:.0124;
+ const centeredSky=s.align==='center'&&!L.scenicSide;
  const flip=s.align==='right';
  const ridge=new Float32Array(CW),ridge2=new Float32Array(CW);
  for(let i=0;i<CW;i++){
   let x=i/CW,g=Math.pow(Math.max(0,1-x*3.2),1.45)+Math.pow(Math.max(0,(x-.785)*4.65),1.17);
   if(night)g+=.32*smooth((x-.68)*4.5)+.21*smooth((.46-x)*3.2);
+  if(centeredSky)g*=.11+.89*smooth((Math.abs(x-center)-.036)*10);
   if(gold)g*=.42;
   ridge[i]=.615-g*(.05+.107*fbm(x*14,13))+(.008-fbm(x*34,13)*.017);
   ridge2[i]=.617-g*(.03+.048*fbm(x*19,2.4))+(.006-fbm(x*67,3.1,4)*.011)
@@ -595,7 +662,7 @@ function landscape(L,width,mini=false){
      r*=side;g*=side+.02;b*=side+.08;
      if(v>ridge[pos]){let q=warm*(night?.22:1);r=46+q*133;g=48+q*61;b=55+q*31}
      if(v>ridge2[pos]){r=21+warm*(night?8:62);g=34+warm*21;b=43+warm*8}
-     if(v<ridge[pos]&&dl<sunR){const z=smooth((sunR-dl)*1900);r=lerp(r,255,z);g=lerp(g,252,z);b=lerp(b,224,z)}
+     if(v<ridge[pos]&&dl<sunR){const z=smooth((sunR-dl)*1650);r=lerp(r,365,z);g=lerp(g,339,z);b=lerp(b,274,z)}
     }else if(v<.985){
      const zz=v-.616,z=zz+.023,fade=1-smooth((zz-.12)*4.2),swell=fbm(u*10+17,Math.log(z)*17,4);
      const wave=fbm(u*8/(.5+z)+swell*1.45,Math.log(z)*28+swell*2.7,4),brush=wave*wave;
@@ -666,7 +733,8 @@ function landscape(L,width,mini=false){
    if(!j&&!L.scenicSide&&v<1.8){const dim=1-.31*(1-smooth((v-1)*1.3))*(s.align==='center'?.5:1-smooth(u*1.43));r*=dim;g*=dim;b*=dim}
    if(j&&!mini&&!L.scenicSide&&v<1.16){
     const left=s.align==='left',right=s.align==='right';
-    const amount=(cool?.42:.64)*(1-smooth((v-.76)*2.5))*(left||right?1-smooth((u-.47)*4.04):.78);
+    const focus=left||right?1-smooth((u-.47)*4.04):.86*(1-smooth((Math.abs(xx)-.094)*(xx>0?3.92:2.18)));
+    const amount=(cool?.42:.64)*(1-smooth((v-.76)*2.5))*focus;
     r*=1-amount;g*=1-amount;b*=1-amount*.83;
    }
    if(j&&cool&&v<.52){const dim=1-.55*smooth((u-.75)*5)*(1-smooth((v-.14)*4));r*=dim;g*=dim;b*=dim}
@@ -704,6 +772,8 @@ function shine(g,x,y,r,col,a=1,turn=0){
 }
 function heavens(g,L){
  const {s,W,H,j,dc,on,den,head,thin}=L,r=rand(5457),cool=isDeep(s.theme),tint=s.decor==='custom'?dc:(j?'#ffe7be':'#fff7df');
+ const header=L.scenicSide?[]:(L.headerInk||[]);
+ const guard=(x,x2,y,y2,pad)=>header.some(b=>b.left<Math.max(x,x2)+pad&&b.right>Math.min(x,x2)-pad&&b.top<Math.max(y,y2)+pad&&b.bottom>Math.min(y,y2)-pad);
  if(!j&&on('orbitLine')){
   g.save();g.fillStyle=tint;
   for(let i=0;i<Math.floor(6400*den);i++){
@@ -723,6 +793,7 @@ function heavens(g,L){
    if(!j&&y>head*.91&&y<H*.88&&x>57&&x<663)a*=.22;
    if(!L.scenicSide&&y>head*.14&&y<head*.88&&(s.align==='left'?x<447:s.align==='right'?x>264:Math.abs(x-360)<270))a*=.24;
    if(j)a*=1-.65*y/height;
+   if(n%31===0&&!L.scenicSide&&((y>L.bodyY&&y<L.end&&x>L.X-8&&x<L.R+8)||guard(x,x,y,y,10)||L.margin?.some(t=>x>t.box.left-6&&x<t.box.right+6&&y>t.box.top-6&&y<t.box.bottom+6)))a*=.12;
    if(n%31===0)shine(g,x,y,2+r()**2*6,tint,a,.1);else dot(g,x,y,radius,tint,a)
   }
  }
@@ -730,17 +801,31 @@ function heavens(g,L){
   const points=j?[[.618,.288,.151,.166],[.213,.212,.086,.098],[.888,.437,.075,.07],[.48,.118,.042,.069],[.813,.263,.076,.066],[.081,.36,.079,.14],[.363,.242,.049,.052],[.92,.17,.041,.067]]:[[.145,.541,.191,.24],[.774,.352,.127,.16],[.593,.078,.082,.105],[.82,.83,.113,.109],[.368,.205,.049,.078],[.215,.85,.103,.185],[.91,.56,.044,.079]];
   for(const [i,p] of points.slice(0,Math.ceil(den*points.length)).entries()){
    let x=p[0]*W,y=p[1]*head,x2=x+p[2]*W,y2=y-p[3]*head;
-   if(!L.scenicSide&&(s.align==='right'?x>290:s.align==='center'?x<650:x<448)&&y>head*.26){y*=.32;y2*=.32}
+   if(!L.scenicSide&&guard(x,x2,y,y2,10)){
+    const sign=s.align==='right'||s.align==='center'&&i%2?-1:1;
+    const mid=sign>0?W-65-r()*56:62+r()*46;
+    x=mid-p[2]*W*.36;x2=mid+p[2]*W*.36;
+    if(guard(x,x2,y,y2,8))continue
+   }
+   if(!L.scenicSide&&!j&&on('quartzSky')&&s.align!=='center'&&(s.align==='left'?x2>445:x<275)&&Math.abs(y/head-.49)<.27)continue;
+   if(!L.scenicSide&&!header.length&&y>L.bodyY-5)continue;
    let gr=g.createLinearGradient(x,y,x2,y2);gr.addColorStop(0,tint);gr.addColorStop(.14,hexA(tint,.57));gr.addColorStop(1,hexA(tint,0));
    line(g,x,y,x2,y2,gr,i===0?1.25:.85,.82);glow(g,x,y,5,5,tint,.55);dot(g,x,y,i<2?1.25:.7,'#fffce5')
   }
  }
  if(!j&&on('quartzSky')){
-  const center=s.align==='center',heroX=L.scenicSide?315:center?360:s.align==='left'?562:158;
-  const top=Math.min(23,H*.035),room=Math.max(12,(L.titleTop??head*.37)-top);
+  const top=Math.min(23,H*.035),empty=!L.scenicSide&&L.headerInk&&!header.length;
+  const room=Math.max(12,(empty?L.bodyY:L.titleTop??head*.37)-top);
+  if(empty&&room<22)return;
+  const center=empty||s.align==='center'&&room>=29,heroX=L.scenicSide?315:center?360:s.align==='right'?158:s.align==='center'?605:562;
   const offset=(s.align!==s.subalign&&L.f.subIn)?Math.min(head*.47,(L.subY??head)-28*L.u):head*.49;
   const cy=L.scenicSide?head*.55:center?top+room*.5:Math.max(top+10,offset);
-  const sz=L.scenicSide?1.12:center?Math.min(.48,room/(cool?153:100)):Math.min(.64,head/250,Math.max(.15,(cy-top)/74));
+  let sz=L.scenicSide?1.12:center?Math.min(.48,room/(cool?153:100)):Math.min(.64,head/250,Math.max(.15,(cy-top)/74));
+  if(!L.scenicSide&&!center){
+   sz=Math.min(sz,(Math.min(heroX,W-heroX)-44)/181);
+   while(sz>.075&&guard(heroX-181*sz,heroX+181*sz,cy-(cool?70:55)*sz,cy+(cool?70:55)*sz,8))sz*=.9;
+   if(sz<=.075)return
+  }
   g.save();g.translate(heroX,cy);g.scale(sz,sz);
   const angle=cool?.155:center?-.14:-.23;
   ellipse(g,0,0,133,18,angle,dc,.85,.8);
@@ -761,10 +846,10 @@ function lightCurtain(g,L){
  const {s,f,W,H,head}=L,warm=!isDeep(s.theme),flip=s.align==='right';
  const hue=s.decor==='custom'?L.dc:({gold:'#ffd4a8',nocturne:'#9acbea',sonar:'#ffdda6',depth:'#b6ebff',ice:'#78ccff',aqua:'#9cfbe0'})[s.theme]||'#bbeaff';
  const w=Math.min(1180,Math.round(g.canvas.width)),h=Math.min(Math.round(w*H/W),Math.round(w*1.45));
- const key=[w,h,H,head,hue,s.theme,L.scenicSide].join('/');
+ const key=[w,h,H,head,hue,s.theme,L.scenicSide,sunSource(L)].join('/');
  if(!shaftCache.has(key)){
   const off=tempCanvas(w,h),ctx=off.getContext('2d'),im=ctx.createImageData(w,h);
-  const c=parseInt(hue.slice(1),16),src=L.scenicSide?(warm?.423:.487):({gold:.777,nocturne:.67,sonar:.735,ice:.56,aqua:.795,depth:.752})[s.theme]||.74;
+  const c=parseInt(hue.slice(1),16),src=warm?sunSource(L):L.scenicSide?.487:({ice:.56,aqua:.795,depth:.752})[s.theme]||.74;
   const rg=rand(1717+sceneIndex(s.theme)*29),N=4096,buf=new Float32Array(N),seed=rg()*340;
   for(let i=0;i<N;i++){
    const p=6*i/N-3;
@@ -863,6 +948,14 @@ function flowers(g,x,y,sc,flip,color){
  }
  for(const [a,b,k,an] of [[77,-113,.93,-.46],[96,-74,.78,-.89],[57,-79,.82,-.16],[76,-44,.72,-.65],[11,-132,.58,.5]])bell(g,a,b,k,an,color);g.restore()
 }
+function sprig(g,x,y,sc,flip,color){
+ g.save();g.translate(x,y);g.scale(sc*flip,sc);g.strokeStyle=color;g.lineWidth=1.55;
+ g.stroke(new Path2D('M7 0 Q-8 -135 17 -127 M5 -49 Q22 -110 27 -78'));
+ g.fillStyle=hexA(color,.26);
+ const leaf=new Path2D('M6 -3 Q22 -42 38 -46 Q28 -14 6 -3 M6 -29 Q-14 -65 -9 -91 Q3 -78 6 -29 M1 -101 Q-10 -128 4 -149 Q12 -134 1 -101');
+ g.fill(leaf);g.stroke(leaf);bell(g,17,-127,.85,-.21,color);bell(g,27,-78,.62,-.12,color);
+ g.restore()
+}
 function framing(g,L){
  const {W,H,u,s,j,on,dc,den,head,hi}=L;const x=24,y=Math.min(23,H*.035);
  if(s.frame!=='none'){
@@ -886,8 +979,12 @@ function framing(g,L){
     const n=Math.floor((H-head*.72-80)/13*(.4+.6*den));
     for(let i=0;i<=n;i++){const py=head*.72+i*13/(.4+.6*den);line(g,0,py,i%5?4:9,py,dc,.85,i%5?.36:.64);if(!(i%10))dot(g,-5,py,1.3,dc,.8)}
    }else{
-    g.scale(L.split&&L.flip===(side===1)?.44:.68,1);
-    const pts=side===1?[[14,.19],[37,.23],[22,.294],[54,.38],[19,.436],[39,.54],[9,.59]]:[[14,.36],[47,.422],[28,.48],[62,.56],[33,.63],[45,.71],[16,.77]];
+    const gap=side===1?Math.min(L.tx1,L.X)-x:W-Math.max(L.tx2,L.R)-x;
+    const scale=clamp((gap-9)/66,.13,.68);
+    const cutoff=Math.min(H,...L.margin.filter(m=>side===1?m.box.left<78:m.box.right>W-78).map(m=>m.box.top-14));
+    const stars=side===1?[[14,.19],[37,.23],[22,.294],[54,.38],[19,.436],[39,.54],[9,.59]]:[[14,.36],[47,.422],[28,.48],[62,.56],[33,.63],[45,.71],[16,.77]];
+    const pts=stars.filter(([,y])=>y*H<cutoff).map(([a,b])=>[a*scale,b]);
+    if(gap<14)g.globalAlpha=0;
     pts.forEach(([x,y],i)=>{if(i)line(g,pts[i-1][0],pts[i-1][1]*H,x,y*H,dc,.7,.34);shine(g,x,y*H,i%3===0?5:2.8,dc,.82)});
    }
    g.restore()
@@ -926,9 +1023,9 @@ function sceneDetail(g,L,head,h,mini){
   }
  }
  if(j&&t==='aqua'){
-  const sc=L.scenicSide?1.36:Math.min(.80,head/162);
+  const sc=L.scenicSide?1.36:Math.min(.615,head/162);
   g.save();
-  const fy=head*(L.scenicSide?.53:.51);g.translate(L.scenicSide?336:s.align==='center'?587:564,fy);g.scale(sc,sc);
+  const fy=head*(L.scenicSide?.53:.51);g.translate(L.scenicSide?336:s.align==='center'?597:593,fy);g.scale(sc,sc);
   g.rotate(-.14);
   const p=new Path2D('M-79 12 Q-87 15 -91 5 C-95 -2 -80 -11 -58 -16 Q-37 -21 -11 -15 C6 -13 21 -13 33 -21 Q37 -20 33 -16 L30 -12 C53 -12 77 -21 91 -31 Q88 -42 74 -46 Q94 -49 99 -38 Q108 -41 120 -34 Q108 -34 99 -28 C82 -11 53 0 31 8 Q-26 28 -79 12 Z');
   const c=g.createLinearGradient(0,-21,0,21);c.addColorStop(0,'#244654');c.addColorStop(.58,'#071a27');c.addColorStop(1,'#1c3740');
@@ -944,17 +1041,17 @@ function sceneDetail(g,L,head,h,mini){
   dot(g,-66,3,1.1,'#a0dadc',.9);
   for(let i=0;i<46;i++){let x=pr()*126-77;dot(g,x,-6+pr()*10,.4+pr()*.66,'#abd6d5',pr()*.26)}
   g.restore();
-  for(let i=0;i<29;i++){let a=pr(),x=(L.scenicSide?212:485)-14*a+15*pr(),y=fy-a*head*.44,r=.5+pr()**4*2.4;ellipse(g,x,y,r,r*.91,0,'#e4fefa',.57,.65*pr())}
+  for(let i=0;i<29;i++){let a=pr(),x=(L.scenicSide?212:537)-14*a+15*pr(),y=fy-a*head*.44,r=.5+pr()**4*2.4;ellipse(g,x,y,r,r*.91,0,'#e4fefa',.57,.65*pr())}
  }
  if(j&&t==='gold'){
   for(let i=0;i<12;i++){
-   const x=(L.scenicSide?236:493)+pr()*171,y=(.23+pr()*.17)*head,sc=pr()*.65+.28;
+   const x=(L.scenicSide?236:s.align==='center'?564:493)+pr()*(s.align==='center'?98:171),y=(.23+pr()*.17)*head,sc=pr()*.65+.28;
    g.save();g.translate(x,y);g.scale(sc,sc);g.rotate(pr()-.65);
    g.strokeStyle='rgba(57,34,34,.75)';g.lineWidth=1.6;g.stroke(new Path2D('M-7 -3 Q-3 -4 0 0 Q2 -5 8 -5'));g.restore()
   }
  }
  if(j&&t==='nocturne'){
-  const x=L.scenicSide?257:520,y=head*.34;
+  const x=L.scenicSide?257:s.align==='center'?566:520,y=head*.34;
   shine(g,x,y,9,'#fff9d9',.98,.27);
   let trail=g.createLinearGradient(x,y,x+146,y-head*.28);
   trail.addColorStop(0,'#fff5cb');trail.addColorStop(1,'#9ecde000');
@@ -1020,28 +1117,43 @@ function tokenize(t,base={},level=0){
  }
  if(i<t.length)out.push({t:t.slice(i),style:base});return out;
 }
-function parseBody(t){
- let lines=t.replace(/\r/g,'').replace(/==((?:(?!==)[\s\S])+?)==/g,(_,q)=>q.split('\n').map(u=>u?'=='+u+'==':'').join('\n')).split('\n'),out=[],within=false;
- for(let line of lines){
-  const clean=line.replace(/[\u200B\u2060\uFEFF\u00AD]/g,''),a=clean.trim();let m,kind='normal',name='',text=clean,level=0;
-  if(!a)kind='gap';
+function parseBody(t,pair='j'){
+ const lines=t.replace(/\r\n?/g,'\n').replace(/==((?:(?!==)[\s\S])+?)==/g,(_,q)=>q.split('\n').map(u=>u?'=='+u+'==':'').join('\n')).split('\n'),out=[];
+ const pairs={'“':'”','「':'」','『':'』','"':'"','‘':'’','«':'»'};
+ const unstyle=s=>s.trim().replace(/^(?:==|~~|\*\*|__|\*)+|(?:==|~~|\*\*|__|\*)+$/g,'');
+ let within='',id=0;
+ for(const line of lines){
+  const clean=line.replace(/[\u200B\u2060\uFEFF\u00AD]/g,''),a=clean.trim(),prev=out.at(-1);
+  const who=a.match(/^([\p{L}\p{N}_·. -]{1,32}?)\s*[｜|]\s*(\S.*)$/u);
+  let kind='normal',name='',text=clean,level=0,m;
+  const continuation=!!within&&!who&&!!a;
+  if(!a){kind='gap';within=''}
+  else if(who||continuation){
+   kind='speech';name=who?who[1].trim():prev.name;text=who?who[2]:a;
+   const plain=unstyle(text),close=pairs[plain[0]];
+   if(who)within=close&&!plain.slice(1).includes(close)?close:'';
+   else if(plain.includes(within))within=''
+  }
   else if(/^(-{3,}|\*{3,}|_{3,})$/.test(a))kind='rule';
-  else if(m=a.match(/^([\p{L}\p{N}_·. -]{1,32}?)\s*[｜|]\s*(\S.*)$/u)){kind='speech';name=m[1].trim();text=m[2];within=false}
   else if(m=a.match(/^(#{1,3})\s+(.+)/)){kind='heading';level=m[1].length;text=m[2]}
   else if(/^>/.test(a)){text=a.replace(/^>\s?/,'');kind='quote'}
   else if(m=a.match(/^([-•*]|\d+[.)])\s+(.+)$/)){name=/\d/.test(m[1])?m[1]:'•';text=m[2];kind='list'}
   else{
-   const q=a.replace(/^(?:==|~~|\*\*|__|\*)+|(?:==|~~|\*\*|__|\*)+$/g,'');
-   const closer=({'“':'”','「':'」','『':'』','"':'"'})[q[0]];
-   if(within){kind='speech';if(q.includes(within))within=false}
-   else if(closer){if(q.endsWith(closer)&&q.length>1)kind='speech';else if(!q.slice(1).includes(closer)){kind='speech';within=closer}}
+   const q=unstyle(a),closer=pairs[q[0]];
+   if(closer&&(q.length>1&&q.endsWith(closer)||!q.slice(1).includes(closer))){
+    kind='speech';text=a;
+    if(!q.slice(1).includes(closer))within=closer
+   }
   }
+  // An explicit return remains a line, while consecutive speech shares one block.
+  const same=kind==='speech'&&prev?.kind==='speech'&&prev.name===name&&(continuation||!!name||pair==='j');
+  if(!same)id++;
   const tokens=[];
   for(const {t,style} of tokenize(text,{bold:kind==='heading'})){
    const pieces=t.match(/\s+|[^\s]+/gu)||[];
    for(const p of pieces)tokens.push({t:p,style,space:/^\s/.test(p)})
   }
-  out.push({kind,name,level,tokens});
+  out.push({kind,name,level,tokens,id});
  }
  while(out.at(-1)?.kind==='gap')out.pop();while(out[0]?.kind==='gap')out.shift();
  return out
@@ -1050,7 +1162,8 @@ function typeset(L,blocks,fontSize,limit=Infinity){
  const {f,s,X,R,u}=L,fw=R-X,a=family(f.fontIn),gap=+f.letterSpacingIn,rows=[];
  let total=0;
  for(let k=0;k<blocks.length;k++){
-  let {kind,name,level,tokens}=blocks[k],speaker=kind==='speech',quote=kind==='quote'||speaker&&s.dialogue==='quote',bar=speaker&&s.dialogue==='bar',id=k;
+  let {kind,name,level,tokens}=blocks[k],speaker=kind==='speech',quote=kind==='quote'||speaker&&s.dialogue==='quote',bar=speaker&&s.dialogue==='bar',id=blocks[k].id;
+  const begins=blocks[k-1]?.id!==id,ends=blocks[k+1]?.id!==id;
   let size=fontSize*(level?[0,1.3,1.17,1.08][level]:1),lh=size*+f.lineHeight;
   if(kind==='gap'||kind==='rule'){const h=kind==='gap'?size*f.paraGapIn:lh;rows.push({id,kind,h});total+=h;continue}
   const sep=kind==='list'?'space':f.speechSep;
@@ -1061,8 +1174,8 @@ function typeset(L,blocks,fontSize,limit=Infinity){
   let max=Math.max(1,fw-pad*2-nameW-spacer),arr=[],used=0,first=rows.length;
   const flush=()=>{
    while(arr.length&&arr.at(-1).space)used-=arr.pop().w;
-   let h=Math.max(lh,name&&rows.length===first?namePx*1.27:0);
-   const row={id,kind,arr,used,h,pad,quote,bar,size,name,sep,nameW,spacer,namePx,first:rows.length===first,last:false,lh};
+   let h=Math.max(lh,name&&begins&&rows.length===first?namePx*1.27:0);
+   const row={id,kind,arr,used,h,pad,quote,bar,size,name,sep,nameW,spacer,namePx,first:begins&&rows.length===first,last:false,lh};
    total+=h;rows.push(row);arr=[];used=0
   };
   function add(t,style,space,font,w){arr.push({t,style,space,font,w});used+=w}
@@ -1083,7 +1196,7 @@ function typeset(L,blocks,fontSize,limit=Infinity){
    if(str)add(str,style,false,font,tw)
   }
   if(arr.length||rows.length===first)flush();
-  let last=rows.at(-1);last.last=true;
+  let last=rows.at(-1);last.last=ends;last.lineEnd=true;
   // Rebalance only wrapped rows inside a paragraph. Explicit returns remain intact.
   if(rows.length>first+1&&s.bodyalign!=='justify'&&(L.split||s.bodyalign==='center')){
    const prev=rows.at(-2);
@@ -1105,7 +1218,11 @@ function typeset(L,blocks,fontSize,limit=Infinity){
     }
    }
   }
-  if(speaker||quote){let dy=quote?.12*size:.065*size;rows[first].before=dy;rows[first].h+=dy;last.h+=dy;last.after=dy;total+=dy*2}
+  if(speaker||quote){
+   const dy=quote?.16*size:.08*size;
+   if(begins){rows[first].before=dy;rows[first].h+=dy;total+=dy}
+   if(ends){last.h+=dy;last.after=dy;total+=dy}
+  }
   if(total>limit)return {rows,total}
  }
  return {rows,total}
@@ -1142,13 +1259,18 @@ function plan(o,manual=false){
  const [a,b]=o.S.ratio.split('/').map(Number);
  const mode=o.S.landscape,hasTitle=o.f.titleIn.trim()||o.f.subIn.trim();
  const canSplit=a/b>1.09&&mode!=='stack';
- const blocks=parseBody(o.f.bodyIn);
+ const blocks=parseBody(o.f.bodyIn,o.pair);
  if(canSplit&&mode==='split')return compose(o,manual,true,blocks);
- if(canSplit&&hasTitle&&o.f.bodyIn.trim()&&!o.still&&o.f.bodyIn.replace(/\s/g,'').length<=180){
+ if(canSplit&&hasTitle&&o.f.bodyIn.trim()&&!o.still){
   const side=compose(o,manual,true,blocks);
-  if(!side.tooSmall&&side.pages.length===1&&side.sz>=Math.min(+o.f.bodySize,13))return side;
+  if(!side.tooSmall&&side.pages.length===1&&side.sz>=+o.f.bodySize)return side;
   const stacked=compose(o,manual,false,blocks);
-  if(!side.tooSmall&&side.pages.length<stacked.pages.length)return side;
+  if(side.tooSmall)return stacked;
+  if(stacked.tooSmall||side.pages.length<stacked.pages.length)return side;
+  if(side.pages.length===1&&stacked.pages.length===1){
+   const short=o.f.bodyIn.replace(/\s/g,'').length<=180;
+   if(side.sz>stacked.sz||short&&side.sz>=Math.min(13,+o.f.bodySize,stacked.sz))return side
+  }
   return stacked
  }
  return compose(o,manual,false,blocks)
@@ -1157,7 +1279,10 @@ function compose(o,manual,split,blocks){
  const L=parts(o,split),{f,s,X,R,H,thin,u,end,head,tx1,tx2,j,on}=L;
  const titleFont=family(f.titleFontIn),center=s.align==='center';
  const title=f.titleIn.trim(),sub=f.subIn.trim(),hasText=title||sub;
- const tw=split?tx2-tx1:Math.min(tx2-tx1,center?590:!j&&on('quartzSky')?383:429);
+ const feature=j&&s.bgmode==='theme';
+ const centerMax=feature?({gold:434,sonar:463,aqua:351,nocturne:369})[s.theme]||590:590;
+ const edgeMax=!j&&on('quartzSky')?383:feature&&s.theme==='aqua'?Math.max(290,510-L.edge):429;
+ const tw=split?tx2-tx1:Math.min(tx2-tx1,center?centerMax:edgeMax);
  const upperLimit=Math.min(23,H*.035)+(split?16:24)*u;
  const onTitleSide=split&&!j&&on('flora')&&s.flowerside!==(L.flip?'left':'right');
  const flowerBase=L.foot-Math.max(21,32*u),flowerScale=+f.flowerSize/100*u;
@@ -1184,7 +1309,12 @@ function compose(o,manual,split,blocks){
   tsize*=clamp((maxBlock-space-keep)/Math.max(1,th),.05,1)
  }
  const shift=(+f.titleGapIn-10)*Math.max(.6,u);
- const bandPos=split?H*.617+(head-H*.51)*.54:head*.5+Math.min(23,H*.035)*.5;
+ let bandPos=split?H*.617+(head-H*.51)*.54:head*.5+Math.min(23,H*.035)*.5;
+ if(feature&&center&&!split&&!isDeep(s.theme)&&title&&sub){
+  const seam=head*.616*1.22;
+  const move=seam-(bandPos-tht*.5+th+space*.5);
+  if(Math.abs(move)<13)bandPos+=move
+ }
  const ceiling=split?titleEnd:Math.min(H*.57,end-45*u);
  const start=clamp(Math.max(upperLimit+10*u,bandPos-tht*.5)+shift,titleStart,Math.max(titleStart,ceiling-tht));
  const titleY=start+tbox.up,subY=start+th+space+sbox.up;
@@ -1210,7 +1340,15 @@ function compose(o,manual,split,blocks){
  }
  result=typeset(L,blocks,sz);
  let pages=splitLines(result.rows,avail);
- return Object.assign(L,{lines,tw,step,tsize,ssize,titleY,subY,divY,bodyY:y,avail,sz,pages,tooSmall:result.rows.some(q=>q.kind!=='gap'&&q.h>avail+.5)||R-X<48||end<y-1});
+ const headerInk=[];
+ const reserve=(t,align,cy,width,box)=>{
+  if(!t)return;
+  const w=Math.min(width,tw),left=align==='left'?tx1:align==='right'?tx2-w:(tx1+tx2-w)/2;
+  headerInk.push({left,right:left+w,top:cy-box.up,bottom:cy+box.down})
+ };
+ lines.forEach((t,i)=>reserve(t,s.align,titleY+i*step,widthOf(t,fnt(titleFont,tsize),-tsize*.036),tbox));
+ reserve(sub,s.subalign,subY,widthOf(sub,fnt(mono,ssize),1.6),sbox);
+ return Object.assign(L,{lines,tw,step,tsize,ssize,titleY,subY,divY,headerInk,bodyY:y,avail,sz,pages,tooSmall:result.rows.some(q=>q.kind!=='gap'&&q.h>avail+.5)||R-X<48||end<y-1});
 }
 function numOf(n){return Number(n)||0}
 function highlight(g,x,y,w,sz,f,s){
@@ -1222,21 +1360,62 @@ function highlight(g,x,y,w,sz,f,s){
  else{g.beginPath();g.roundRect(x,y-.6*sz,w,1.2*sz,st==='round'?sz*.22:0);if(st==='box')g.stroke();else g.fill()}
  g.restore()
 }
-function writeBody(g,L,rows){
- const {X,R,f,s,ac,bodyY,avail}=L;
+// Preserve markdown runs, never stretch the last line before an explicit return.
+function justifyLine(arr,slack,size){
+ if(slack<=.02)return arr;
+ const count=arr.reduce((n,z)=>n+(z.space?1:0),0);
+ const space=count?Math.min(slack/count,size*.54):0,rest=slack-space*count;
+ if(rest<=.02)return arr.map(a=>a.space?{...a,w:a.w+space}:a);
+ const n=arr.reduce((t,a)=>t+(a.space?0:chars(a.t).length),0);
+ if(n<2)return arr;
+ const track=rest/(n-1);let remaining=n;
+ return arr.map(a=>{
+  if(a.space)return {...a,w:a.w+space};
+  const len=chars(a.t).length;remaining-=len;
+  return {...a,track,w:a.w+(len-(remaining===0?1:0))*track}
+ })
+}
+// Decorations and text use the same coordinates, including hard breaks and speaker indents.
+function placeRows(L,rows){
+ const {X,R,s,bodyY,avail}=L;
  let height=rows.reduce((t,r)=>t+r.h,0),y=bodyY+Math.max(0,avail-height)*({top:0,center:.5,bottom:1}[s.bpos]||0);
- const align=s.bodyalign,sp=+f.letterSpacingIn;
- g.save();g.beginPath();g.rect(X-5,bodyY-1,R-X+10,avail+3);g.clip();g.textBaseline='middle';g.textAlign='left';
+ const align=s.bodyalign,factor=align==='center'?.5:align==='right'?1:0;
+ const groups=new Map();
+ for(const r of rows){
+  if(!r.arr)continue;
+  if(!groups.has(r.id))groups.set(r.id,{first:r,h:0,span:0});
+  const group=groups.get(r.id);group.h+=r.h;group.span=Math.max(group.span,r.used)
+ }
+ const placed=[];
  for(const q of rows){
-  let {kind,first,h,pad,arr,used,size,name,nameW,namePx,spacer,sep,bar,quote}=q;
-  if(kind==='gap'){y+=h;continue}
-  const cy=y+(h+(q.before||0)-(q.after||0))/2;
-  if(kind==='rule'){line(g,X,cy,R,cy,ac,.8,.47);y+=h;continue}
-  const full=R-X-pad*2-nameW-spacer,spaceCount=arr.reduce((n,z)=>n+(z.space?1:0),0),extra=!q.last&&align==='justify'&&spaceCount?(full-used)/spaceCount:0;
-  let x=X+pad+(Math.max(0,full-used)*(align==='center'?.5:align==='right'?1:0));
-  if(name&&align==='center'&&(!q.first||!q.last))x=X+pad;
-  if(quote){g.fillStyle=hexA(ac,.078);g.fillRect(X,y,R-X,h+.2)}
-  if(quote||bar){const barX=quote?X:(!q.first||!q.last)?X+1:x-size*.52;line(g,barX,y+(q.first?size*.13:0),barX,y+h-(q.last?size*.13:0),ac,1.7,.75)}
+  const {kind,h,pad,used,size,name,nameW,namePx,spacer,bar,quote}=q;
+  const top=y,cy=y+(h+(q.before||0)-(q.after||0))/2;y+=h;
+  if(kind==='gap')continue;
+  if(kind==='rule'){placed.push({q,cy,ink:{left:X,right:R,top:cy-1,bottom:cy+1}});continue}
+  const group=groups.get(q.id),first=group.first===q;
+  const full=R-X-pad*2-nameW-spacer;
+  const justify=align==='justify'&&!q.lineEnd;
+  const left=X+pad+Math.max(0,full-group.span)*factor;
+  const x=name?left:X+pad+Math.max(0,full-used)*factor;
+  const reach=.64*Math.max(size,first&&name?namePx:0);
+  const ink={left:quote?X:bar?left-size*.52:x+(first?0:nameW+spacer),right:quote?R:x+nameW+spacer+(justify?full:used),top:quote||bar?top:cy-reach,bottom:quote||bar?y:cy+reach};
+  placed.push({q,cy,group,first,full,justify,left,x,y:top,ink})
+ }
+ return placed
+}
+function writeBody(g,L,rows){
+ const {X,R,s,f,ac,bodyY,avail}=L,sp=+f.letterSpacingIn;
+ g.save();g.beginPath();g.rect(X-5,bodyY-1,R-X+10,avail+3);g.clip();g.textBaseline='middle';g.textAlign='left';
+ for(const row of placeRows(L,rows)){
+  const {q,cy,group,first,full,justify,left,y}=row;
+  let {kind,arr,used,size,name,nameW,namePx,spacer,sep,bar,quote}=q,x=row.x;
+  if(kind==='rule'){line(g,X,cy,R,cy,ac,.8,.47);continue}
+  if(justify)arr=justifyLine(arr,full-used,size);
+  if(first&&quote){g.fillStyle=hexA(ac,.078);g.fillRect(X,y,R-X,group.h)}
+  if(first&&(quote||bar)){
+   const bx=quote?X:left-size*.52;
+   line(g,bx,y+size*.13,bx,y+group.h-size*.13,ac,1.7,.75)
+  }
   if(name){
    if(first){
     const al=f.talkerAlign||'left';
@@ -1251,9 +1430,9 @@ function writeBody(g,L,rows){
   }
   let start=x;
   for(let i=0;i<arr.length;i++){
-   const a=arr[i],w=a.w+(a.space?extra:0);
+   const a=arr[i],w=a.w;
    if(a.style.hl&&a.style!==arr[i-1]?.style){
-    let n=i,len=0;while(n<arr.length&&a.style===arr[n].style){len+=arr[n].w+(arr[n].space?extra:0);n++}
+    let n=i,len=0;while(n<arr.length&&a.style===arr[n].style){len+=arr[n].w;n++}
     highlight(g,x-1,cy,len+2,size,f,s)
    }
    if(a.style.code){g.fillStyle=hexA(ac,.13);g.fillRect(x,cy-size*.58,w,size*1.16)}
@@ -1261,15 +1440,14 @@ function writeBody(g,L,rows){
   }
   x=start;
   for(const a of arr){
-   const {style,t,font}=a,w=a.w+(a.space?extra:0),color=kind==='speech'?f.dialogueColorIn:f.textIn;
-   g.save();setup(g,font,sp);g.fillStyle=color;
+   const {style,t,font}=a,w=a.w,color=kind==='speech'?f.dialogueColorIn:f.textIn;
+   g.save();setup(g,font,sp+(a.track||0));g.fillStyle=color;
    if(s.glow==='on'){g.shadowColor=hexA(ac,.61);g.shadowBlur=7*g.getTransform().a}
    if(style.strike)g.globalAlpha*=.75;
    if(!a.space)g.fillText(t,x,cy);
    if(style.strike||style.under){const py=cy+(style.strike?0:.56)*size;line(g,x,py,x+w,py,color,size*.05)}
    g.restore();x+=w
   }
-  y+=h
  }
  g.restore()
 }
@@ -1339,30 +1517,86 @@ function backdrop(g,L){
  }
  if(+f.shadeIn>0){g.fillStyle=hexA('#000000',+f.shadeIn/100);g.fillRect(0,0,W,H)}
 }
-function accentArt(g,L){
- const {j,o,s,f,W,H,head,dc,on,ac,u,thin,den,top,end}=L;
+// First try the chosen inset, then use a smaller motif within the same margin.
+// Page-specific layout never changes text size or pagination.
+function marginArt(L,idx){
+ const {s,W,H,u,foot,f,split,flip,on,j}=L,out=[];
+ const avoid=[...L.headerInk,...placeRows(L,L.pages[idx]).map(r=>r.ink)];
+ if(L.show){
+  const w=L.side?f.stillWidth*7.2:L.R-L.X,h=L.side?L.end-L.top:L.band;
+  const left=clamp(L.side?L.R+12+f.stillX*7.2:L.X,0,W-w);
+  const top=clamp(L.side?L.top+f.stillY*H/100:L.top-h-12,0,H-h);
+  avoid.push({left,top,right:left+w,bottom:top+h})
+ }
+ const within=(b,dx=7,dy=5)=>b.top>Math.max(25,split?H*.36:L.bodyY-5)&&b.left>=34&&b.right<=W-34&&b.bottom<=foot-Math.max(17,21*u)&&
+   !avoid.some(v=>v.left<b.right+dx&&v.right>b.left-dx&&v.top<b.bottom+dy&&v.bottom>b.top-dy);
+ const store=(part,box)=>{out.push({...part,box});avoid.push(box)};
+ if(!j&&on('flora')){
+  for(const dir of [1,-1]){
+   if(s.flowerside===(dir===1?'right':'left'))continue;
+   const size=(split&&(dir===1?!flip:flip)?L.titleFlower:L.flowerScale)*(dir===-1&&s.flowerside==='both'?.85:1);
+   const origin=24+Number(f.flowerInset),y=L.flowerBase;
+   const bouquet=(type,inset,scale,yy)=>{
+    const x=dir===1?inset:W-inset,single=type==='sprig';
+    const start=x-dir*(single?13:15)*scale,end=x+dir*(single?42:132)*scale;
+    const box={left:Math.min(start,end),right:Math.max(start,end),top:yy-(single?152:189)*scale,bottom:yy+1};
+    if(!within(box))return false;
+    store({type,x,y:yy,scale,dir},box);return true
+   };
+   let placed=false;
+   for(const k of [1,.9,.78,.66,.54]){
+    const sc=k*size,min=Math.max(35+15*sc,38);
+    if([Math.max(origin,min),Math.max(min,origin-11),min].some(inset=>bouquet('flowers',inset,sc,y))){placed=true;break}
+   }
+   if(!placed){
+    for(const sc of [.54,.46,.36,.29,.22,.17,.13].filter(z=>z<=size*1.12+.04)){
+     if(bouquet('sprig',36+sc*13,sc,y))break
+    }
+   }
+  }
+ }
+ if(j&&on('marine')){
+  const drift=(origin,offset,size,angle)=>{
+   for(const k of [1,.81,.62,.46,.3]){
+    const scale=k*size*u;
+    if(scale<.092)return;
+    const edge=35+scale*56;
+    const base=foot-Math.max(20,offset*u)-scale*117;
+    for(const x of [origin,origin>360?W-edge:edge]){
+     for(const y of [base,foot-Math.max(19,22*u)-scale*117,base-37*u]){
+      const box={left:x-56*scale,right:x+56*scale,top:y-41*scale,bottom:y+117*scale};
+      if(within(box)){store({type:'jelly',x,y,scale,angle},box);return}
+     }
+    }
+   }
+  };
+  drift(622,29,.76,.29);
+  if(H>=450)drift(562,26,.39,-.15);
+  if(L.den>.35)drift(70,131,.32,.27)
+ }
+ return out
+}
+function accentArt(g,L,idx){
+ const {j,s,f,dc,on,u}=L;
  g.save();g.globalAlpha*=L.fade;
  scenic(g,L,true);
- if(j){
-  if(on('marine')&&H>=450){
-   let r=rand(928);g.save();g.globalAlpha*=.63;
-   const tint=s.decor==='custom'?dc:'#aedfdf';if(o.f.bodyIn.length>120||s.bodyalign!=='center')g.globalAlpha*=.5;
-   jelly(g,622,H-147*u,.76*u,.29,tint,r);jelly(g,562,H-112*u,.39*u,-.15,tint,r);
-   if(den>.35)jelly(g,70,H-219*u,.32*u,.27,tint,r);g.restore()
+ const r=rand(928);
+ for(const m of L.margin){
+  g.save();
+  if(m.type==='jelly'){
+   g.globalAlpha*=.63;
+   jelly(g,m.x,m.y,m.scale,m.angle,s.decor==='custom'?dc:'#aedfdf',r)
+  }else{
+   g.globalAlpha*=L.split?.8:.93;
+   (m.type==='sprig'?sprig:flowers)(g,m.x,m.y,m.scale,m.dir,dc)
   }
+  g.restore()
+ }
+ if(j){
   if(on('afterglow'))anchor(g,s.signalign==='center'&&f.signIn?86:360,L.foot,.94*u,dc)
  }else{
-  if(on('flora')){
-   g.save();const wide=o.f.bodyIn.length>145||s.bodyalign!=='center',sc=L.flowerScale;
-   g.globalAlpha*=wide?.62:.93;
-   const y=L.flowerBase,inset=24+Number(f.flowerInset);
-   if(L.split)g.globalAlpha*=.78;
-   if(s.flowerside!=='right')flowers(g,inset,y,L.flip?sc:L.titleFlower,1,dc);
-   if(s.flowerside!=='left')flowers(g,W-inset,y,(L.flip?L.titleFlower:sc)*(s.flowerside==='both'?.85:1),-1,dc);
-   g.restore()
-  }
   if(on('edgeWeave')){
-   const yy=L.foot,xx=s.signalign==='center'&&f.signIn?110:360;ellipse(g,xx,yy,55*u,10*u,-.13,dc,.9,.62);ellipse(g,xx,yy,32*u,16*u,.28,dc,.75,.56);shine(g,xx,yy,10*u,dc,1);shine(g,xx+48*u,yy-9*u,5*u,dc)
+   const yy=L.foot,xx=s.signalign==='center'&&f.signIn?115:360;ellipse(g,xx,yy,55*u,10*u,-.13,dc,.9,.62);ellipse(g,xx,yy,32*u,16*u,.28,dc,.75,.56);shine(g,xx,yy,10*u,dc,1);shine(g,xx+48*u,yy-9*u,5*u,dc)
   }
  }
  g.restore()
@@ -1433,7 +1667,8 @@ function render(canvas,L,idx,layer='all'){
  g.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);g.clearRect(0,0,W,H);
  g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
  if(yes('background'))backdrop(g,L);
- if(yes('decoration'))accentArt(g,L);
+ if(yes('decoration')||yes('frame'))L.margin=marginArt(L,idx);
+ if(yes('decoration'))accentArt(g,L,idx);
  if(yes('frame')){g.save();g.globalAlpha=L.fade;framing(g,L);g.restore()}
  if(L.show&&yes('still'))still(g,L);
  if(yes('logo'))drawLogo(g,L);
@@ -1462,7 +1697,7 @@ function merge(base,o){
  if(o.S?.align&&!o.S.subalign)n.S.subalign=o.S.align;
  if(o.studioVersion===5&&o.f&&!o.f.titleWrap&&+o.f.titleSize===38)n.f.titleSize=c.D.titleSize;
  if(!o.studioVersion&&o.S){
-  n.S.layout='custom';if(n.bg&&!o.backgroundModeVersion)n.S.bgmode='image'
+  if(n.bg&&!o.backgroundModeVersion)n.S.bgmode='image'
  }
  if(Number(o.studioVersion||0)<5&&o.f){
   if(o.f?.sideMode&&o.f.sideMode!=='photo'&&'still' in o)n.still='';
@@ -1472,13 +1707,16 @@ function merge(base,o){
   if(o.f.subIn==='HAN JAEJUN   ×   HAN DOJUN')n.f.subIn=c.D.subIn;
  }
  n.S.overlay=Array.from(new Set(n.S.overlay.split(',').filter(k=>Object.hasOwn(info[n.pair].art,k)))).join(',');
+ if(n.pair==='j'&&!n.S.overlay.split(',').includes('orbitLine'))n.f.beamPower=0;
  let [a,b]=n.S.ratio.split('/').map(Number);if(!(a>0&&b>0&&a/b>=.25&&a/b<=4))n.S.ratio='4 / 5';
+ const back=n.S.returnRatio.split('/').map(Number);
+ if(back.length!==2||!back.every(t=>t>0&&Number.isFinite(t))||back[0]/back[1]<.25||back[0]/back[1]>1.09||a/b<=1.09)n.S.returnRatio='';
  return n
 }
 function apply(o){
  S={...o.S};images=Object.fromEntries(['bg','still','logo','stamp'].map(k=>[k,o[k]||'']));
  stickers=o.stk.map(i=>({...i}));selected=null;
- for(let k of ASSETS[pair].F){$(k).value=o.f[k];if($(k).tagName==='SELECT'&&$(k).selectedIndex<0)$(k).value=ASSETS[pair].D[k]}
+ for(let k of ASSETS[pair].F){fieldSet($(k),o.f[k]);if($(k).tagName==='SELECT'&&$(k).selectedIndex<0)$(k).value=ASSETS[pair].D[k]}
  page=0;syncBtns();redraw();loadFont()
 }
 function noteChange(){
@@ -1522,7 +1760,7 @@ function syncBtns(){
  for(const b of all('[data-position]')){
   const k=b.dataset.position,a=S[k];b.setAttribute('aria-pressed',String(a===b.dataset.at))
  }
- for(const k of [...stateKeys,'layout'])for(const b of all('button[data-'+k+']')){
+ for(const k of stateKeys)for(const b of all('button[data-'+k+']')){
   const active=b.dataset[k]===(k==='flowerside'&&!S.overlay.split(',').includes('flora')?'none':S[k])&&(k!=='theme'||S.bgmode==='theme');b.classList.toggle('active',active);b.setAttribute('aria-pressed',active)
  }
  all('[data-overlay]').forEach(b=>{
@@ -1530,15 +1768,11 @@ function syncBtns(){
   b.classList.toggle('active',isOn);b.setAttribute('aria-pressed',isOn)
  });
  if(pair==='j')document.querySelector('[data-overlay="coordgrid"]').textContent=isDeep(S.theme)?'수중 반짝임':'별빛과 유성';
- $('copyShade').parentElement.hidden=!images.bg||S.bgmode!=='image';$('clearBg').hidden=!images.bg;$('bgMsg').textContent=images.bg?'배경 사진을 등록했어요. 다른 배경을 쓰다가도 사진 버튼으로 돌아올 수 있어요.':'사진을 선택하거나 여기로 끌어다 놓으세요. 글과 장식은 그대로 유지돼요.';
- syncRatioUI();updateHistory();syncSlider();layers();
+ showOptions();
+ syncRatioUI();updateHistory();syncNumbers();layers();
 }
-function syncSlider(){
+function syncNumbers(){
 
- all('input[type=range]').forEach(b=>{const value=b.id.startsWith('hlOp')?Math.round(b.value*100)+'%':String(+b.value);
-  b.style.setProperty('--val',(b.value-b.min)/(b.max-b.min)*100+'%');
-  if(b.meter)b.meter.textContent=value+(b.suffix||'')
- });
  $('cnt').textContent=v('bodyIn').replace(/\s/g,'').length+'자 · 공백 제외';
  $('person1').textContent=v('personA')||'화자 1';$('person2').textContent=v('personB')||'화자 2';
  showExportDimensions();const {width,height}=exportDimensions();$('dims').textContent=width+' × '+height+' px'
@@ -1547,7 +1781,7 @@ function setTab(k){
  if(editing&&k!=='text')largeEdit(false);tab=k;
  for(const n of all('.section'))n.hidden=n.id!=='sec-'+k;
  for(const b of all('[data-tab]')){b.classList.toggle('active',b.dataset.tab===k);b.setAttribute('aria-pressed',b.dataset.tab===k)}
- if(k==='style')previews();if(k==='export')layers();$('scroll').scrollTop=0
+ if(k==='photo')previews();if(k==='export')layers();$('scroll').scrollTop=0
 }
 function jump(node){
  for(let p=node;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;
@@ -1566,20 +1800,21 @@ function previews(){
 function switchPair(p,initial=false){
  if(!initial&&pair===p)return;
  if(!initial){flush();P[pair]=current();if(editing)largeEdit(false)}
- pair=p;buttons('overlayBtns',{...info[pair].art,none:'모두 끄기'},'overlay');zoom=1;
+ pair=p;
+ const art={...info[pair].art};if(p==='e')delete art.flora;else delete art.orbitLine;
+ buttons('overlayBtns',{...art,none:'모두 끄기'},'overlay');zoom=1;
  apply(P[p]);prefs[p].last=P[p]=current();setTab(tab);showPresets();renderNow()
 }
 function redraw(){if(!renderId)renderId=requestAnimationFrame(renderNow)}
 const sourceCanvas=tempCanvas(720,900);
 function renderNow(){
- if(renderId)cancelAnimationFrame(renderId);renderId=0;syncSlider();
+ if(renderId)cancelAnimationFrame(renderId);renderId=0;syncNumbers();
  const l=curPlan=plan(current()),cv=sourceCanvas,w=Math.round(Math.min(1440,Math.sqrt(2600000*l.W/l.H))),h=Math.round(w*l.H/l.W);
- $('landOptions').hidden=!l.horizontal;
+ showLayout(l);
  const note=$('titleNote');
  note.hidden=!l.lines.length||l.tsize>=+l.f.titleSize-.5;
  note.textContent=note.hidden?'':'현재 여백에 맞춰 '+l.lines.length+'줄 · '+Math.round(l.tsize)+'px로 표시해요.';
- $('ruleGap').closest('label').hidden=S.rule!=='on';
- $('landOptions').querySelector('.label').textContent='가로형 배치'+(S.landscape==='auto'?(l.split?' · 좌우':' · 상하'):'');
+ showOptions();
  $('viewer').parentElement.classList.toggle('wideImage',l.W>=l.H);
  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
  page=clamp(page,0,l.pages.length-1);render(cv,l,page);fitViewer();handles();
@@ -1612,28 +1847,28 @@ function chooseTheme(theme){
  for(let [i,k] of ['accentIn','textIn','dialogueColorIn'].entries())if(m.colors.some(q=>q[i].toLowerCase()===v(k).toLowerCase()))$(k).value=m.colors[idx][i];
  if(S.bgmode!=='theme')S.bgmode='theme'
 }
-function useLayout(type){
- const a=ASSETS[pair],long=type==='full';
- S.layout=type;S.bodyalign=type==='poem'?'center':'left';S.bpos=long?'top':'center';
- for(let k of ['bodySize','lineHeight','paddingIn','paraGapIn'])$(k).value=long?({bodySize:18,lineHeight:1.6,paddingIn:2,paraGapIn:.5})[k]:(k==='paddingIn'?2:a.D[k]);
-}
-function update(){changed(true)}
-function prepareSliders(){
- const idMap={bodySize:'bodySizeVal',titleSize:'titleSizeVal',subSize:'subSizeVal',smallSize:'smallSizeVal',lineHeight:'lineVal',paddingIn:'paddingVal',titleGapIn:'titleGapVal',letterSpacingIn:'letterSpacingVal',paraGapIn:'paraGapVal',hlOp:'hlOpVal',shadeIn:'shadeVal',bgOpacityIn:'bgOpacityVal',bgAng:'bgAngVal',hlShift:'hlShiftVal',bgX:'bgXVal',bgY:'bgYVal',bgZ:'bgZVal'};
- for(const b of all('.range')){
-  let meter=$(idMap[b.id]||b.id+'Out');
-  if(!meter){meter=document.createElement('output');meter.className='meter';const near=b.previousElementSibling;
-   if(near?.matches('.label,span'))near.append(meter);else{meter.style.float='right';b.before(meter)}
-  }
-  b.suffix=({paddingIn:'%',titleGapIn:'px',flowerSize:'%',beamPower:'%',subGap:'px',flowerInset:'px',letterSpacingIn:'px',paraGapIn:'em',shadeIn:'%',bgOpacityIn:'%',bgAng:'°',hlShift:'px',bgX:'%',bgY:'%',bgZ:'%',bodySize:'px',titleSize:'px',subSize:'px',smallSize:'px'})[b.id];
-  b.meter=meter;
+function useHeader(mode){
+ const center=mode==='classic',split=mode==='split';
+ const [w,h]=ratioParts();
+ if(split&&w/h<=1.09){
+  S.returnRatio=S.ratio;S.ratio='16 / 9';zoom=1;
+  toast('가로형 16:9 · 다른 구성에서 원래 비율로 복원')
+ }else if(!split&&S.returnRatio){
+  S.ratio=S.returnRatio;S.returnRatio='';zoom=1
  }
- for(const field of all('input,select,textarea')){
-  const label=field.previousElementSibling;
-  if(label?.matches('.label'))field.setAttribute('aria-label',label.firstChild.textContent.trim());
-  else if(!field.getAttribute('aria-label')&&field.placeholder)field.setAttribute('aria-label',field.placeholder)
- }
+ S.align=S.subalign=center?'center':'left';
+ fieldSet($('headRoom'),center?33:20);fieldSet($('paddingIn'),center?5:2);
+ const [a,b]=ratioParts();
+ S.landscape=split?'split':(center||a/b>1.09)?'stack':'auto';
+ if(!split&&$('toast').textContent.startsWith('가로형 '))$('toast').classList.remove('on')
 }
+function adjustSpaces(compact){
+ flush();
+ const defaults=ASSETS[pair].D;
+ for(const k of ['bodySize','lineHeight','paraGapIn'])fieldSet($(k),compact?({bodySize:18,lineHeight:1.6,paraGapIn:.5})[k]:defaults[k]);
+ page=0;changed(true)
+}
+function update(){S.returnRatio='';changed(true)}
 const customFonts=new Map();
 async function loadFont(snapshot){
  const value=k=>snapshot?snapshot[k]:v(k);
@@ -1775,7 +2010,7 @@ async function compare(){
   fig.append(im,txt);gallery.append(fig)
  }
  foot.append(button('편집으로 돌아가기',dismiss,'btn'),button(info[p==='j'?'e':'j'].name+'에 본문 복사',()=>{
-  dismiss();switchPair(p==='j'?'e':'j');$('bodyIn').value=snapshot.f.bodyIn;S.ratio=snapshot.S.ratio;syncBtns();changed(true);setTab('text');toast('본문과 비율을 복사했어요. 되돌리기로 복구할 수 있어요.')
+  dismiss();switchPair(p==='j'?'e':'j');$('bodyIn').value=snapshot.f.bodyIn;S.ratio=snapshot.S.ratio;S.returnRatio='';syncBtns();changed(true);setTab('text');toast('본문과 비율을 복사했어요. 되돌리기로 복구할 수 있어요.')
  },'btn primary'))
 }
 async function download(mode='quick'){
@@ -1808,6 +2043,113 @@ async function download(mode='quick'){
  finally{busy=false}
 }
 $('downloadBtn').onclick=()=>download('page');$('pagesBtn').onclick=()=>download('multi');$('downloadQuick').onclick=()=>download();$('layerSave').onclick=()=>download('layer');
+
+// The editor uses percentages, saved projects keep the existing 0..1 opacities.
+const roundField=x=>Number(Number(x).toFixed(5));
+function fieldValue(id){
+ const n=$(id);
+ if(!n)return '';
+ if(!n.dataset.scale)return n.value;
+ return String(roundField((n.value!==''&&n.validity.valid?+n.value:+n.dataset.good)/+n.dataset.scale))
+}
+function fieldSet(n,source){
+ if(!n.dataset.scale){n.value=source;return}
+ const x=parseFloat(source)*+n.dataset.scale;
+ n.value=cleanNumber(n,Number.isFinite(x)?x:+n.defaultValue);
+ n.dataset.good=n.value;updateStep(n)
+}
+function cleanNumber(n,x){
+ const step=+n.step,lo=+n.min;
+ return clamp(roundField(lo+Math.round((x-lo)/step+1e-7)*step),lo,+n.max)
+}
+function updateStep(n){
+ const part=n.parentElement;
+ part.firstElementChild.disabled=n.value!==''&&+n.value<=+n.min;
+ part.lastElementChild.disabled=n.value!==''&&+n.value>=+n.max
+}
+function prepareControls(){
+ for(const field of all('input,select,textarea')){
+  const label=field.previousElementSibling;
+  if(field.hasAttribute('aria-label'))continue;
+  if(label?.matches('.label'))field.setAttribute('aria-label',label.firstChild.textContent.trim());
+  else if(field.placeholder)field.setAttribute('aria-label',field.placeholder)
+ }
+ for(const n of all('.stepValue')){
+  n.dataset.good=n.value;updateStep(n);
+  const fire=()=>n.dispatchEvent(new Event('input',{bubbles:true}));
+  const commit=()=>{
+   const next=cleanNumber(n,n.value===''?+n.dataset.good:+n.value),changed=+n.dataset.good!==next;
+   n.value=String(next);
+   if(changed)fire();
+   updateStep(n)
+  };
+  n.addEventListener('focus',()=>n.select());
+  n.addEventListener('input',ev=>{
+   if(n.value===''||!n.validity.valid){ev.stopImmediatePropagation();return}
+   n.dataset.good=n.value;updateStep(n)
+  },true);
+  n.addEventListener('change',commit,true);
+  n.addEventListener('blur',()=>{commit();flush()});
+  n.addEventListener('keydown',e=>{
+   if(e.key==='Enter'){e.preventDefault();commit();n.blur()}
+  });
+  const set=x=>{
+   const value=cleanNumber(n,x);
+   if(n.value!==''&&+n.value===value)return;
+   n.value=value;fire()
+  };
+  for(const b of n.parentElement.querySelectorAll('[data-step]')){
+   let hold=0,repeated=false;
+   const step=()=>set(+n.dataset.good+Number(b.dataset.step)*+n.step);
+   const stop=()=>{clearTimeout(hold);hold=0;if(repeated)flush()};
+   const run=()=>{if(b.disabled||!b.isConnected||document.hidden){stop();return}repeated=true;step();hold=setTimeout(run,94)};
+   b.addEventListener('pointerdown',e=>{
+    if(e.button!==0)return;
+    if(document.activeElement instanceof HTMLInputElement)document.activeElement.blur();
+    flush();repeated=false;b.setPointerCapture(e.pointerId);hold=setTimeout(run,390)
+   });
+   for(const k of ['pointercancel','lostpointercapture','pointerup','blur'])b.addEventListener(k,stop);
+   b.addEventListener('click',e=>{if(repeated&&e.detail){repeated=false;return}step();flush()})
+  }
+  n.closest('.numberRow').querySelector('label').ondblclick=()=>{
+   const val=ASSETS[pair].D[n.id];if(val==null)return;
+   flush();set(+val*+n.dataset.scale);flush()
+  }
+ }
+}
+function showOptions(){
+ const mode=S.bgmode,has=k=>S.overlay.split(',').includes(k);
+ $('justifyTip').hidden=S.bodyalign!=='justify';
+ $('themeSelector').hidden=mode!=='theme';
+ $('photoInput').hidden=mode!=='image';
+ $('photoTools').hidden=!images.bg;
+ $('paletteTools').hidden=['theme','image'].includes(mode);
+ $('bgC2').parentElement.hidden=mode==='solid';
+ $('bgAng').closest('.numberRow').hidden=mode!=='linear';
+ $('stillTools').hidden=!images.still;
+ $('logoTools').hidden=!images.logo;
+ $('stickerTools').hidden=!activeSticker();
+ $('stampClear').hidden=!images.stamp;
+ $('flowerTools').hidden=!has('flora');
+ $('talkerPx').closest('.numberRow').hidden=v('speakerScale')!=='custom';
+ $('decorInk').hidden=S.decor!=='custom';
+ const tall=v('stillLayout')==='portrait';
+ for(const id of ['stillWidth','stillX','stillY'])$(id).closest('.numberRow').hidden=!tall;
+ $('stillBand').closest('.numberRow').hidden=tall;
+ $('finishAmount').closest('.numberRow').hidden=v('photoFinish')==='none';
+ $('ruleGap').closest('.numberRow').hidden=S.rule!=='on';
+ $('clearBg').hidden=!images.bg;
+ $('bgMsg').textContent=images.bg?'배경 사진을 바꿔도 문구와 장식은 그대로 남아요.':'사진을 선택하거나 여기로 끌어다 놓으세요.';
+}
+function showLayout(l){
+ $('landOptions').hidden=!l.horizontal;
+ $('autoLayout').checked=S.landscape==='auto';
+ const header=l.split?'split':(v('headRoom')==='33'&&v('paddingIn')==='5'&&S.align==='center'&&S.subalign==='center')?'classic':(v('headRoom')==='20'&&v('paddingIn')==='2'&&S.align==='left'&&S.subalign==='left')?'wide':'custom';
+ for(const b of all('[data-header]')){
+  b.classList.toggle('active',header===b.dataset.header);
+  b.setAttribute('aria-pressed',header===b.dataset.header)
+ }
+}
 
 function editText(fn){
  const t=$('bodyIn'),a=t.selectionStart,b=t.selectionEnd;flush();
@@ -1842,7 +2184,7 @@ function largeEdit(on){
 function colorSet(light){
  flush();const [a,t,d]=light?['#58402e','#1d252b','#733f1f']:info[pair].colors[+isDeep(S.theme)];
  $('textIn').value=t;$('dialogueColorIn').value=d;$('accentIn').value=a;$('recordInk').value=$('signColor').value=a;
- $('copyShade').value=light?0:40;changed(true)
+ fieldSet($('copyShade'),light?0:40);changed(true)
 }
 $('inkDay').onclick=()=>colorSet(true);$('inkNight').onclick=()=>colorSet(false);
 $('wideEditor').onclick=()=>largeEdit(!editing);$('clearText').onclick=()=>editText(()=>['',0]);
@@ -1853,7 +2195,13 @@ all('[data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
 all('[data-pairbtn]').forEach(b=>b.onclick=()=>switchPair(b.dataset.pairbtn));
 $('openExport').onclick=()=>setTab('export');
 $('fitNotice').onclick=()=>{setTab('style');jump($('autofitBtns').closest('details'))};
-document.querySelector('[data-jump]').onclick=()=>{setTab('style');jump($('speech').querySelector('details'))};
+$('speechToggle').onclick=()=>{
+ const body=$('speech');body.hidden=!body.hidden;
+ $('speechToggle').setAttribute('aria-expanded',String(!body.hidden));
+ if(!body.hidden&&!editing)jump($('speechToggle'))
+};
+$('compactText').onclick=()=>adjustSpaces(true);
+$('normalText').onclick=()=>adjustSpaces(false);
 $('prev').onclick=()=>{page--;renderNow()};$('next').onclick=()=>{page++;renderNow()};
 $('zoomOut').onclick=()=>zoomBy(-.25);$('zoomIn').onclick=()=>zoomBy(.25);$('zoomReset').onclick=()=>zoomBy(0);
 $('compare').onclick=compare;$('expand').onclick=fullView;
@@ -1869,11 +2217,15 @@ document.addEventListener('keydown',e=>{
  else if(['z','y'].includes(k)){e.preventDefault();k==='y'||e.shiftKey?historyGo('r','u'):historyGo('u','r')}
  else if(e.target.id==='bodyIn'&&['b','u','i'].includes(k)){e.preventDefault();format(document.querySelector('[data-icon="'+({b:'bold',i:'italic',u:'underline'})[k]+'"]'))}
 });
-all('#ratioBtns button').forEach(b=>$('quickRatio').add(new Option(b.textContent,b.dataset.ratio)));
+for(const r of ['1:1','4:5','3:4','2:3','5:7','9:16','10:16','1:2','4:3','3:2','5:4','7:5','16:10','16:9','2:1','21:9'])$('quickRatio').add(new Option(r,r.replace(':',' / ')));
 $('quickRatio').add(new Option('직접 입력','custom'));
 $('quickRatio').onchange=e=>{
  if(e.target.value==='custom'){setTab('export');jump($('ratioW').closest('details'));syncRatioUI();return}
- flush();S.ratio=e.target.value;zoom=1;page=0;syncBtns();changed(true)
+ flush();S.returnRatio='';S.ratio=e.target.value;zoom=1;page=0;syncBtns();changed(true)
+};
+$('autoLayout').onchange=e=>{
+ flush();S.landscape=e.target.checked?'auto':curPlan.split?'split':'stack';
+ page=0;syncBtns();changed(true)
 };
 $('ratioApply').onclick=()=>{flush();zoom=1;setCustomRatio()};
 for(const k of ['ratioW','ratioH'])$(k).onkeydown=e=>{if(e.key==='Enter')$('ratioApply').click()};
@@ -1884,20 +2236,20 @@ $('scroll').addEventListener('click',e=>{
   S[p]=b.dataset.at;
   syncBtns();changed(true);return
  }
- const k=[...stateKeys,'layout','overlay'].find(k=>Object.hasOwn(b.dataset,k));if(!k)return;
+ const k=[...stateKeys,'header','overlay'].find(k=>Object.hasOwn(b.dataset,k));if(!k)return;
  flush();let val=b.dataset[k];
  if(k==='overlay'){
   let a=S.overlay.split(',').filter(x=>x&&x!=='none');
   S.overlay=(val==='none'?[]:a.includes(val)?a.filter(x=>x!==val):a.concat(val)).join(',');
-  if(pair==='j'&&val==='orbitLine'&&a.includes(val)&&num('beamPower')===0)$('beamPower').value=70;
+  if(pair==='j'&&val==='none')fieldSet($('beamPower'),0);
  }else if(k==='flowerside'){
   let a=S.overlay.split(',').filter(q=>q&&q!=='flora');
   if(val!=='none'){a.push('flora');S.flowerside=val}
   S.overlay=a.join(',')
  }else if(k==='theme')chooseTheme(val);
- else if(k==='layout')useLayout(val);
- else if(k==='bgmode'&&val==='image'&&!images.bg){$('bgUpload').click();return}
- else{S[k]=val;if(k==='ratio')zoom=1;if(['bodyalign','bpos'].includes(k))S.layout='custom'}
+ else if(k==='header')useHeader(val);
+ 
+ else{S[k]=val;if(k==='ratio')zoom=1}
  page=0;syncBtns();changed(true)
 });
 const allF=new Set([...ASSETS.j.F,...ASSETS.e.F]);
@@ -1909,6 +2261,7 @@ for(const k of allF){
    const id=k==='beamPower'?'orbitLine':'flora',layers=S.overlay.split(',').filter(Boolean);
    if(!layers.includes(id)){S.overlay=layers.concat(id).join(',');syncBtns()}
   }
+  if(k==='beamPower'&&+el.value===0&&pair==='j')S.overlay=S.overlay.split(',').filter(a=>a!=='orbitLine').join(',');
   if(k==='decorInk')S.decor='custom';
   if(k==='fontIn'||k==='titleFontIn')loadFont();
   if(k==='decorInk')syncBtns();
@@ -1917,10 +2270,6 @@ for(const k of allF){
  });
  el.addEventListener('change',flush)
 }
-for(const n of all('input[type=range]'))n.addEventListener('dblclick',()=>{
- const key=n.id;
- if(ASSETS[pair].D[key]==null)return;flush();n.value=ASSETS[pair].D[key];n.dispatchEvent(new Event('input'));flush()
-});
 function handles(){
  const host=$('handles');host.replaceChildren();if(!curPlan)return;
  for(const item of stickers){
@@ -1934,7 +2283,7 @@ function handles(){
    const end=()=>{window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',end);window.removeEventListener('pointercancel',end);if(x!==item.x||y!==item.y)changed(true)};
    window.addEventListener('pointermove',move);window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);handles()
   };host.append(b);
-  if(item.id===selected)for(const [id,k] of Object.entries(stkMap))$(id).value=item[k]
+  if(item.id===selected)for(const [id,k] of Object.entries(stkMap))if(document.activeElement!==$(id))fieldSet($(id),item[k])
  }
 }
 const stkMap={stkSize:'s',stkRot:'r',stkOp:'op',stkColor:'col'};
@@ -1973,7 +2322,7 @@ for(const [id,k] of Object.entries({clearBg:'bg',logoClear:'logo',stampClear:'st
  if(k==='bg'&&S.bgmode==='image')S.bgmode='theme';
  syncBtns();changed(true)
 };
-$('bgReset').onclick=()=>{flush();$('bgX').value=$('bgY').value=50;$('bgZ').value=100;changed(true)};
+$('bgReset').onclick=()=>{flush();fieldSet($('bgX'),50);fieldSet($('bgY'),50);fieldSet($('bgZ'),100);changed(true)};
 document.addEventListener('dragover',e=>{if(e.dataTransfer.types.includes('Files')){e.preventDefault();document.body.classList.add('dropping')}});
 document.addEventListener('dragleave',()=>document.body.classList.remove('dropping'));
 document.addEventListener('drop',e=>{if(!e.dataTransfer.files.length)return;e.preventDefault();document.body.classList.remove('dropping');ingest(e.dataTransfer.files[0],imageKeys[e.target.id]||'bg')});
@@ -1987,7 +2336,7 @@ $('grip').ondblclick=()=>document.querySelector('.app').style.removeProperty('--
 new ResizeObserver(fitViewer).observe($('viewer'));
 document.addEventListener('visibilitychange',()=>{if(document.hidden){flush();for(let p of ['j','e'])if(versions[p]){clearTimeout(autoTimer[p]);persistDraft(p)}}});
 async function start(){
- prepareSliders();switchPair('j',true);
+ prepareControls();switchPair('j',true);
  const fonts=Promise.allSettled([document.fonts.load('400 20px "Noto Serif KR"','심해에 내려앉는 황혼'),document.fonts.load('400 36px Cover'),document.fonts.load('400 12px "DM Mono"')]);
  fonts.then(()=>{metrics.clear();redraw()});
  document.fonts.addEventListener('loadingdone',()=>{metrics.clear();redraw()});
