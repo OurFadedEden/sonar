@@ -100,6 +100,7 @@ dialog{width:min(1120px,96vw);max-width:100%;max-height:96dvh;margin:auto;paddin
 dialog::backdrop{background:#08090bd9;backdrop-filter:blur(12px)}
 dialog[open]{display:flex;flex-direction:column}h2{font-size:1rem;font-weight:600}
 .modalhead{justify-content:space-between;padding:10px 16px 10px 22px}
+#modalTitle{min-width:0}#modalTitle small{display:block;color:var(--muted);font:400 .8125rem/1.5 'DM Mono',monospace;letter-spacing:0;overflow-wrap:anywhere;margin-top:2px}
 #gallery{overflow:auto;min-height:0;display:flex;align-items:flex-start;justify-content:safe center;background:#101114;padding:14px;gap:14px}
 #gallery img,#gallery canvas{display:block;margin:auto;max-width:100%;max-height:72dvh;width:auto;height:auto;object-fit:contain;cursor:zoom-in}
 #gallery figure{flex:1;min-width:0;margin:0;text-align:center}
@@ -1213,51 +1214,97 @@ function atText(g,t,x,y,max,size,name,fill,align='left',space=0,weight=false,alp
  g.save();g.translate(x,y);g.scale(ratio,ratio);setup(g,font,space);g.textAlign=align;g.textBaseline='middle';g.fillStyle=fill;g.globalAlpha*=alpha;
  g.fillText(t,(align==='left'?0:align==='center'?.5:1)*space,0);g.restore()
 }
-function tokenize(t,base={},level=0){
- if(level>6||base.code)return [{t,style:base}];
- const re=/(\*\*|__|~~|==|`|\*)(.+?)\1/g,out=[];let m,i=0;
- while((m=re.exec(t))){
-  if(m.index>i)out.push({t:t.slice(i,m.index),style:base});
-  const k=({'**':'bold','*':'italic','__':'under','~~':'strike','==':'hl','`':'code'})[m[1]];
-  out.push(...tokenize(m[2],{...base,[k]:true},level+1));i=re.lastIndex
+// Match formatting before splitting lines, so that a return never leaves a stray
+// delimiter in the image. Unpaired marks are ordinary text. Backticks are literal.
+function tokenize(t){
+ const marks=[];
+ for(const {at,end,mark,key} of inlinePairs(t)){
+  marks.push({at,n:mark.length,key,on:true},{at:end,n:mark.length,key,on:false})
  }
- if(i<t.length)out.push({t:t.slice(i),style:base});return out;
+ marks.sort((a,b)=>a.at-b.at);
+ const lines=[[]];
+ let style={},cursor=0;
+ const emit=stop=>{
+  if(stop<=cursor)return;
+  const parts=t.slice(cursor,stop).split('\n');
+  for(let i=0;i<parts.length;i++){
+   if(i)lines.push([]);
+   if(parts[i])lines.at(-1).push({t:parts[i],style})
+  }
+ };
+ for(const m of marks){
+  emit(m.at);style={...style};
+  if(m.on)style[m.key]=true;else delete style[m.key];
+  cursor=m.at+m.n
+ }
+ emit(t.length);return lines
+}
+function inlinePairs(t){
+ const pending=new Map(),pairs=[];
+ const keys={'**':'bold','*':'italic','__':'under','~~':'strike','==':'hl'};
+ const match=(mark,at)=>{
+  if(!pending.has(mark)){pending.set(mark,at);return}
+  const start=pending.get(mark);pending.delete(mark);
+  if(at>start+mark.length)pairs.push({at:start,end:at,mark,key:keys[mark]})
+ };
+ const re=/(^[ \t]*(?:(?:\*{3,}|_{3,}|-{3,})[ \t]*$|\*(?=[ \t])))|`[^`\n]+`|\*+|(?:__)+|(?:~~)+|(?:==)+/gm;
+ for(const m of t.matchAll(re)){
+  const v=m[0];let i=m.index;
+  if(v[0]==='`'){pairs.push({at:i,end:i+v.length-1,mark:'`',key:'code'});continue}
+  if(m[1])continue;
+  const stars=v[0]==='*',double=stars?'**':v.slice(0,2);
+  let single=stars&&v.length%2===1;
+  // For *** close the innermost open star pair first. A double star inside
+  // italic text always belongs to bold and cannot end the outer italic run.
+  if(single&&pending.has('*')&&pending.get('*')>(pending.get('**')??-1)){
+   match('*',i++);single=false
+  }
+  const stop=m.index+v.length;
+  for(;i+1<stop;i+=2)match(double,i);
+  if(single)match('*',i)
+ }
+ return pairs
 }
 function parseBody(t,pair='j'){
- const lines=t.replace(/\r\n?/g,'\n').replace(/==((?:(?!==)[\s\S])+?)==/g,(_,q)=>q.split('\n').map(u=>u?'=='+u+'==':'').join('\n')).split('\n'),out=[];
+ const lines=tokenize(t.replace(/\r\n?/g,'\n').replace(/[\u200B\u2060\uFEFF\u00AD]/g,'')),out=[];
  const pairs={'“':'”','「':'」','『':'』','"':'"','‘':'’','«':'»'};
- const unstyle=s=>s.trim().replace(/^(?:==|~~|\*\*|__|\*)+|(?:==|~~|\*\*|__|\*)+$/g,'');
  let within='',id=0;
- for(const line of lines){
-  const clean=line.replace(/[\u200B\u2060\uFEFF\u00AD]/g,''),a=clean.trim(),prev=out.at(-1);
-  const who=a.match(/^([\p{L}\p{N}_·. -]{1,32}?)\s*[｜|]\s*(\S.*)$/u);
+ for(const spans of lines){
+  const clean=spans.map(q=>q.t).join(''),a=clean.trim(),prev=out.at(-1);
+  const literal=spans.find(q=>q.t.trim())?.style.code;
+  const who=!literal&&a.match(/^([\p{L}\p{N}_·. -]{1,32}?)\s*[｜|]\s*(\S.*)$/u);
   let kind='normal',name='',text=clean,level=0,m;
   const continuation=!!within&&!who&&!!a;
   if(!a){kind='gap';within=''}
   else if(who||continuation){
    kind='speech';name=who?who[1].trim():prev.name;text=who?who[2]:a;
-   const plain=unstyle(text),close=pairs[plain[0]];
-   if(who)within=close&&!plain.slice(1).includes(close)?close:'';
-   else if(plain.includes(within))within=''
+   const close=pairs[text[0]];
+   if(who)within=close&&!text.slice(1).includes(close)?close:'';
+   else if(text.includes(within))within=''
   }
-  else if(/^(-{3,}|\*{3,}|_{3,})$/.test(a))kind='rule';
-  else if(m=a.match(/^(#{1,3})\s+(.+)/)){kind='heading';level=m[1].length;text=m[2]}
-  else if(/^>/.test(a)){text=a.replace(/^>\s?/,'');kind='quote'}
-  else if(m=a.match(/^([-•*]|\d+[.)])\s+(.+)$/)){name=/\d/.test(m[1])?m[1]:'•';text=m[2];kind='list'}
-  else{
-   const q=unstyle(a),closer=pairs[q[0]];
-   if(closer&&(q.length>1&&q.endsWith(closer)||!q.slice(1).includes(closer))){
-    kind='speech';text=a;
-    if(!q.slice(1).includes(closer))within=closer
+  else if(!literal){
+   if(/^(-{3,}|\*{3,}|_{3,})$/.test(a))kind='rule';
+   else if(m=a.match(/^(#{1,3})\s+(.+)/)){kind='heading';level=m[1].length;text=m[2]}
+   else if(/^>/.test(a)){text=a.replace(/^>\s?/,'');kind='quote'}
+   else if(m=a.match(/^([-•*]|\d+[.)])\s+(.+)$/)){name=/\d/.test(m[1])?m[1]:'•';text=m[2];kind='list'}
+   else{
+    const closer=pairs[a[0]];
+    if(closer&&(a.length>1&&a.endsWith(closer)||!a.slice(1).includes(closer))){
+     kind='speech';text=a;
+     if(!a.slice(1).includes(closer))within=closer
+    }
    }
   }
-  // An explicit return remains a line, while consecutive speech shares one block.
   const same=kind==='speech'&&prev?.kind==='speech'&&prev.name===name&&(continuation||!!name||pair==='j');
   if(!same)id++;
-  const tokens=[];
-  for(const {t,style} of tokenize(text,{bold:kind==='heading'})){
-   const pieces=t.match(/\s+|[^\s]+/gu)||[];
-   for(const p of pieces)tokens.push({t:p,style,space:/^\s/.test(p)})
+  // Strip only the block prefix. Keep each visible character's own inline styles.
+  const tokens=[],from=text===clean?0:clean.trimEnd().length-text.length,to=from+text.length;
+  let pos=0;
+  for(const span of spans){
+   const content=span.t.slice(Math.max(0,from-pos),Math.max(0,to-pos));pos+=span.t.length;
+   if(!content)continue;
+   const style=kind==='heading'?{...span.style,bold:true}:span.style;
+   for(const p of content.match(/\s+|[^\s]+/gu)||[])tokens.push({t:p,style,space:/^\s/.test(p)})
   }
   out.push({kind,name,level,tokens,id});
  }
@@ -1581,6 +1628,18 @@ function placeRows(L,rows){
  }
  return placed
 }
+// Padding, rounded corners and opacity belong to the outside of a continuous
+// band, not to every font change inside it. These are final, justified widths.
+function eachBand(arr,origin,key,paint){
+ const active=style=>style[key]&&!(key==='code'&&style.hl);
+ let x=origin;
+ for(let i=0;i<arr.length;){
+  if(!active(arr[i].style)){x+=arr[i++].w;continue}
+  const first=i,left=x;
+  do{x+=arr[i++].w}while(i<arr.length&&active(arr[i].style));
+  if(x>left)paint(left,x,arr[first-1],arr[i])
+ }
+}
 function writeBody(g,L,rows){
  const {X,R,s,f,ac,bodyY,avail}=L,sp=+f.letterSpacingIn;
  g.save();g.beginPath();g.rect(X-5,bodyY-1,R-X+10,avail+3);g.clip();g.textBaseline='middle';g.textAlign='left';
@@ -1606,26 +1665,27 @@ function writeBody(g,L,rows){
    }
    x+=nameW+spacer
   }
-  let start=x;
-  for(let i=0;i<arr.length;i++){
-   const a=arr[i],w=a.w;
-   if(a.style.hl&&a.style!==arr[i-1]?.style){
-    let n=i,len=0;while(n<arr.length&&a.style===arr[n].style){len+=arr[n].w;n++}
-    highlight(g,x-1,cy,len+2,size,f,s)
+  const origin=x,color=kind==='speech'?f.dialogueColorIn:f.textIn;
+  eachBand(arr,origin,'hl',(left,right,before,after)=>{
+   const pad=t=>t?clamp(t.w*.35,0,1):1;
+   const start=left-pad(before);
+   highlight(g,start,cy,right+pad(after)-start,size,f,s)
+  });
+  eachBand(arr,origin,'code',(a,b)=>{
+   g.fillStyle=hexA(ac,.13);g.fillRect(a,cy-size*.58,b-a,size*1.16)
+  });
+  for(const {style,t,font,w,track,space} of arr){
+   if(!space){
+    g.save();setup(g,font,sp+(track||0));g.fillStyle=color;
+    if(s.glow==='on'){g.shadowColor=hexA(ac,.61);g.shadowBlur=7*g.getTransform().a}
+    if(style.strike)g.globalAlpha*=.75;
+    g.fillText(t,x,cy);g.restore()
    }
-   if(a.style.code){g.fillStyle=hexA(ac,.13);g.fillRect(x,cy-size*.58,w,size*1.16)}
    x+=w
   }
-  x=start;
-  for(const a of arr){
-   const {style,t,font}=a,w=a.w,color=kind==='speech'?f.dialogueColorIn:f.textIn;
-   g.save();setup(g,font,sp+(a.track||0));g.fillStyle=color;
-   if(s.glow==='on'){g.shadowColor=hexA(ac,.61);g.shadowBlur=7*g.getTransform().a}
-   if(style.strike)g.globalAlpha*=.75;
-   if(!a.space)g.fillText(t,x,cy);
-   if(style.strike||style.under){const py=cy+(style.strike?0:.56)*size;line(g,x,py,x+w,py,color,size*.05)}
-   g.restore();x+=w
-  }
+  // Underline and strike-through are independent and can coexist.
+  eachBand(arr,origin,'under',(a,b)=>line(g,a,cy+size*.56,b,cy+size*.56,color,size*.05));
+  eachBand(arr,origin,'strike',(a,b)=>line(g,a,cy,b,cy,color,size*.05,.75))
  }
  g.restore()
 }
@@ -2121,9 +2181,49 @@ async function loadFont(snapshot){
 }
 
 function button(t,fn,cl=''){let b=document.createElement('button');b.type='button';b.textContent=t;b.className=cl;b.onclick=fn;return b}
-function link(t,url,name,cl='btn primary'){const a=document.createElement('a');a.className=cl;a.href=url;a.download=name;a.textContent=t;return a}
 function dateTag(){let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function outputJson(data,n){let url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));link('',url,n+'.json').click();setTimeout(()=>URL.revokeObjectURL(url),20000)}
+// Keep download counters independent of editable archive numbers, presets and undo.
+const downloadCounters=new Map(),downloadSession=Date.now().toString(36);
+async function nextFileNumber(series){
+ const key=STORE_DB+':downloads:'+series;
+ const valid=n=>Number.isSafeInteger(n)&&n>=0&&n<Number.MAX_SAFE_INTEGER?n:0;
+ const next=stored=>Math.max(valid(stored),valid(legacyRead(key)),valid(downloadCounters.get(key)))+1;
+ let durable=true,n;
+ try{
+  const db=await dbOpen();
+  // One read/write transaction serializes even simultaneous exports in two tabs.
+  n=await new Promise((resolve,reject)=>{
+   const tx=db.transaction(STORE_TABLE,'readwrite'),table=tx.objectStore(STORE_TABLE);
+   const req=table.get(key);
+   let value;
+   req.onsuccess=()=>{value=next(req.result);table.put(value,key)};
+   tx.oncomplete=()=>resolve(value);
+   tx.onabort=tx.onerror=()=>reject(tx.error)
+  });
+  try{if(valid(legacyRead(key))<n)localStorage.setItem(key,String(n))}catch{}
+ }catch{
+  const reserve=()=>{
+   const value=next();
+   try{localStorage.setItem(key,String(value))}catch{durable=false}
+   downloadCounters.set(key,value);
+   return value
+  };
+  try{n=await navigator.locks.request(key,reserve)}catch{n=reserve()}
+ }
+ downloadCounters.set(key,n);
+ return (durable?'':downloadSession+'-')+String(n).padStart(3,'0')
+}
+function saveURL(url,name){
+ const a=document.createElement('a');a.download=name;a.href=url;a.click()
+}
+function saveBlob(blob,name){
+ const url=URL.createObjectURL(blob);
+ try{saveURL(url,name)}finally{setTimeout(()=>URL.revokeObjectURL(url),60000)}
+}
+async function outputJson(data,series){
+ const file=new Blob([JSON.stringify(data)],{type:'application/json'});
+ saveBlob(file,series+'-'+await nextFileNumber(series)+'.json')
+}
 function applySaved(data){flush();apply(merge(current(),data));changed(true)}
 async function saveProject(){
  flush();const id=pair,st=current(),k=info[id];if(await writeRecord(k.key+'Settings',st))toast('사진을 포함한 작업을 이 브라우저에 저장했어요.');
@@ -2249,25 +2349,46 @@ async function download(mode='quick'){
   await document.fonts.ready;
   const l=plan(o,mode==='multi');if(l.tooSmall&&['outBody','all'].includes(layer))throw Error('본문 공간이 너무 좁아요. 위아래 여백이나 글씨 크기를 줄여 주세요.');
   const many=mode==='multi'||mode==='quick'&&l.pages.length>1,ids=many?l.pages.map((_,i)=>i):[clamp(page,0,l.pages.length-1)];
-  const base=info[o.pair].project+'-'+dateTag()+(layer!=='all'?'-'+layer:''),out=[];
+  const series=info[o.pair].project,base=series+'-'+dateTag()+(layer!=='all'?'-'+layer:''),out=[];
   modal('PNG 만드는 중');const msg=document.createElement('p');gallery.append(msg);
   const c=tempCanvas(dim.width,dim.height);
   for(const i of ids){
    msg.textContent=(out.length+1)+' / '+ids.length;render(c,l,i,layer);
-   const blob=await png(c),name=base+(l.pages.length>1?'-'+String(i+1).padStart(2,'0'):'')+'.png';out.push({url:asURL(blob),name,blob})
+   const blob=await png(c),suffix=(l.pages.length>1?'-p'+String(i+1).padStart(2,'0'):'')+'.png';
+   out.push({url:asURL(blob),suffix,blob})
   }
   c.width=c.height=1;
-  const zip=ids.length>1?asURL(await zipFiles(out)):null;
+  const zip=ids.length>1,filename=document.createElement('small');
+  filename.setAttribute('aria-live','polite');
+  $('modalTitle').textContent='저장 이미지 · '+dim.width+' × '+dim.height+' px';
+  $('modalTitle').append(filename);
+  // Reserve a new number only for an actual download. Preview navigation is free.
+  const send=async(i,whole)=>{
+   const prefix=base+'-'+await nextFileNumber(series);
+   const name=prefix+(whole?'.zip':out[i].suffix);
+   if(whole){
+    const archive=await zipFiles(out.map(e=>({blob:e.blob,name:prefix+e.suffix})));
+    saveBlob(archive,name)
+   }else saveURL(out[i].url,name);
+   filename.textContent=name
+  };
+  const again=async(i,whole=false)=>{
+   if(busy)return;
+   busy=true;
+   try{await send(i,whole)}
+   catch{toast('다시 저장하지 못했어요. 잠시 후 다시 시도해 주세요.')}
+   finally{busy=false}
+  };
   const displayPage=i=>{
-   const e=out[i];$('modalTitle').textContent='저장 이미지 · '+dim.width+' × '+dim.height+' px';
-   showImage(e.url,e.name);foot.replaceChildren();
+   const e=out[i];showImage(e.url,info[o.pair].name+' 발췌 이미지 · '+(ids[i]+1)+'장');foot.replaceChildren();
    if(zip){
-    const prev=button('이전',()=>displayPage(i-1)),next=button('다음',()=>displayPage(i+1));prev.disabled=!i;next.disabled=i===out.length-1;foot.append(prev,(i+1)+' / '+out.length,next,link('이 장 저장',e.url,e.name,'btn'),link('전체 ZIP',zip,base+'.zip'))
+    const prev=button('이전',()=>displayPage(i-1)),next=button('다음',()=>displayPage(i+1));prev.disabled=!i;next.disabled=i===out.length-1;
+    foot.append(prev,(i+1)+' / '+out.length,next,button('이 장 저장',()=>again(i),'btn'),button('전체 ZIP',()=>again(i,true),'btn primary'))
    }else{
-    const hint=document.createElement('p');hint.textContent='저장이 안 되면 이미지를 길게 누르세요.';foot.append(hint,link('PNG 다시 저장',e.url,e.name))
+    const hint=document.createElement('p');hint.textContent='저장이 안 되면 이미지를 길게 누르세요.';foot.append(hint,button('PNG 다시 저장',()=>again(i),'btn primary'))
    }
   };
-  displayPage(0);foot.lastElementChild.click()
+  await send(0,zip);displayPage(0)
  }catch(e){if(box.open)box.close();setTimeout(()=>toast(e.message?.startsWith('본문')?e.message:'저장에 실패했어요. 사진을 확인하거나 배율을 낮춰 주세요.'),60)}
  finally{busy=false}
 }
@@ -2385,15 +2506,46 @@ function editText(fn){
  const t=$('bodyIn'),a=t.selectionStart,b=t.selectionEnd;flush();
  let [str,i,j]=fn(t.value,a,b);t.value=str;t.focus({preventScroll:true});t.setSelectionRange(i,j===undefined?i:j);page=0;changed(true)
 }
+// Remove only the requested wrapper. In particular the inner '*' of a bold
+// delimiter is not an italic wrapper, and bold plus italic can be toggled separately.
+function inlineEdit(t,i,j,p){
+ const n=p.length;
+ if(i===j&&i>=n&&t.slice(i-n,i)===p&&t.slice(i,i+n)===p){
+  return [t.slice(0,i-n)+t.slice(j+n),i-n,i-n]
+ }
+ if(i!==j){
+  const hits=inlinePairs(t).filter(m=>m.mark===p&&m.at<j&&m.end+n>i);
+  if(hits.length){
+   // Merge partially styled selections. If every selected word is already
+   // styled, toggle that part off and keep both surrounding runs intact.
+   const start=Math.min(i,hits[0].at),stop=Math.max(j,hits.at(-1).end+n);
+   let a=i-start,b=j-start,plain='',cursor=start,covered=true;
+   for(const {at,end} of hits){
+    const gap=t.slice(cursor,at);
+    if(/[^*_~=\r\n]/.test(gap))covered=false;
+    plain+=gap+t.slice(at+n,end);
+    cursor=end+n;
+    for(const pos of [at,end]){
+     a-=clamp(i-pos,0,n);b-=clamp(j-pos,0,n)
+    }
+   }
+   const tail=t.slice(cursor,stop);
+   plain+=tail;
+   if(covered&&!/[^*_~=\r\n]/.test(tail)){
+    const wrap=s=>/[^*_~=\r\n]/.test(s)?p+s+p:s;
+    const left=wrap(plain.slice(0,a)),right=wrap(plain.slice(b));
+    const k=start+left.length;
+    return [t.slice(0,start)+left+plain.slice(a,b)+right+t.slice(stop),k,k+b-a]
+   }
+   return [t.slice(0,start)+p+plain+p+t.slice(stop),start+n+a,start+n+b]
+  }
+ }
+ const sel=t.slice(i,j);
+ return [t.slice(0,i)+p+sel+p+t.slice(j),i+n,j+n]
+}
 function format(b){
  editText((t,i,j)=>{
-  const p=b.dataset.md,sel=t.slice(i,j);
-  if(p){
-   if(t.slice(i-p.length,i)===p&&t.slice(j,j+p.length)===p)return [t.slice(0,i-p.length)+sel+t.slice(j+p.length),i-p.length,j-p.length];
-   if(sel.length>=p.length*2&&sel.startsWith(p)&&sel.endsWith(p))return [t.slice(0,i)+sel.slice(p.length,-p.length)+t.slice(j),i,j-p.length*2];
-   const q=sel.split('\n').map(s=>(s||i===j)?p+s+p:s).join('\n');
-   return [t.slice(0,i)+q+t.slice(j),i+p.length,i+q.length-p.length]
-  }
+  if(b.dataset.md)return inlineEdit(t,i,j,b.dataset.md);
   const m=b.dataset.pre,a=i?t.lastIndexOf('\n',i-1)+1:0,end=t.indexOf('\n',j),k=end<0?t.length:end;
   const str=t.slice(a,k).split('\n').map(s=>s.startsWith(m)?s.slice(m.length):m+s).join('\n');return [t.slice(0,a)+str+t.slice(k),a,a+str.length]
  })
