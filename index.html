@@ -196,10 +196,10 @@ textarea.field{height:185px}.bodyactions{margin-top:-13px}.group,.micro{margin-b
 #landOptions{display:flex;align-items:center;gap:5px;color:var(--secondary);font-size:.8rem;font-weight:400;cursor:pointer}
 #autoLayout{margin:0;width:15px;height:15px}
 #landOptions:has(:checked){color:var(--accent)}
-#sec-text>.aligned:first-child{margin-bottom:10px}
-#sec-text>.aligned+.aligned{margin-top:2px}
+#headingFields>.aligned:first-child{margin-bottom:10px}
+#headingFields>.aligned+.aligned{margin-top:2px}
 #sec-text .maincopy{margin-top:11px}
-#sec-text details+.maincopy{border-top:1px solid var(--line);margin-top:0;padding-top:14px}
+#headingFields+.maincopy{border-top:1px solid var(--line);margin-top:0;padding-top:14px}
 .speechOptions{border-left:2px solid var(--accent);padding:2px 0 4px 14px;margin-bottom:17px}
 .speechOptions>.hint{margin:0 0 16px}
 #speechToggle:after{content:'';display:inline-block;width:6px;height:6px;border-bottom:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);vertical-align:3px;margin-left:8px}
@@ -221,6 +221,15 @@ textarea.field{height:185px}.bodyactions{margin-top:-13px}.group,.micro{margin-b
 .stepper button:disabled{opacity:.34}
 @media(max-width:420px){.stepper{width:141px;grid-template-columns:36px minmax(40px,1fr) 36px}.titleTools,.row{gap:10px}.numberTitle{gap:4px;font-size:.85rem}.stepper button{min-height:38px}.speechOptions{padding-left:10px}.headerModes,.verticalGroup,.alignmentGroup{margin-bottom:14px}}
 @media(max-width:348px){.stepper{width:128px;grid-template-columns:32px minmax(34px,1fr) 32px}.wrapSelect .field{font-size:.83rem}.numberTitle,.wrapSelect>span{font-size:.81rem}#bodyAlignBtns button{font-size:.8rem}}
+
+.headingToggle{min-height:40px;margin:-5px 0 12px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:.88rem;font-weight:600;line-height:1.4;color:var(--ink)}
+.headingToggle input{appearance:none;-webkit-appearance:none;flex:none;display:grid;align-content:center;margin:0;width:38px;height:22px;padding:3px;border:0;border-radius:16px;background:var(--high);cursor:pointer;transition:background .15s}
+.headingToggle input:before{content:'';display:block;width:16px;height:16px;border-radius:50%;background:var(--ink);transition:transform .15s}
+.headingToggle input:checked{background:var(--accent)}
+.headingToggle input:checked:before{transform:translateX(16px);background:var(--well)}
+.headingToggle input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.headingToggle:has(:checked) span{color:var(--accent)}
+@media(prefers-reduced-motion:reduce){.headingToggle input,.headingToggle input:before{transition:none}}
 </style></head><body>
 <header id="top">
  <div class="brand"><svg width="36" height="36" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"><path d="M5 24a16 16 0 0 1 29-12M9 32a16 16 0 0 0 27-9M2 29c10-4 20 1 38-12M7 26c7 0 11-1 16-3a8 8 0 0 0-16 3Z"/><path d="M27 5q0 11-8 12 8 0 8 10 0-10 9-10-9-1-9-12" fill="currentColor" stroke="none" transform="translate(0 -3) scale(1 .93)"/></svg><h1>Excerpt Studio</h1></div>
@@ -244,7 +253,7 @@ textarea.field{height:185px}.bodyactions{margin-top:-13px}.group,.micro{margin-b
   <button id="grip" aria-label="미리보기 높이 조절"></button>
  </section>
  <aside id="panel"><nav class="tabs" aria-label="편집 메뉴"><button data-tab="text" class="active" data-icon="type">문구</button><button data-tab="style" data-icon="tune">디자인</button><button data-tab="photo" data-icon="image">배경·사진</button><button data-tab="export" data-icon="tray">저장</button></nav>
-  <div id="scroll"><section class="section" id="sec-text"><div class="aligned"><div class="label">제목<div class="pos"><button data-position="align" data-at="left" aria-label="제목 왼쪽 정렬" title="제목 왼쪽 정렬"><svg class="ico" viewbox="0 0 24 24"><path d="M3 5h18M3 10h12M3 15h18M3 20h12"></path></svg></button><button data-position="align" data-at="center" aria-label="제목 가운데 정렬" title="제목 가운데 정렬"><svg class="ico" viewbox="0 0 24 24"><path d="M3 5h18M6 10h12M3 15h18M6 20h12"></path></svg></button><button data-position="align" data-at="right" aria-label="제목 오른쪽 정렬" title="제목 오른쪽 정렬"><svg class="ico" viewbox="0 0 24 24"><path d="M3 5h18M9 10h12M3 15h18M9 20h12"></path></svg></button></div></div><input class="field" id="titleIn" value="" placeholder="발췌 제목"></div><div class="titleTools"><div class="numberRow" data-for="titleSize"><label class="numberTitle" for="titleSize">제목 크기<small>px</small></label><div class="stepper"><button type="button" aria-label="제목 크기 줄이기" data-step="-1">−</button><input id="titleSize" type="number" class="stepValue" aria-label="제목 크기" min="12" max="112" step="1" inputmode="numeric" data-scale="1" value="26" autocomplete="off"><button type="button" aria-label="제목 크기 늘리기" data-step="1">+</button></div></div><label class="wrapSelect"><span>제목 줄바꿈</span><select aria-label="제목 줄바꿈" class="field" id="titleWrap"><option value="auto">자동 줄바꿈</option><option value="one">한 줄</option><option value="two">두 줄</option></select></label></div><p class="titleNote" id="titleNote" hidden></p><div class="aligned"><div class="label">부제<div class="pos"><button data-position="subalign" data-at="left" aria-label="부제 왼쪽 정렬" title="부제 왼쪽 정렬"><svg class="ico" viewbox="0 0 24 24"><path d="M3 5h18M3 10h12M3 15h18M3 20h12"></path></svg></button><button data-position="subalign" data-at="center" aria-label="부제 가운데 정렬" title="부제 가운데 정렬"><svg class="ico" viewbox="0 0 24 24"><path d="M3 5h18M6 10h12M3 15h18M6 20h12"></path></svg></button><button data-position="subalign" data-at="right" aria-label="부제 오른쪽 정렬" title="부제 오른쪽 정렬"><svg class="ico" viewbox="0 0 24 24"><path d="M3 5h18M9 10h12M3 15h18M9 20h12"></path></svg></button></div></div><input class="field" id="subIn" value="" placeholder="작품명 / 회차 / 부제"></div><details><summary>제목·부제 설정</summary><div class="fold"><div class="group"><div class="label">제목 글꼴</div><select class="field" id="titleFontIn"><option value="'Noto Serif KR',serif">기본 명조 · Noto Serif KR</option><option value="system-ui,sans-serif">기본 고딕 · 기기 글꼴</option><option value="'Nanum Myeongjo',serif">나눔명조</option><option value="'Song Myung',serif">송명조</option><option value="'Noto Sans KR',sans-serif">Noto Sans KR</option><option value="'Do Hyeon',sans-serif">도현체</option><option value="'Jua',sans-serif">주아체</option><option value="'Black Han Sans',sans-serif">검은고딕</option><option value="'Nanum Gothic Coding',monospace">나눔고딕코딩</option><option value="'Silkscreen', 'Nanum Gothic Coding', monospace">Silkscreen 도트</option></select></div><div class="row"><div class="numberRow" data-for="subSize"><label class="numberTitle" for="subSize">부제 크기<small>px</small></label><div class="stepper"><button type="button" aria-label="부제 크기 줄이기" data-step="-1">−</button><input id="subSize" type="number" class="stepValue" aria-label="부제 크기" min="7" max="34" step="0.5" inputmode="decimal" data-scale="1" value="10" autocomplete="off"><button type="button" aria-label="부제 크기 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="subGap"><label class="numberTitle" for="subGap">제목과 부제 간격<small>px</small></label><div class="stepper"><button type="button" aria-label="제목과 부제 간격 줄이기" data-step="-1">−</button><input id="subGap" type="number" class="stepValue" aria-label="제목과 부제 간격" min="0" max="40" step="1" inputmode="numeric" data-scale="1" value="0" autocomplete="off"><button type="button" aria-label="제목과 부제 간격 늘리기" data-step="1">+</button></div></div></div><div class="numberRow" data-for="titleGapIn"><label class="numberTitle" for="titleGapIn">제목 세로 위치<small>px</small></label><div class="stepper"><button type="button" aria-label="제목 세로 위치 줄이기" data-step="-1">−</button><input id="titleGapIn" type="number" class="stepValue" aria-label="제목 세로 위치" min="0" max="42" step="1" inputmode="numeric" data-scale="1" value="8" autocomplete="off"><button type="button" aria-label="제목 세로 위치 늘리기" data-step="1">+</button></div></div></div></details><div class="group maincopy"><div class="label">본문<p class="hint" id="cnt"></p></div><div class="mdbar"><button data-md="**" title="굵게" data-icon="bold" aria-label="굵게"></button><button data-md="*" title="기울임" data-icon="italic" aria-label="기울임"></button><button data-md="__" title="밑줄" data-icon="underline" aria-label="밑줄"></button><button data-md="==" title="형광펜" data-icon="pen" aria-label="형광펜"></button><button data-md="~~" title="취소선" data-icon="strike" aria-label="취소선"></button><button data-pre="# " title="제목" data-icon="heading" aria-label="제목"></button><button data-pre="&gt; " title="인용" data-icon="quote" aria-label="인용"></button><button data-pre="- " title="목록" data-icon="list" aria-label="목록"></button></div><textarea class="field" id="bodyIn" rows="7" placeholder="이미지에 담을 발췌문을 입력하세요."></textarea></div><div class="bodyactions"><button id="clearText">비우기</button><button id="tidyText">공백 정리</button><button id="wideEditor" data-icon="expand">넓게 쓰기</button></div>
+  <div id="scroll"><section class="section" id="sec-text"><label class="headingToggle"><span>제목·부제 표시</span><input type="checkbox" role="switch" id="showHeading" aria-label="제목·부제 표시" aria-controls="headingFields" checked></label><div id="headingFields"><div class="aligned"><div class="label">제목<div class="pos"><button data-position="align" data-at="left" aria-label="제목 왼쪽 정렬" title="제목 왼쪽 정렬"><svg class="ico" viewbox="0 0 24 24"><path d="M3 5h18M3 10h12M3 15h18M3 20h12"></path></svg></button><button data-position="align" data-at="center" aria-label="제목 가운데 정렬" title="제목 가운데 정렬"><svg class="ico" viewbox="0 0 24 24"><path d="M3 5h18M6 10h12M3 15h18M6 20h12"></path></svg></button><button data-position="align" data-at="right" aria-label="제목 오른쪽 정렬" title="제목 오른쪽 정렬"><svg class="ico" viewbox="0 0 24 24"><path d="M3 5h18M9 10h12M3 15h18M9 20h12"></path></svg></button></div></div><input class="field" id="titleIn" value="" placeholder="발췌 제목"></div><div class="titleTools"><div class="numberRow" data-for="titleSize"><label class="numberTitle" for="titleSize">제목 크기<small>px</small></label><div class="stepper"><button type="button" aria-label="제목 크기 줄이기" data-step="-1">−</button><input id="titleSize" type="number" class="stepValue" aria-label="제목 크기" min="12" max="112" step="1" inputmode="numeric" data-scale="1" value="26" autocomplete="off"><button type="button" aria-label="제목 크기 늘리기" data-step="1">+</button></div></div><label class="wrapSelect"><span>제목 줄바꿈</span><select aria-label="제목 줄바꿈" class="field" id="titleWrap"><option value="auto">자동 줄바꿈</option><option value="one">한 줄</option><option value="two">두 줄</option></select></label></div><p class="titleNote" id="titleNote" hidden></p><div class="aligned"><div class="label">부제<div class="pos"><button data-position="subalign" data-at="left" aria-label="부제 왼쪽 정렬" title="부제 왼쪽 정렬"><svg class="ico" viewbox="0 0 24 24"><path d="M3 5h18M3 10h12M3 15h18M3 20h12"></path></svg></button><button data-position="subalign" data-at="center" aria-label="부제 가운데 정렬" title="부제 가운데 정렬"><svg class="ico" viewbox="0 0 24 24"><path d="M3 5h18M6 10h12M3 15h18M6 20h12"></path></svg></button><button data-position="subalign" data-at="right" aria-label="부제 오른쪽 정렬" title="부제 오른쪽 정렬"><svg class="ico" viewbox="0 0 24 24"><path d="M3 5h18M9 10h12M3 15h18M9 20h12"></path></svg></button></div></div><input class="field" id="subIn" value="" placeholder="작품명 / 회차 / 부제"></div><details><summary>제목·부제 설정</summary><div class="fold"><div class="group"><div class="label">제목 글꼴</div><select class="field" id="titleFontIn"><option value="'Noto Serif KR',serif">기본 명조 · Noto Serif KR</option><option value="system-ui,sans-serif">기본 고딕 · 기기 글꼴</option><option value="'Nanum Myeongjo',serif">나눔명조</option><option value="'Song Myung',serif">송명조</option><option value="'Noto Sans KR',sans-serif">Noto Sans KR</option><option value="'Do Hyeon',sans-serif">도현체</option><option value="'Jua',sans-serif">주아체</option><option value="'Black Han Sans',sans-serif">검은고딕</option><option value="'Nanum Gothic Coding',monospace">나눔고딕코딩</option><option value="'Silkscreen', 'Nanum Gothic Coding', monospace">Silkscreen 도트</option></select></div><div class="row"><div class="numberRow" data-for="subSize"><label class="numberTitle" for="subSize">부제 크기<small>px</small></label><div class="stepper"><button type="button" aria-label="부제 크기 줄이기" data-step="-1">−</button><input id="subSize" type="number" class="stepValue" aria-label="부제 크기" min="7" max="34" step="0.5" inputmode="decimal" data-scale="1" value="10" autocomplete="off"><button type="button" aria-label="부제 크기 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="subGap"><label class="numberTitle" for="subGap">제목과 부제 간격<small>px</small></label><div class="stepper"><button type="button" aria-label="제목과 부제 간격 줄이기" data-step="-1">−</button><input id="subGap" type="number" class="stepValue" aria-label="제목과 부제 간격" min="0" max="40" step="1" inputmode="numeric" data-scale="1" value="0" autocomplete="off"><button type="button" aria-label="제목과 부제 간격 늘리기" data-step="1">+</button></div></div></div><div class="numberRow" data-for="titleGapIn"><label class="numberTitle" for="titleGapIn">제목 세로 위치<small>px</small></label><div class="stepper"><button type="button" aria-label="제목 세로 위치 줄이기" data-step="-1">−</button><input id="titleGapIn" type="number" class="stepValue" aria-label="제목 세로 위치" min="0" max="42" step="1" inputmode="numeric" data-scale="1" value="8" autocomplete="off"><button type="button" aria-label="제목 세로 위치 늘리기" data-step="1">+</button></div></div></div></details></div><div class="group maincopy"><div class="label">본문<p class="hint" id="cnt"></p></div><div class="mdbar"><button data-md="**" title="굵게" data-icon="bold" aria-label="굵게"></button><button data-md="*" title="기울임" data-icon="italic" aria-label="기울임"></button><button data-md="__" title="밑줄" data-icon="underline" aria-label="밑줄"></button><button data-md="==" title="형광펜" data-icon="pen" aria-label="형광펜"></button><button data-md="~~" title="취소선" data-icon="strike" aria-label="취소선"></button><button data-pre="# " title="제목" data-icon="heading" aria-label="제목"></button><button data-pre="&gt; " title="인용" data-icon="quote" aria-label="인용"></button><button data-pre="- " title="목록" data-icon="list" aria-label="목록"></button></div><textarea class="field" id="bodyIn" rows="7" placeholder="이미지에 담을 발췌문을 입력하세요."></textarea></div><div class="bodyactions"><button id="clearText">비우기</button><button id="tidyText">공백 정리</button><button id="wideEditor" data-icon="expand">넓게 쓰기</button></div>
  <div class="speakers"><button id="person1"></button><button id="person2"></button><button class="mini" id="speechToggle" aria-expanded="false" aria-controls="speech">대사 설정</button></div><div id="speech" class="speechOptions" hidden><p class="hint onlyJ">따옴표 안에서 엔터를 눌러도 한 대사로 이어져요. 빈 줄은 대사를 나눠요.</p><p class="hint onlyE">‘이름 | 대사’로 입력하세요. 연달아 쓴 같은 이름은 한 번만 표시해요. 빈 줄을 넣으면 다시 표시해요.</p><div class="group"><div class="label">대사 꾸밈</div><div class="switchrow" id="dialogueBtns"><button class="active" data-dialogue="bar">세로선</button><button data-dialogue="quote">인용 박스</button><button data-dialogue="plain">기본</button></div></div><div class="row"><label class="micro">화자 1<input class="field" id="personA"></label><label class="micro">화자 2<input class="field" id="personB"></label></div><div class="row"><label class="micro">이름 뒤 기호<select class="field" id="speechSep" aria-label="화자와 대사 구분"><option value="line">얇은 세로선</option><option value="dots">점선</option><option value="dot">가운뎃점</option><option value="slash">사선</option><option value="star">작은 별</option><option value="space">간격만</option></select></label><div class="group"><div class="label">대사 색상</div><input class="field" type="color" id="dialogueColorIn" value="#d9edf0"></div></div><div class="row"><label class="micro">이름 크기 기준<select class="field" id="speakerScale" aria-label="화자 글자 크기"><option value="body">본문과 동일</option><option value="custom">직접 조절</option></select></label><label class="micro"><span>이름 정렬</span><select class="field" aria-label="대사 화자 정렬" id="talkerAlign"><option value="left">왼쪽</option><option value="center">가운데</option><option value="right">오른쪽</option></select></label></div><div class="numberRow" data-for="talkerPx"><label class="numberTitle" for="talkerPx">이름 크기<small>px</small></label><div class="stepper"><button type="button" aria-label="이름 크기 줄이기" data-step="-1">−</button><input id="talkerPx" type="number" class="stepValue" aria-label="이름 크기" min="5" max="90" step="1" inputmode="numeric" data-scale="1" value="11" autocomplete="off"><button type="button" aria-label="이름 크기 늘리기" data-step="1">+</button></div></div></div><div class="aligned"><div class="label">하단 서명<div class="pos"><button data-position="signalign" data-at="left" aria-label="하단 서명 왼쪽 정렬" title="하단 서명 왼쪽 정렬"><svg class="ico" viewbox="0 0 24 24"><path d="M3 5h18M3 10h12M3 15h18M3 20h12"></path></svg></button><button data-position="signalign" data-at="center" aria-label="하단 서명 가운데 정렬" title="하단 서명 가운데 정렬"><svg class="ico" viewbox="0 0 24 24"><path d="M3 5h18M6 10h12M3 15h18M6 20h12"></path></svg></button><button data-position="signalign" data-at="right" aria-label="하단 서명 오른쪽 정렬" title="하단 서명 오른쪽 정렬"><svg class="ico" viewbox="0 0 24 24"><path d="M3 5h18M9 10h12M3 15h18M9 20h12"></path></svg></button></div></div><input class="field" id="signIn" value="" placeholder="서명 또는 계정명 · 비우면 숨김"></div><details><summary>서명 글꼴 · 크기 · 색상</summary><div class="fold"><div class="group"><div class="switchrow"><button data-signface="mono">고딕</button><button data-signface="serif">명조</button><button data-signface="ink">기울임</button></div></div><div class="row"><div class="numberRow" data-for="signPx"><label class="numberTitle" for="signPx">서명 크기<small>px</small></label><div class="stepper"><button type="button" aria-label="서명 크기 줄이기" data-step="-1">−</button><input id="signPx" type="number" class="stepValue" aria-label="서명 크기" min="7" max="38" step="1" inputmode="numeric" data-scale="1" value="7" autocomplete="off"><button type="button" aria-label="서명 크기 늘리기" data-step="1">+</button></div></div><label class="micro">하단 서명 색<input type="color" class="field" id="signColor" aria-label="하단 서명 색"></label></div></div></details><details><summary>날짜·기록 번호</summary><div class="fold"><div class="row"><div class="group"><div class="label">날짜</div><input class="field" id="dateIn" value="" placeholder="날짜"></div><div class="group"><div class="label">기록 번호</div><input class="field" id="pageIn" value="" placeholder="LOG 025"></div></div><div class="numberRow" data-for="smallSize"><label class="numberTitle" for="smallSize">날짜·기록 크기<small>px</small></label><div class="stepper"><button type="button" aria-label="날짜·기록 크기 줄이기" data-step="-1">−</button><input id="smallSize" type="number" class="stepValue" aria-label="날짜·기록 크기" min="6" max="18" step="0.5" inputmode="decimal" data-scale="1" value="9" autocomplete="off"><button type="button" aria-label="날짜·기록 크기 늘리기" data-step="1">+</button></div></div></div></details><details><summary>서식 사용법</summary><div class="fold"><p class="hint">본문에서 원하는 부분을 선택하고 위쪽 서식 버튼을 누르세요. 같은 버튼을 한 번 더 누르면 서식이 풀려요.</p><p class="hint">**굵게**　*기울임*　__밑줄__　==형광펜==　~~취소선~~　`코드`</p><p class="hint">따옴표로 감싸거나 ‘이름 | 대사’로 쓰면 대사로 꾸며져요. 줄 앞에서 #은 제목, &gt;는 인용, -는 목록, ---는 구분선이에요.</p></div></details></section><section class="section" id="sec-style" hidden><div class="group headerModes"><div class="label">화면 구성<label id="landOptions" hidden><input id="autoLayout" type="checkbox">글 길이에 맞춰 자동 배치</label></div>
  <div class="switchrow" role="group" aria-label="화면 구성">
  <button data-header="wide" title="제목을 왼쪽 위에 놓고 본문을 넓게 써요"><svg viewbox="0 0 38 28" aria-hidden="true"><rect x="8" y="1" width="22" height="26" rx="2"></rect><path d="M12 6h9m-9 3h6m-6 4h14m-14 3h14m-14 3h14m-14 3h11"></path></svg>본문형</button>
@@ -257,7 +266,7 @@ textarea.field{height:185px}.bodyactions{margin-top:-13px}.group,.micro{margin-b
 <option value="'Do Hyeon',sans-serif">도현체 · 굵은 제목형</option><option value="'Jua',sans-serif">주아체 · 둥근 글씨</option><option value="'Black Han Sans',sans-serif">검은고딕 · 강한 강조</option>
 <option value="'IBM Plex Mono',monospace">IBM Plex Mono · 기록체</option><option value="'Nanum Gothic Coding',monospace">나눔고딕코딩 · 도트 감성</option><option value="'Silkscreen', 'Nanum Gothic Coding', monospace">Silkscreen · 픽셀/도트</option><option value="'Press Start 2P', 'Nanum Gothic Coding', monospace">Press Start 2P · 레트로 픽셀</option>
 </select></div><div class="row"><div class="numberRow" data-for="letterSpacingIn"><label class="numberTitle" for="letterSpacingIn">자간<small>px</small></label><div class="stepper"><button type="button" aria-label="자간 줄이기" data-step="-1">−</button><input id="letterSpacingIn" type="number" class="stepValue" aria-label="자간" min="-1" max="3" step="0.2" inputmode="decimal" data-scale="1" value="0" autocomplete="off"><button type="button" aria-label="자간 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="paraGapIn"><label class="numberTitle" for="paraGapIn">문단 간격<small>em</small></label><div class="stepper"><button type="button" aria-label="문단 간격 줄이기" data-step="-1">−</button><input id="paraGapIn" type="number" class="stepValue" aria-label="문단 간격" min="0" max="2" step="0.1" inputmode="decimal" data-scale="1" value="0.4" autocomplete="off"><button type="button" aria-label="문단 간격 늘리기" data-step="1">+</button></div></div></div><div class="group"><div class="label">글이 넘칠 때</div><div class="switchrow" id="autofitBtns"><button class="active" data-autofit="on">크기 자동 맞춤</button><button data-autofit="off">크기 유지</button></div></div><div><div class="btnrow spacingActions"><button id="compactText" class="btn">긴 글용 간격</button><button id="normalText" class="btn">기본 간격</button></div><p class="hint">본문 크기와 줄·문단 간격만 함께 바꿔요.</p></div></div></details><details><summary>여백과 위치</summary><div class="fold"><div class="numberRow" data-for="paddingIn"><label class="numberTitle" for="paddingIn">바깥 여백<small>%</small></label><div class="stepper"><button type="button" aria-label="바깥 여백 줄이기" data-step="-1">−</button><input id="paddingIn" type="number" class="stepValue" aria-label="바깥 여백" min="0" max="12" step="1" inputmode="numeric" data-scale="1" value="3" autocomplete="off"><button type="button" aria-label="바깥 여백 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="headRoom"><label class="numberTitle" for="headRoom">풍경 높이<small>%</small></label><div class="stepper"><button type="button" aria-label="풍경 높이 줄이기" data-step="-1">−</button><input id="headRoom" type="number" class="stepValue" aria-label="풍경 높이" min="14" max="42" step="1" inputmode="numeric" data-scale="1" value="14" autocomplete="off"><button type="button" aria-label="풍경 높이 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="bodyNudge"><label class="numberTitle" for="bodyNudge">본문 좌우 이동<small>%</small></label><div class="stepper"><button type="button" aria-label="본문 좌우 이동 줄이기" data-step="-1">−</button><input id="bodyNudge" type="number" class="stepValue" aria-label="본문 좌우 이동" min="-4" max="4" step="1" inputmode="numeric" data-scale="1" value="0" autocomplete="off"><button type="button" aria-label="본문 좌우 이동 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="bodyLift"><label class="numberTitle" for="bodyLift">본문 상하 이동<small>%</small></label><div class="stepper"><button type="button" aria-label="본문 상하 이동 줄이기" data-step="-1">−</button><input id="bodyLift" type="number" class="stepValue" aria-label="본문 상하 이동" min="-4" max="4" step="1" inputmode="numeric" data-scale="1" value="0" autocomplete="off"><button type="button" aria-label="본문 상하 이동 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="ruleGap"><label class="numberTitle" for="ruleGap">구분선과 본문 간격<small>px</small></label><div class="stepper"><button type="button" aria-label="구분선과 본문 간격 줄이기" data-step="-1">−</button><input id="ruleGap" type="number" class="stepValue" aria-label="구분선과 본문 간격" min="0" max="32" step="1" inputmode="numeric" data-scale="1" value="5" autocomplete="off"><button type="button" aria-label="구분선과 본문 간격 늘리기" data-step="1">+</button></div></div></div></details><details><summary>형광펜</summary><div class="fold"><div class="group"><div class="label">형광펜 모양</div><div class="switchrow" id="hlStyleBtns"><button class="active" data-hlstyle="full">전체 칠</button><button data-hlstyle="marker">형광펜</button><button data-hlstyle="under">밑줄</button><button data-hlstyle="round">둥근 상자</button><button data-hlstyle="box">선 상자</button></div></div><div class="group"><div class="row"><div><div class="label">형광펜 색</div><input class="field" type="color" id="highlightIn" value="#fff176"></div><div class="numberRow" data-for="hlOp"><label class="numberTitle" for="hlOp">형광펜 진하기<small>%</small></label><div class="stepper"><button type="button" aria-label="형광펜 진하기 줄이기" data-step="-1">−</button><input id="hlOp" type="number" class="stepValue" aria-label="형광펜 진하기" min="5" max="100" step="5" inputmode="numeric" data-scale="100" value="40" autocomplete="off"><button type="button" aria-label="형광펜 진하기 늘리기" data-step="1">+</button></div></div></div><p class="hint">본문에 ==글자== 로 감싸면 칠해져요. 여러 줄에 걸쳐도 줄마다 나눠서 저장됩니다.</p><div class="numberRow" data-for="hlShift"><label class="numberTitle" for="hlShift">형광펜 높이<small>px</small></label><div class="stepper"><button type="button" aria-label="형광펜 높이 줄이기" data-step="-1">−</button><input id="hlShift" type="number" class="stepValue" aria-label="형광펜 높이" min="-8" max="8" step="0.5" inputmode="decimal" data-scale="1" value="0" autocomplete="off"><button type="button" aria-label="형광펜 높이 늘리기" data-step="1">+</button></div></div></div></div></details><details><summary>글자색과 장식색</summary><div class="fold"><div class="group"><div class="row"><button id="inkDay" class="btn">밝은 배경용</button><button id="inkNight" class="btn">어두운 배경용</button></div></div><div class="row"><label class="micro">강조색<input class="field" type="color" id="accentIn" value="#80e0e5"></label><label class="micro">기본 글자색<input class="field" type="color" id="textIn" value="#d9edf0"></label></div><label class="micro">하단 기록 번호 색<input type="color" class="field" id="recordInk" aria-label="하단 기록 번호 색"></label><div class="group"><div class="label">장식 색 </div><div class="switchrow"><button data-decor="auto" class="active">기존 색</button><button data-decor="custom">직접 지정</button></div><input class="field" id="decorInk" type="color" value="#eac39b" aria-label="장식 색" style="margin-top:8px"></div></div></details><div class="onlyJ specialArt"><div class="numberRow" data-for="beamPower"><label class="numberTitle" for="beamPower">수중 빛의 세기<small>%</small></label><div class="stepper"><button type="button" aria-label="수중 빛의 세기 줄이기" data-step="-1">−</button><input id="beamPower" type="number" class="stepValue" aria-label="수중 빛의 세기" min="0" max="100" step="1" inputmode="numeric" data-scale="1" value="0" autocomplete="off"><button type="button" aria-label="수중 빛의 세기 늘리기" data-step="1">+</button></div></div></div><div class="onlyE specialArt"><div class="group"><div class="label">초롱꽃 위치</div><div class="switchrow"><button data-flowerside="left" aria-label="초롱꽃 왼쪽">왼쪽</button><button data-flowerside="right" aria-label="초롱꽃 오른쪽">오른쪽</button><button data-flowerside="both" aria-label="초롱꽃 양쪽">양쪽</button><button data-flowerside="none" aria-label="초롱꽃 숨김">숨김</button></div></div><div class="row" id="flowerTools"><div class="numberRow" data-for="flowerSize"><label class="numberTitle" for="flowerSize">초롱꽃 크기<small>%</small></label><div class="stepper"><button type="button" aria-label="초롱꽃 크기 줄이기" data-step="-1">−</button><input id="flowerSize" type="number" class="stepValue" aria-label="초롱꽃 크기" min="20" max="110" step="1" inputmode="numeric" data-scale="1" value="20" autocomplete="off"><button type="button" aria-label="초롱꽃 크기 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="flowerInset"><label class="numberTitle" for="flowerInset">테두리 여백<small>px</small></label><div class="stepper"><button type="button" aria-label="테두리 여백 줄이기" data-step="-1">−</button><input id="flowerInset" type="number" class="stepValue" aria-label="테두리 여백" min="12" max="86" step="1" inputmode="numeric" data-scale="1" value="12" autocomplete="off"><button type="button" aria-label="테두리 여백 늘리기" data-step="1">+</button></div></div></div></div><details><summary>장식과 테두리</summary><div class="fold"><div class="group"><div class="label">구분선</div><div class="switchrow" id="ruleBtns"><button class="active" data-rule="on">표시</button><button data-rule="off">숨김</button></div></div><div class="group"><div class="label">장식 선택</div><div id="overlayBtns" class="switchrow"></div></div><div class="numberRow" data-for="anchorSize"><label class="numberTitle" for="anchorSize">황혼의 닻 크기<small>%</small></label><div class="stepper"><button type="button" aria-label="황혼의 닻 크기 줄이기" data-step="-1">−</button><input id="anchorSize" type="number" class="stepValue" aria-label="황혼의 닻 크기" min="50" max="155" step="1" inputmode="numeric" data-scale="1" value="50" autocomplete="off"><button type="button" aria-label="황혼의 닻 크기 늘리기" data-step="1">+</button></div></div><div class="group"><div class="label">장식 밀도 </div><div class="switchrow"><button data-density="low" class="active">은은하게</button><button data-density="mid">보통</button><button data-density="high">풍성하게</button></div></div><div class="numberRow" data-for="edgeFade"><label class="numberTitle" for="edgeFade">장식 진하기<small>%</small></label><div class="stepper"><button type="button" aria-label="장식 진하기 줄이기" data-step="-1">−</button><input id="edgeFade" type="number" class="stepValue" aria-label="장식 진하기" min="10" max="100" step="1" inputmode="numeric" data-scale="1" value="80" autocomplete="off"><button type="button" aria-label="장식 진하기 늘리기" data-step="1">+</button></div></div><div class="group"><div class="label">테두리와 글자</div><div class="switchrow"><button data-frame="line" class="active">선</button><button data-frame="double">이중선</button><button data-frame="dashed">점선</button><button data-frame="none">없음</button></div><div class="switchrow" style="margin-top:7px"><button data-glow="off" class="active">글로우 끔</button><button data-glow="on">글자 글로우</button></div></div></div></details></section><section class="section" id="sec-photo" hidden><div class="label">배경</div><div class="switchrow" id="backgroundModes"><button data-bgmode="theme" class="active">테마</button><button data-bgmode="image">사진</button><button data-bgmode="solid">단색</button><button data-bgmode="linear">선형</button><button data-bgmode="radial">방사형</button></div><div class="group" id="themeSelector"><div class="moods"><button class="theme" data-theme="sonar"><canvas width="280" height="114"></canvas><span></span></button><button class="theme" data-theme="depth"><canvas width="280" height="114"></canvas><span></span></button><button class="theme" data-theme="gold"><canvas width="280" height="114"></canvas><span></span></button><button class="theme" data-theme="ice"><canvas width="280" height="114"></canvas><span></span></button><button class="theme" data-theme="nocturne"><canvas width="280" height="114"></canvas><span></span></button><button class="theme" data-theme="aqua"><canvas width="280" height="114"></canvas><span></span></button></div></div><div id="photoInput" hidden><div class="drop"><label for="bgUpload" data-icon="image">내 배경 넣기</label><input hidden type="file" id="bgUpload" accept="image/*"><button class="mini" id="clearBg">제거</button></div>
- <p class="hint" id="bgMsg">사진을 선택하거나 여기로 끌어다 놓으세요. 배경을 바꿔도 글과 장식은 유지돼요.</p><div id="photoTools" hidden><div class="numberRow" data-for="copyShade"><label class="numberTitle" for="copyShade">사진 위 글자 그늘<small>%</small></label><div class="stepper"><button type="button" aria-label="사진 위 글자 그늘 줄이기" data-step="-1">−</button><input id="copyShade" type="number" class="stepValue" aria-label="사진 위 글자 그늘" min="0" max="90" step="1" inputmode="numeric" data-scale="1" value="0" autocomplete="off"><button type="button" aria-label="사진 위 글자 그늘 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="bgOpacityIn"><label class="numberTitle" for="bgOpacityIn">배경 불투명도<small>%</small></label><div class="stepper"><button type="button" aria-label="배경 불투명도 줄이기" data-step="-1">−</button><input id="bgOpacityIn" type="number" class="stepValue" aria-label="배경 불투명도" min="10" max="100" step="1" inputmode="numeric" data-scale="1" value="100" autocomplete="off"><button type="button" aria-label="배경 불투명도 늘리기" data-step="1">+</button></div></div><div class="row" style="margin-top:9px"><div class="numberRow" data-for="bgX"><label class="numberTitle" for="bgX">가로 위치<small>%</small></label><div class="stepper"><button type="button" aria-label="가로 위치 줄이기" data-step="-1">−</button><input id="bgX" type="number" class="stepValue" aria-label="가로 위치" min="0" max="100" step="1" inputmode="numeric" data-scale="1" value="50" autocomplete="off"><button type="button" aria-label="가로 위치 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="bgY"><label class="numberTitle" for="bgY">세로 위치<small>%</small></label><div class="stepper"><button type="button" aria-label="세로 위치 줄이기" data-step="-1">−</button><input id="bgY" type="number" class="stepValue" aria-label="세로 위치" min="0" max="100" step="1" inputmode="numeric" data-scale="1" value="50" autocomplete="off"><button type="button" aria-label="세로 위치 늘리기" data-step="1">+</button></div></div></div><div class="row" style="margin-top:9px;align-items:end"><div class="numberRow" data-for="bgZ"><label class="numberTitle" for="bgZ">확대<small>%</small></label><div class="stepper"><button type="button" aria-label="확대 줄이기" data-step="-1">−</button><input id="bgZ" type="number" class="stepValue" aria-label="확대" min="100" max="300" step="1" inputmode="numeric" data-scale="1" value="100" autocomplete="off"><button type="button" aria-label="확대 늘리기" data-step="1">+</button></div></div><button class="btn" id="bgReset">위치 초기화</button></div></div></div><div id="paletteTools" hidden><div class="row" style="margin-top:8px"><div><div class="label">색 1</div><input class="field" type="color" id="bgC1" value="#0b1a23"></div><div><div class="label">색 2</div><input class="field" type="color" id="bgC2" value="#153846"></div></div><div class="numberRow" data-for="bgAng"><label class="numberTitle" for="bgAng">그라데이션 각도<small>°</small></label><div class="stepper"><button type="button" aria-label="그라데이션 각도 줄이기" data-step="-1">−</button><input id="bgAng" type="number" class="stepValue" aria-label="그라데이션 각도" min="0" max="360" step="1" inputmode="numeric" data-scale="1" value="160" autocomplete="off"><button type="button" aria-label="그라데이션 각도 늘리기" data-step="1">+</button></div></div></div><div class="numberRow" data-for="shadeIn"><label class="numberTitle" for="shadeIn">배경 어둡게<small>%</small></label><div class="stepper"><button type="button" aria-label="배경 어둡게 줄이기" data-step="-1">−</button><input id="shadeIn" type="number" class="stepValue" aria-label="배경 어둡게" min="0" max="85" step="1" inputmode="numeric" data-scale="1" value="25" autocomplete="off"><button type="button" aria-label="배경 어둡게 늘리기" data-step="1">+</button></div></div><details><summary>장면 사진</summary><div class="fold"><label class="micro">사진 파일<input id="stillUpload" class="field" type="file" accept="image/*"></label><div id="stillTools" class="extraTools" hidden><button class="btn" id="stillClear">사진 제거</button><label class="micro">사진 배치<select class="field" id="stillLayout" aria-label="사진 배치"><option value="portrait">본문 옆 세로</option><option value="landscape">본문 위 · 가로</option></select></label><div class="numberRow" data-for="stillBand"><label class="numberTitle" for="stillBand">가로 사진 높이<small>%</small></label><div class="stepper"><button type="button" aria-label="가로 사진 높이 줄이기" data-step="-1">−</button><input id="stillBand" type="number" class="stepValue" aria-label="가로 사진 높이" min="7" max="25" step="1" inputmode="numeric" data-scale="1" value="17" autocomplete="off"><button type="button" aria-label="가로 사진 높이 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="stillWidth"><label class="numberTitle" for="stillWidth">사진 너비<small>%</small></label><div class="stepper"><button type="button" aria-label="사진 너비 줄이기" data-step="-1">−</button><input id="stillWidth" type="number" class="stepValue" aria-label="사진 너비" min="6" max="30" step="1" inputmode="numeric" data-scale="1" value="12" autocomplete="off"><button type="button" aria-label="사진 너비 늘리기" data-step="1">+</button></div></div><label class="micro">사진 효과<select class="field" id="photoFinish" aria-label="사진 효과"><option value="none">원본</option><option value="fade">빛바랜 필름</option><option value="sepia">온빛 세피아</option><option value="silver">은염 흑백</option><option value="cool">푸른 새벽</option><option value="grain">필름 그레인</option></select></label><div class="numberRow" data-for="finishAmount"><label class="numberTitle" for="finishAmount">효과 강도<small>%</small></label><div class="stepper"><button type="button" aria-label="효과 강도 줄이기" data-step="-1">−</button><input id="finishAmount" type="number" class="stepValue" aria-label="효과 강도" min="0" max="100" step="1" inputmode="numeric" data-scale="1" value="75" autocomplete="off"><button type="button" aria-label="효과 강도 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="stillX"><label class="numberTitle" for="stillX">사진 좌우 이동<small>%</small></label><div class="stepper"><button type="button" aria-label="사진 좌우 이동 줄이기" data-step="-1">−</button><input id="stillX" type="number" class="stepValue" aria-label="사진 좌우 이동" min="-5" max="5" step="1" inputmode="numeric" data-scale="1" value="0" autocomplete="off"><button type="button" aria-label="사진 좌우 이동 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="stillY"><label class="numberTitle" for="stillY">사진 상하 이동<small>%</small></label><div class="stepper"><button type="button" aria-label="사진 상하 이동 줄이기" data-step="-1">−</button><input id="stillY" type="number" class="stepValue" aria-label="사진 상하 이동" min="-10" max="10" step="1" inputmode="numeric" data-scale="1" value="0" autocomplete="off"><button type="button" aria-label="사진 상하 이동 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="focusX"><label class="numberTitle" for="focusX">사진 가로 초점<small>%</small></label><div class="stepper"><button type="button" aria-label="사진 가로 초점 줄이기" data-step="-1">−</button><input id="focusX" type="number" class="stepValue" aria-label="사진 가로 초점" min="0" max="100" step="1" inputmode="numeric" data-scale="1" value="50" autocomplete="off"><button type="button" aria-label="사진 가로 초점 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="photoY"><label class="numberTitle" for="photoY">사진 초점 높이<small>%</small></label><div class="stepper"><button type="button" aria-label="사진 초점 높이 줄이기" data-step="-1">−</button><input id="photoY" type="number" class="stepValue" aria-label="사진 초점 높이" min="0" max="100" step="1" inputmode="numeric" data-scale="1" value="50" autocomplete="off"><button type="button" aria-label="사진 초점 높이 늘리기" data-step="1">+</button></div></div></div></div></details><details><summary>내 로고</summary><div class="fold"><input class="field" type="file" id="logoFile" accept="image/*"><div id="logoTools" class="extraTools" hidden><button class="btn" id="logoClear">로고 제거</button><div class="numberRow" data-for="logoOpacity"><label class="numberTitle" for="logoOpacity">로고 불투명도<small>%</small></label><div class="stepper"><button type="button" aria-label="로고 불투명도 줄이기" data-step="-1">−</button><input id="logoOpacity" type="number" class="stepValue" aria-label="로고 불투명도" min="0" max="100" step="1" inputmode="numeric" data-scale="1" value="100" autocomplete="off"><button type="button" aria-label="로고 불투명도 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="logoLeft"><label class="numberTitle" for="logoLeft">로고 좌우 이동<small>%</small></label><div class="stepper"><button type="button" aria-label="로고 좌우 이동 줄이기" data-step="-1">−</button><input id="logoLeft" type="number" class="stepValue" aria-label="로고 좌우 이동" min="0" max="80" step="1" inputmode="numeric" data-scale="1" value="9" autocomplete="off"><button type="button" aria-label="로고 좌우 이동 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="logoTop"><label class="numberTitle" for="logoTop">로고 상하 이동<small>%</small></label><div class="stepper"><button type="button" aria-label="로고 상하 이동 줄이기" data-step="-1">−</button><input id="logoTop" type="number" class="stepValue" aria-label="로고 상하 이동" min="0" max="96" step="1" inputmode="numeric" data-scale="1" value="87" autocomplete="off"><button type="button" aria-label="로고 상하 이동 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="logoWidth"><label class="numberTitle" for="logoWidth">로고 너비<small>%</small></label><div class="stepper"><button type="button" aria-label="로고 너비 줄이기" data-step="-1">−</button><input id="logoWidth" type="number" class="stepValue" aria-label="로고 너비" min="4" max="18" step="1" inputmode="numeric" data-scale="1" value="11" autocomplete="off"><button type="button" aria-label="로고 너비 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="logoHeight"><label class="numberTitle" for="logoHeight">로고 높이<small>%</small></label><div class="stepper"><button type="button" aria-label="로고 높이 줄이기" data-step="-1">−</button><input id="logoHeight" type="number" class="stepValue" aria-label="로고 높이" min="3" max="10" step="1" inputmode="numeric" data-scale="1" value="7" autocomplete="off"><button type="button" aria-label="로고 높이 늘리기" data-step="1">+</button></div></div></div></div></details><details><summary>스티커</summary><div class="fold"><div class="switchrow" id="stkPal" style="gap:4px"></div><input class="field" type="file" id="stkUpload" accept="image/*" style="margin-top:8px"><div id="stickerTools" class="extraTools" hidden><div class="row" style="margin-top:8px"><div class="numberRow" data-for="stkSize"><label class="numberTitle" for="stkSize">스티커 크기<small>px</small></label><div class="stepper"><button type="button" aria-label="스티커 크기 줄이기" data-step="-1">−</button><input id="stkSize" type="number" class="stepValue" aria-label="스티커 크기" min="10" max="240" step="1" inputmode="numeric" data-scale="1" value="48" autocomplete="off"><button type="button" aria-label="스티커 크기 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="stkRot"><label class="numberTitle" for="stkRot">스티커 회전<small>°</small></label><div class="stepper"><button type="button" aria-label="스티커 회전 줄이기" data-step="-1">−</button><input id="stkRot" type="number" class="stepValue" aria-label="스티커 회전" min="-180" max="180" step="1" inputmode="numeric" data-scale="1" value="0" autocomplete="off"><button type="button" aria-label="스티커 회전 늘리기" data-step="1">+</button></div></div></div><div class="row" style="margin-top:8px"><div class="numberRow" data-for="stkOp"><label class="numberTitle" for="stkOp">스티커 불투명도<small>%</small></label><div class="stepper"><button type="button" aria-label="스티커 불투명도 줄이기" data-step="-1">−</button><input id="stkOp" type="number" class="stepValue" aria-label="스티커 불투명도" min="10" max="100" step="5" inputmode="numeric" data-scale="100" value="100" autocomplete="off"><button type="button" aria-label="스티커 불투명도 늘리기" data-step="1">+</button></div></div><div><div class="label">글자 스티커 색</div><input class="field" type="color" id="stkColor" value="#ffffff"></div></div><div class="btnrow" style="margin-top:8px"><button class="btn" id="stkDup">복제</button><button class="btn" id="stkDel">선택 삭제</button></div><button class="btn" id="stkClear" style="margin-top:7px">스티커 모두 지우기</button><p class="hint">기호를 누르거나 이미지를 올려 추가하고, 미리보기에서 끌어서 옮겨요. 눌러서 선택하면 크기·회전·투명도를 바꿀 수 있어요. 이미지 스티커는 PNG(투명 배경)를 추천해요.</p></div></div></details><details><summary>스탬프</summary><div class="fold"><input class="field" id="stampIn" placeholder="스탬프 문구"><input class="field" type="file" id="stampUpload" accept="image/*" style="margin-top:8px"><button class="btn" id="stampClear" style="margin-top:7px">스탬프 이미지 제거</button><div class="row" style="margin-top:8px"><div class="numberRow" data-for="stampSize"><label class="numberTitle" for="stampSize">스탬프 크기<small>%</small></label><div class="stepper"><button type="button" aria-label="스탬프 크기 줄이기" data-step="-1">−</button><input id="stampSize" type="number" class="stepValue" aria-label="스탬프 크기" min="20" max="300" step="1" inputmode="numeric" data-scale="1" value="100" autocomplete="off"><button type="button" aria-label="스탬프 크기 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="stampOp"><label class="numberTitle" for="stampOp">스탬프 불투명도<small>%</small></label><div class="stepper"><button type="button" aria-label="스탬프 불투명도 줄이기" data-step="-1">−</button><input id="stampOp" type="number" class="stepValue" aria-label="스탬프 불투명도" min="10" max="100" step="5" inputmode="numeric" data-scale="100" value="50" autocomplete="off"><button type="button" aria-label="스탬프 불투명도 늘리기" data-step="1">+</button></div></div></div><div class="numberRow" data-for="stampRot"><label class="numberTitle" for="stampRot">스탬프 기울기<small>°</small></label><div class="stepper"><button type="button" aria-label="스탬프 기울기 줄이기" data-step="-1">−</button><input id="stampRot" type="number" class="stepValue" aria-label="스탬프 기울기" min="-45" max="45" step="1" inputmode="numeric" data-scale="1" value="-8" autocomplete="off"><button type="button" aria-label="스탬프 기울기 늘리기" data-step="1">+</button></div></div><p class="hint">문구와 로고를 함께 쓰면 로고 아래에 문구가 놓여요. 로고는 PNG(투명 배경)를 추천해요.</p><div class="switchrow" style="margin-top:7px"><button data-stamppos="br" class="active">우하단</button><button data-stamppos="center">중앙</button><button data-stamppos="tr">우상단</button><button data-stamppos="bl">좌하단</button><button data-stamppos="tl">좌상단</button></div></div></details></section><section class="section" id="sec-export" hidden><div class="group"><div class="label">저장 배율 </div><div class="switchrow" id="sizeBtns"><button class="active" data-size="1">1배 · 1080</button><button data-size="2">2배 · 2160</button><button data-size="3">3배 · 3240</button></div><p class="hint" id="exportDimensions" aria-live="polite"></p></div><div class="group"><button class="btn primary" id="downloadBtn">PNG 한 장 저장</button></div><div class="group"><button class="btn" id="pagesBtn">긴 글 나눠 저장</button><label class="hint" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="pageNumChk" checked>하단 기록 번호 뒤에 01/03 번호 붙이기</label></div><details><summary>사용자 지정 비율</summary><div class="fold"><div class="row" style="margin-top:9px;align-items:end"><label class="micro">가로<input id="ratioW" class="field" type="number" min="0.01" max="10000" step="any" value="4" inputmode="decimal"></label><label class="micro">세로<input id="ratioH" class="field" type="number" min="0.01" max="10000" step="any" value="5" inputmode="decimal"></label></div><button class="btn" id="ratioApply" style="margin-top:7px">직접 입력한 비율 적용</button><p class="hint" id="ratioHint">가로 : 세로 (1:4 ~ 4:1)</p></div></details><details><summary>요소별 투명 PNG</summary><div class="fold"><select class="field" id="layerChoice" aria-label="저장할 요소"></select><button class="btn" id="layerSave">선택한 요소 저장</button><p class="hint">현재 위치와 여백을 유지해 같은 크기로 겹칠 수 있어요.</p></div></details><details open><summary>작업 저장과 불러오기</summary><div class="fold"><div class="group"><button class="btn" id="saveBtn">이 브라우저에 저장</button><button class="btn" id="loadBtn" style="margin-top:7px">브라우저에서 불러오기</button><div class="btnrow" style="margin-top:7px"><button class="btn primary" id="projectExport">작업 파일 저장</button><button class="btn" id="projectImportBtn">작업 파일 열기</button></div><input type="file" id="projectImport" accept="application/json,.json" hidden><p class="hint">이미지·로고·스티커·본문까지 모두 포함해요. 브라우저 저장이 막혀 있어도 파일 저장과 복원이 가능해요.</p><button class="btn" id="resetBtn" style="margin-top:7px">처음 상태로 되돌리기</button></div></div></details><details><summary>프리셋 관리</summary><div class="fold"><input class="field" id="presetName" placeholder="프리셋 이름 (예시 · 황혼)"><label class="hint" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="presetText">제목·본문 등 문구까지 함께 저장</label><button class="btn primary" id="presetSave">+ 현재 설정을 프리셋으로 저장</button><div id="presetList" style="margin-top:10px;display:grid;gap:6px"></div><div class="btnrow" style="margin-top:8px"><button class="btn" id="presetExport">현재 프리셋 내보내기</button><button class="btn" id="presetImportBtn">가져오기</button></div><button class="btn" id="presetExportAll" style="margin-top:7px">저장된 프리셋 전체 내보내기</button><input type="file" id="presetImport" accept="application/json,.json" style="display:none"><p class="hint">기본은 디자인(테마·장식·색·글꼴·스티커·배경·로고)만 저장하고, 불러와도 지금 쓰던 글은 그대로 남아요. 현재 프리셋 내보내기는 이름이 없거나 브라우저에 저장하지 않아도 사용할 수 있어요. 이미지도 함께 포함됩니다. 전체 내보내기는 목록을 백업합니다.</p></div></details><p class="hint">직접 넣은 문구와 사진은 현재 브라우저에서 처리해요. 다른 기기나 브라우저로 옮길 때는 설정 파일을 저장해 두세요.</p></section></div>
+ <p class="hint" id="bgMsg">사진을 선택하거나 여기로 끌어다 놓으세요. 배경을 바꿔도 글과 장식은 유지돼요.</p><div id="photoTools" hidden><div class="numberRow" data-for="copyShade"><label class="numberTitle" for="copyShade">사진 위 글자 그늘<small>%</small></label><div class="stepper"><button type="button" aria-label="사진 위 글자 그늘 줄이기" data-step="-1">−</button><input id="copyShade" type="number" class="stepValue" aria-label="사진 위 글자 그늘" min="0" max="90" step="1" inputmode="numeric" data-scale="1" value="0" autocomplete="off"><button type="button" aria-label="사진 위 글자 그늘 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="bgOpacityIn"><label class="numberTitle" for="bgOpacityIn">배경 불투명도<small>%</small></label><div class="stepper"><button type="button" aria-label="배경 불투명도 줄이기" data-step="-1">−</button><input id="bgOpacityIn" type="number" class="stepValue" aria-label="배경 불투명도" min="10" max="100" step="1" inputmode="numeric" data-scale="1" value="100" autocomplete="off"><button type="button" aria-label="배경 불투명도 늘리기" data-step="1">+</button></div></div><div class="row" style="margin-top:9px"><div class="numberRow" data-for="bgX"><label class="numberTitle" for="bgX">가로 위치<small>%</small></label><div class="stepper"><button type="button" aria-label="가로 위치 줄이기" data-step="-1">−</button><input id="bgX" type="number" class="stepValue" aria-label="가로 위치" min="0" max="100" step="1" inputmode="numeric" data-scale="1" value="50" autocomplete="off"><button type="button" aria-label="가로 위치 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="bgY"><label class="numberTitle" for="bgY">세로 위치<small>%</small></label><div class="stepper"><button type="button" aria-label="세로 위치 줄이기" data-step="-1">−</button><input id="bgY" type="number" class="stepValue" aria-label="세로 위치" min="0" max="100" step="1" inputmode="numeric" data-scale="1" value="50" autocomplete="off"><button type="button" aria-label="세로 위치 늘리기" data-step="1">+</button></div></div></div><div class="row" style="margin-top:9px;align-items:end"><div class="numberRow" data-for="bgZ"><label class="numberTitle" for="bgZ">확대<small>%</small></label><div class="stepper"><button type="button" aria-label="확대 줄이기" data-step="-1">−</button><input id="bgZ" type="number" class="stepValue" aria-label="확대" min="100" max="300" step="1" inputmode="numeric" data-scale="1" value="100" autocomplete="off"><button type="button" aria-label="확대 늘리기" data-step="1">+</button></div></div><button class="btn" id="bgReset">위치 초기화</button></div></div></div><div id="paletteTools" hidden><div class="row" style="margin-top:8px"><div><div class="label">색 1</div><input class="field" type="color" id="bgC1" value="#0b1a23"></div><div><div class="label">색 2</div><input class="field" type="color" id="bgC2" value="#153846"></div></div><div class="numberRow" data-for="bgAng"><label class="numberTitle" for="bgAng">그라데이션 각도<small>°</small></label><div class="stepper"><button type="button" aria-label="그라데이션 각도 줄이기" data-step="-1">−</button><input id="bgAng" type="number" class="stepValue" aria-label="그라데이션 각도" min="0" max="360" step="1" inputmode="numeric" data-scale="1" value="160" autocomplete="off"><button type="button" aria-label="그라데이션 각도 늘리기" data-step="1">+</button></div></div></div><div class="numberRow" data-for="shadeIn"><label class="numberTitle" for="shadeIn">배경 어둡게<small>%</small></label><div class="stepper"><button type="button" aria-label="배경 어둡게 줄이기" data-step="-1">−</button><input id="shadeIn" type="number" class="stepValue" aria-label="배경 어둡게" min="0" max="85" step="1" inputmode="numeric" data-scale="1" value="25" autocomplete="off"><button type="button" aria-label="배경 어둡게 늘리기" data-step="1">+</button></div></div><details><summary>장면 사진</summary><div class="fold"><label class="micro">사진 파일<input id="stillUpload" class="field" type="file" accept="image/*"></label><div id="stillTools" class="extraTools" hidden><button class="btn" id="stillClear">사진 제거</button><div class="row"><label class="micro">사진 배치<select class="field" id="stillLayout" aria-label="사진 배치"><option value="portrait">본문 옆 세로</option><option value="landscape">본문 위 · 가로</option></select></label><label class="micro">사진 가장자리<select id="stillEdge" class="field" aria-label="사진 가장자리"><option value="blend">배경에 녹이기</option><option value="frame">얇은 테두리</option><option value="plain">테두리 없이</option></select></label></div><div class="numberRow" data-for="stillBand"><label class="numberTitle" for="stillBand">가로 사진 높이<small>%</small></label><div class="stepper"><button type="button" aria-label="가로 사진 높이 줄이기" data-step="-1">−</button><input id="stillBand" type="number" class="stepValue" aria-label="가로 사진 높이" min="7" max="25" step="1" inputmode="numeric" data-scale="1" value="17" autocomplete="off"><button type="button" aria-label="가로 사진 높이 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="stillWidth"><label class="numberTitle" for="stillWidth">사진 너비<small>%</small></label><div class="stepper"><button type="button" aria-label="사진 너비 줄이기" data-step="-1">−</button><input id="stillWidth" type="number" class="stepValue" aria-label="사진 너비" min="6" max="30" step="1" inputmode="numeric" data-scale="1" value="12" autocomplete="off"><button type="button" aria-label="사진 너비 늘리기" data-step="1">+</button></div></div><label class="micro">사진 효과<select class="field" id="photoFinish" aria-label="사진 효과"><option value="none">원본</option><option value="fade">빛바랜 필름</option><option value="sepia">온빛 세피아</option><option value="silver">은염 흑백</option><option value="cool">푸른 새벽</option><option value="grain">필름 그레인</option></select></label><div class="numberRow" data-for="finishAmount"><label class="numberTitle" for="finishAmount">효과 강도<small>%</small></label><div class="stepper"><button type="button" aria-label="효과 강도 줄이기" data-step="-1">−</button><input id="finishAmount" type="number" class="stepValue" aria-label="효과 강도" min="0" max="100" step="1" inputmode="numeric" data-scale="1" value="75" autocomplete="off"><button type="button" aria-label="효과 강도 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="stillX"><label class="numberTitle" for="stillX">사진 좌우 이동<small>%</small></label><div class="stepper"><button type="button" aria-label="사진 좌우 이동 줄이기" data-step="-1">−</button><input id="stillX" type="number" class="stepValue" aria-label="사진 좌우 이동" min="-5" max="5" step="1" inputmode="numeric" data-scale="1" value="0" autocomplete="off"><button type="button" aria-label="사진 좌우 이동 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="stillY"><label class="numberTitle" for="stillY">사진 상하 이동<small>%</small></label><div class="stepper"><button type="button" aria-label="사진 상하 이동 줄이기" data-step="-1">−</button><input id="stillY" type="number" class="stepValue" aria-label="사진 상하 이동" min="-10" max="10" step="1" inputmode="numeric" data-scale="1" value="0" autocomplete="off"><button type="button" aria-label="사진 상하 이동 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="focusX"><label class="numberTitle" for="focusX">사진 가로 초점<small>%</small></label><div class="stepper"><button type="button" aria-label="사진 가로 초점 줄이기" data-step="-1">−</button><input id="focusX" type="number" class="stepValue" aria-label="사진 가로 초점" min="0" max="100" step="1" inputmode="numeric" data-scale="1" value="50" autocomplete="off"><button type="button" aria-label="사진 가로 초점 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="photoY"><label class="numberTitle" for="photoY">사진 초점 높이<small>%</small></label><div class="stepper"><button type="button" aria-label="사진 초점 높이 줄이기" data-step="-1">−</button><input id="photoY" type="number" class="stepValue" aria-label="사진 초점 높이" min="0" max="100" step="1" inputmode="numeric" data-scale="1" value="50" autocomplete="off"><button type="button" aria-label="사진 초점 높이 늘리기" data-step="1">+</button></div></div></div></div></details><details><summary>내 로고</summary><div class="fold"><input class="field" type="file" id="logoFile" accept="image/*"><div id="logoTools" class="extraTools" hidden><button class="btn" id="logoClear">로고 제거</button><div class="numberRow" data-for="logoOpacity"><label class="numberTitle" for="logoOpacity">로고 불투명도<small>%</small></label><div class="stepper"><button type="button" aria-label="로고 불투명도 줄이기" data-step="-1">−</button><input id="logoOpacity" type="number" class="stepValue" aria-label="로고 불투명도" min="0" max="100" step="1" inputmode="numeric" data-scale="1" value="100" autocomplete="off"><button type="button" aria-label="로고 불투명도 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="logoLeft"><label class="numberTitle" for="logoLeft">로고 좌우 이동<small>%</small></label><div class="stepper"><button type="button" aria-label="로고 좌우 이동 줄이기" data-step="-1">−</button><input id="logoLeft" type="number" class="stepValue" aria-label="로고 좌우 이동" min="0" max="80" step="1" inputmode="numeric" data-scale="1" value="9" autocomplete="off"><button type="button" aria-label="로고 좌우 이동 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="logoTop"><label class="numberTitle" for="logoTop">로고 상하 이동<small>%</small></label><div class="stepper"><button type="button" aria-label="로고 상하 이동 줄이기" data-step="-1">−</button><input id="logoTop" type="number" class="stepValue" aria-label="로고 상하 이동" min="0" max="96" step="1" inputmode="numeric" data-scale="1" value="87" autocomplete="off"><button type="button" aria-label="로고 상하 이동 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="logoWidth"><label class="numberTitle" for="logoWidth">로고 너비<small>%</small></label><div class="stepper"><button type="button" aria-label="로고 너비 줄이기" data-step="-1">−</button><input id="logoWidth" type="number" class="stepValue" aria-label="로고 너비" min="4" max="18" step="1" inputmode="numeric" data-scale="1" value="11" autocomplete="off"><button type="button" aria-label="로고 너비 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="logoHeight"><label class="numberTitle" for="logoHeight">로고 높이<small>%</small></label><div class="stepper"><button type="button" aria-label="로고 높이 줄이기" data-step="-1">−</button><input id="logoHeight" type="number" class="stepValue" aria-label="로고 높이" min="3" max="10" step="1" inputmode="numeric" data-scale="1" value="7" autocomplete="off"><button type="button" aria-label="로고 높이 늘리기" data-step="1">+</button></div></div></div></div></details><details><summary>스티커</summary><div class="fold"><div class="switchrow" id="stkPal" style="gap:4px"></div><input class="field" type="file" id="stkUpload" accept="image/*" style="margin-top:8px"><div id="stickerTools" class="extraTools" hidden><div class="row" style="margin-top:8px"><div class="numberRow" data-for="stkSize"><label class="numberTitle" for="stkSize">스티커 크기<small>px</small></label><div class="stepper"><button type="button" aria-label="스티커 크기 줄이기" data-step="-1">−</button><input id="stkSize" type="number" class="stepValue" aria-label="스티커 크기" min="10" max="240" step="1" inputmode="numeric" data-scale="1" value="48" autocomplete="off"><button type="button" aria-label="스티커 크기 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="stkRot"><label class="numberTitle" for="stkRot">스티커 회전<small>°</small></label><div class="stepper"><button type="button" aria-label="스티커 회전 줄이기" data-step="-1">−</button><input id="stkRot" type="number" class="stepValue" aria-label="스티커 회전" min="-180" max="180" step="1" inputmode="numeric" data-scale="1" value="0" autocomplete="off"><button type="button" aria-label="스티커 회전 늘리기" data-step="1">+</button></div></div></div><div class="row" style="margin-top:8px"><div class="numberRow" data-for="stkOp"><label class="numberTitle" for="stkOp">스티커 불투명도<small>%</small></label><div class="stepper"><button type="button" aria-label="스티커 불투명도 줄이기" data-step="-1">−</button><input id="stkOp" type="number" class="stepValue" aria-label="스티커 불투명도" min="10" max="100" step="5" inputmode="numeric" data-scale="100" value="100" autocomplete="off"><button type="button" aria-label="스티커 불투명도 늘리기" data-step="1">+</button></div></div><div><div class="label">글자 스티커 색</div><input class="field" type="color" id="stkColor" value="#ffffff"></div></div><div class="btnrow" style="margin-top:8px"><button class="btn" id="stkDup">복제</button><button class="btn" id="stkDel">선택 삭제</button></div><button class="btn" id="stkClear" style="margin-top:7px">스티커 모두 지우기</button><p class="hint">기호를 누르거나 이미지를 올려 추가하고, 미리보기에서 끌어서 옮겨요. 눌러서 선택하면 크기·회전·투명도를 바꿀 수 있어요. 이미지 스티커는 PNG(투명 배경)를 추천해요.</p></div></div></details><details><summary>스탬프</summary><div class="fold"><input class="field" id="stampIn" placeholder="스탬프 문구"><input class="field" type="file" id="stampUpload" accept="image/*" style="margin-top:8px"><button class="btn" id="stampClear" style="margin-top:7px">스탬프 이미지 제거</button><div class="row" style="margin-top:8px"><div class="numberRow" data-for="stampSize"><label class="numberTitle" for="stampSize">스탬프 크기<small>%</small></label><div class="stepper"><button type="button" aria-label="스탬프 크기 줄이기" data-step="-1">−</button><input id="stampSize" type="number" class="stepValue" aria-label="스탬프 크기" min="20" max="300" step="1" inputmode="numeric" data-scale="1" value="100" autocomplete="off"><button type="button" aria-label="스탬프 크기 늘리기" data-step="1">+</button></div></div><div class="numberRow" data-for="stampOp"><label class="numberTitle" for="stampOp">스탬프 불투명도<small>%</small></label><div class="stepper"><button type="button" aria-label="스탬프 불투명도 줄이기" data-step="-1">−</button><input id="stampOp" type="number" class="stepValue" aria-label="스탬프 불투명도" min="10" max="100" step="5" inputmode="numeric" data-scale="100" value="50" autocomplete="off"><button type="button" aria-label="스탬프 불투명도 늘리기" data-step="1">+</button></div></div></div><div class="numberRow" data-for="stampRot"><label class="numberTitle" for="stampRot">스탬프 기울기<small>°</small></label><div class="stepper"><button type="button" aria-label="스탬프 기울기 줄이기" data-step="-1">−</button><input id="stampRot" type="number" class="stepValue" aria-label="스탬프 기울기" min="-45" max="45" step="1" inputmode="numeric" data-scale="1" value="-8" autocomplete="off"><button type="button" aria-label="스탬프 기울기 늘리기" data-step="1">+</button></div></div><p class="hint">문구와 로고를 함께 쓰면 로고 아래에 문구가 놓여요. 로고는 PNG(투명 배경)를 추천해요.</p><div class="switchrow" style="margin-top:7px"><button data-stamppos="br" class="active">우하단</button><button data-stamppos="center">중앙</button><button data-stamppos="tr">우상단</button><button data-stamppos="bl">좌하단</button><button data-stamppos="tl">좌상단</button></div></div></details></section><section class="section" id="sec-export" hidden><div class="group"><div class="label">저장 배율 </div><div class="switchrow" id="sizeBtns"><button class="active" data-size="1">1배 · 1080</button><button data-size="2">2배 · 2160</button><button data-size="3">3배 · 3240</button></div><p class="hint" id="exportDimensions" aria-live="polite"></p></div><div class="group"><button class="btn primary" id="downloadBtn">PNG 한 장 저장</button></div><div class="group"><button class="btn" id="pagesBtn">긴 글 나눠 저장</button><label class="hint" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="pageNumChk" checked>하단 기록 번호 뒤에 01/03 번호 붙이기</label></div><details><summary>사용자 지정 비율</summary><div class="fold"><div class="row" style="margin-top:9px;align-items:end"><label class="micro">가로<input id="ratioW" class="field" type="number" min="0.01" max="10000" step="any" value="4" inputmode="decimal"></label><label class="micro">세로<input id="ratioH" class="field" type="number" min="0.01" max="10000" step="any" value="5" inputmode="decimal"></label></div><button class="btn" id="ratioApply" style="margin-top:7px">직접 입력한 비율 적용</button><p class="hint" id="ratioHint">가로 : 세로 (1:4 ~ 4:1)</p></div></details><details><summary>요소별 투명 PNG</summary><div class="fold"><select class="field" id="layerChoice" aria-label="저장할 요소"></select><button class="btn" id="layerSave">선택한 요소 저장</button><p class="hint">현재 위치와 여백을 유지해 같은 크기로 겹칠 수 있어요.</p></div></details><details open><summary>작업 저장과 불러오기</summary><div class="fold"><div class="group"><button class="btn" id="saveBtn">이 브라우저에 저장</button><button class="btn" id="loadBtn" style="margin-top:7px">브라우저에서 불러오기</button><div class="btnrow" style="margin-top:7px"><button class="btn primary" id="projectExport">작업 파일 저장</button><button class="btn" id="projectImportBtn">작업 파일 열기</button></div><input type="file" id="projectImport" accept="application/json,.json" hidden><p class="hint">이미지·로고·스티커·본문까지 모두 포함해요. 브라우저 저장이 막혀 있어도 파일 저장과 복원이 가능해요.</p><button class="btn" id="resetBtn" style="margin-top:7px">처음 상태로 되돌리기</button></div></div></details><details><summary>프리셋 관리</summary><div class="fold"><input class="field" id="presetName" placeholder="프리셋 이름 (예시 · 황혼)"><label class="hint" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="presetText">제목·본문 등 문구까지 함께 저장</label><button class="btn primary" id="presetSave">+ 현재 설정을 프리셋으로 저장</button><div id="presetList" style="margin-top:10px;display:grid;gap:6px"></div><div class="btnrow" style="margin-top:8px"><button class="btn" id="presetExport">현재 프리셋 내보내기</button><button class="btn" id="presetImportBtn">가져오기</button></div><button class="btn" id="presetExportAll" style="margin-top:7px">저장된 프리셋 전체 내보내기</button><input type="file" id="presetImport" accept="application/json,.json" style="display:none"><p class="hint">기본은 디자인(테마·장식·색·글꼴·스티커·배경·로고)만 저장하고, 불러와도 지금 쓰던 글은 그대로 남아요. 현재 프리셋 내보내기는 이름이 없거나 브라우저에 저장하지 않아도 사용할 수 있어요. 이미지도 함께 포함됩니다. 전체 내보내기는 목록을 백업합니다.</p></div></details><p class="hint">직접 넣은 문구와 사진은 현재 브라우저에서 처리해요. 다른 기기나 브라우저로 옮길 때는 설정 파일을 저장해 두세요.</p></section></div>
  </aside>
 </main>
 <dialog id="lightbox"><div class="modalhead"><h2 id="modalTitle">크게 보기</h2><button id="close" data-icon="close" aria-label="닫기"></button></div><div id="gallery"></div><div id="modalFoot"></div></dialog>
@@ -278,6 +287,7 @@ const ASSETS={
    "stillLayout": "portrait",
    "stillBand": "17",
    "stillWidth": "12",
+   "stillEdge": "blend",
    "photoFinish": "none",
    "finishAmount": "75",
    "signColor": "#ddd5c1",
@@ -344,6 +354,7 @@ const ASSETS={
    "titleWrap": "auto"
   },
   "SD": {
+   "heading": "on",
    "decor": "auto",
    "theme": "sonar",
    "ratio": "4 / 5",
@@ -377,6 +388,7 @@ const ASSETS={
    "stillLayout": "portrait",
    "stillBand": "17",
    "stillWidth": "15",
+   "stillEdge": "blend",
    "photoFinish": "none",
    "finishAmount": "75",
    "focusX": "50",
@@ -443,6 +455,7 @@ const ASSETS={
    "titleWrap": "auto"
   },
   "SD": {
+   "heading": "on",
    "decor": "auto",
    "theme": "sonar",
    "ratio": "4 / 5",
@@ -482,8 +495,8 @@ function showExportDimensions(){const {width,height}=exportDimensions(),s=export
 function decorColor(){return S.decor==='custom'?v('decorInk'):v('accentIn')}
 
 let effectCache={};
-function finishedStill(){
- const source=stillImage,mode=v('photoFinish'),mix=+v('finishAmount')/100;
+function finishedStill(source,f){
+ const mode=f.photoFinish,mix=+f.finishAmount/100;
  if(!source||!mix||mode==='none')return source;
  if(effectCache.source===source&&effectCache.mode===mode&&effectCache.mix===mix)return effectCache.canvas;
  const canvas=document.createElement('canvas');canvas.width=source.width;canvas.height=source.height;
@@ -568,18 +581,26 @@ function blank(p){const a=ASSETS[p];return {pair:p,studioVersion:5,typographyVer
 function current(){const o=blank(pair);for(const k of ASSETS[pair].F)o.f[k]=v(k);return {...o,S:{...S},...images,stk:stickers.map(i=>({...i}))}}
 function parts(o,split=false){
  const f=o.f,s=o.S,[w,h]=s.ratio.split('/').map(Number),W=720,H=720*h/w,u=clamp(H/800,.43,1),on=q=>s.overlay.split(',').includes(q),j=o.pair==='j',thin=H<490;
- const horizontal=W/H>1.09,head=split?H*clamp(.51+(+f.headRoom-20)*.008,.43,.65):Math.max(Math.min(H*.18,100),Math.min(385,H*f.headRoom/100)),bottom=Math.max(H*.04,32*u),pad=+f.paddingIn*7.2;
+ // In landscape, move the horizon with the scenery control, independently of the lettering.
+ const sky=j?(isDeep(s.theme)?.46:.355):.57;
+ // Keep the selected panorama and alignment while the hidden title column
+ // lends all its space to the excerpt. No edits to the saved text or style.
+ const title=s.heading==='off'?'':f.titleIn.trim(),subtitle=s.heading==='off'?'':f.subIn.trim();
+ const hasHeading=!!(title||subtitle),columns=split&&hasHeading;
+ const horizontal=W/H>1.09,head=split?H*(sky+(+f.headRoom-20)*.0065):Math.max(Math.min(H*.18,100),Math.min(385,H*f.headRoom/100)),bottom=Math.max(H*.04,32*u),pad=+f.paddingIn*7.2;
  const show=!!o.still,wide=show&&f.stillLayout==='landscape',side=show&&!wide,band=wide?H*f.stillBand/100:0;
  const edge=split?Math.min(69,44+pad*.72):48+pad,flip=s.align==='right',divider=flip?W-304:304;
  const gutter=s.rule==='on'?19+Number(f.ruleGap):22;
- const X=split?(flip?edge:divider+gutter):edge,R=split?(flip?divider-gutter:W-edge):W-edge;
+ const X=columns?(flip?edge:divider+gutter):edge,R=columns?(flip?divider-gutter:W-edge):W-edge;
  const tx1=split?(flip?divider+24:edge):X,tx2=split?(flip?W-edge:divider-24):R;
- const nudge=clamp(W*f.bodyNudge/100,-Math.max(0,split&&!flip?gutter-12:X-28),Math.max(0,split&&flip?gutter-12:W-R-28));
+ const nudge=clamp(W*f.bodyNudge/100,-Math.max(0,columns&&!flip?gutter-12:X-28),Math.max(0,columns&&flip?gutter-12:W-R-28));
  const foot=H-bottom-25*u;
  const end=Math.min(foot-15*u,foot-30*u+H*f.bodyLift/100)-Math.max(0,pad-36)*.3;
  const top=Math.max(25,40*u+H*f.bodyLift/100);
  const composition=split?'split':s.headerMode==='classic'?'classic':'wide';
- return {o,f,s,W,H,u,on,j,thin,head,split,composition,horizontal,divider,flip,tx1,tx2,edge,bottom,pad,show,side,band,wide,X:X+nudge,R:R+nudge-(side?7.2*f.stillWidth+12:0),cx:(X+R)/2,top,foot,end,ac:f.accentIn,dc:s.decor==='custom'?f.decorInk:f.accentIn,mid:s.density!=='low',hi:s.density==='high',den:({low:.28,mid:.62,high:1})[s.density]||1,fade:f.edgeFade/100};
+ const columnEnd=R+nudge,photoWidth=side?Math.min(+f.stillWidth*7.2,R-X-88):0;
+ const photoX=side?clamp(columnEnd-photoWidth+f.stillX*7.2,X+nudge+76,(columns&&flip?divider-18:W-30)-photoWidth):X+nudge;
+ return {o,f,s,W,H,u,on,j,thin,head,split,title,subtitle,hasHeading,columns,composition,horizontal,divider,flip,tx1,tx2,edge,bottom,pad,show,side,band,wide,photoWidth,photoX,X:X+nudge,R:side?photoX-12:columnEnd,cx:(X+R)/2,top,foot,end,ac:f.accentIn,dc:s.decor==='custom'?f.decorInk:f.accentIn,mid:s.density!=='low',hi:s.density==='high',den:({low:.28,mid:.62,high:1})[s.density]||1,fade:f.edgeFade/100};
 }
 let stillImage=null;
 
@@ -595,26 +616,28 @@ function noise(x,y){
 function fbm(x,y,count=5){let res=0,mag=.52;for(let i=0;i<count;i++){res+=noise(x,y)*mag;x=x*2.13+118.7;y=y*2.01+39.1;mag*=.49}return res}
 const paintCache=new Map();
 function sunSource(L){
- if(L.scenicSide)return .423;
+ if(L.split)return .232;
  if(L.s.align==='center')return L.s.theme==='gold'?.843:.851;
  return L.s.theme==='gold'?.777:L.s.theme==='nocturne'?.67:.735
 }
 function landscape(L,width,mini=false){
  const {H,head,j,s}=L,cool=isDeep(s.theme);
  const aspect=H/720,CW=mini?350:Math.min(2300,Math.ceil(Math.sqrt(3200000/aspect)),Math.max(1200,width)),CH=mini?128:Math.round(CW*aspect);
- const key=[j,s.theme,mini,CW,CH,head,L.scenicSide,s.align].join('/');
+ const key=[j,s.theme,mini,CW,CH,head,L.split,s.align].join('/');
  if(paintCache.has(key))return paintCache.get(key);
  const tex=tempCanvas(CW,CH),ctx=tex.getContext('2d'),dat=ctx.createImageData(CW,CH),d=dat.data,ri=rand(2381);
  const hh=mini?CH*1.04:head/H*CH*(j&&!cool?1.22:1);
  const gold=s.theme==='gold',ice=s.theme==='ice',night=s.theme==='nocturne',aqua=s.theme==='aqua';
  const palettes=gold?[[0,43,50,62],[.24,173,115,91],[.45,252,173,117],[.614,244,199,144],[.616,180,105,61],[.736,101,57,48],[.98,44,40,48],[1.34,29,32,43],[2.03,17,24,36],[3.53,6,14,24]]:night?[[0,3,12,27],[.25,16,43,67],[.45,42,74,96],[.55,114,101,101],[.609,244,151,85],[.616,62,76,95],[.72,25,50,72],[.92,13,30,50],[1.41,8,23,39],[3,4,9,21]]:j?(cool?[[0,9,20,36],[.25,25,51,76],[.40,44,84,108],[.54,121,146,148],[.615,196,183,153],[.616,63,103,123],[.7,24,66,88],[.88,17,56,77],[1.3,10,37,56],[2,6,20,36],[3,3,11,22]]:[[0,14,27,40],[.19,54,60,74],[.34,117,84,84],[.49,213,122,76],[.565,251,171,97],[.615,255,190,112],[.616,95,86,79],[.7,50,68,75],[.87,19,55,68],[1.3,10,37,49],[2,7,23,34],[3,4,13,22]]):null;
- const center=sunSource(L),sunY=gold?.499:night?.67:.556,sunR=gold?.034:night?0:.0124;
- const centeredSky=s.align==='center'&&!L.scenicSide;
+ const center=sunSource(L),sunY=gold?.499:night?.67:.556,disk=gold?.034:night?0:.0124;
+ const sunR=L.split&&!night?Math.min(disk*.86,(.616-sunY)*hh/CW*.89):disk;
+ const centeredSky=s.align==='center'&&!L.split;
  const flip=s.align==='right';
  const ridge=new Float32Array(CW),ridge2=new Float32Array(CW);
  for(let i=0;i<CW;i++){
   let x=i/CW,g=Math.pow(Math.max(0,1-x*3.2),1.45)+Math.pow(Math.max(0,(x-.785)*4.65),1.17);
   if(night)g+=.32*smooth((x-.68)*4.5)+.21*smooth((.46-x)*3.2);
+  if(L.split)g*=smooth((Math.abs(x-center)-.042)*10);
   if(centeredSky)g*=.11+.89*smooth((Math.abs(x-center)-.036)*10);
   if(gold)g*=.42;
   ridge[i]=.615-g*(.05+.107*fbm(x*14,13))+(.008-fbm(x*34,13)*.017);
@@ -631,7 +654,7 @@ function landscape(L,width,mini=false){
    let u=flip?1-X/CW:X/CW,dx=u-center,xx=u-.5,r,g,b;const pos=flip?CW-X-1:X;
    if(j){
     if(cool){
-     const d=u-(L.scenicSide?.487:ice?.56:aqua?.795:.752),fall=Math.exp(-v*(ice?.68:aqua?.81:.97)),z=1/(1+Math.pow((d+.16*v)/(.132+.13*v),2));
+     const d=u-(L.split?.237:ice?.56:aqua?.795:.752),fall=Math.exp(-v*(ice?.68:aqua?.81:.97)),z=1/(1+Math.pow((d+.16*v)/(.132+.13*v),2));
      const broad=1/(1+Math.pow(d/.37,2));
      const tint=15+fall*(22+76*z+27*broad),depth=1-smooth((yy-.2)*1.5)*.55;
      const fog=(noise(3*u+8*yy,4*yy)*.67+noise(u*19,7*yy)*.33-.52)*16;
@@ -735,14 +758,21 @@ function landscape(L,width,mini=false){
     const low=smooth((yy-.64)*3.8)*Math.max(0,cloud+.12)*33;
     r+=low;g+=low*.92;b+=low*.73;
    }
-   if(!j&&!L.scenicSide&&v<1.8){const dim=1-.31*(1-smooth((v-1)*1.3))*(s.align==='center'?.5:1-smooth(u*1.43));r*=dim;g*=dim;b*=dim}
-   if(j&&!mini&&!L.scenicSide&&v<1.16){
+   if(!j&&!L.split&&v<1.8){const dim=1-.31*(1-smooth((v-1)*1.3))*(s.align==='center'?.5:1-smooth(u*1.43));r*=dim;g*=dim;b*=dim}
+   if(j&&!mini&&!L.split&&v<1.16){
     const left=s.align==='left',right=s.align==='right';
     const focus=left||right?1-smooth((u-.47)*4.04):.86*(1-smooth((Math.abs(xx)-.094)*(xx>0?3.92:2.18)));
     const amount=(cool?.42:.64)*(1-smooth((v-.76)*2.5))*focus;
     r*=1-amount;g*=1-amount;b*=1-amount*.83;
    }
-   if(j&&cool&&v<.52){const dim=1-.55*smooth((u-.75)*5)*(1-smooth((v-.14)*4));r*=dim;g*=dim;b*=dim}
+   // One continuous sky and sea. Compress the brightest parts behind the copy,
+   // preserving the waves, haze and colour of the theme right across the card.
+   if(L.split){
+    const reading=smooth((u-.265)/.31)*(1-.33*smooth((u-.9)*10));
+    const peak=Math.max(r,g,b),hi=Math.max(0,peak-54);
+    const tone=1-reading*(.09+.91*hi*hi/((hi+68)*Math.max(1,peak)));
+    r*=tone;g*=tone;b*=tone;
+   }
    const scale=.99-(xx*xx*1.3+Math.pow(yy-.5,2)*.55)*.61,grain=(ri()+ri()-1)*(j?9:11);
    d[ptr++]=r*scale+grain;d[ptr++]=g*scale+grain;d[ptr++]=b*scale+grain;d[ptr++]=255
   }
@@ -777,7 +807,8 @@ function shine(g,x,y,r,col,a=1,turn=0){
 }
 function heavens(g,L){
  const {s,W,H,j,dc,on,den,head,thin}=L,r=rand(5457),cool=isDeep(s.theme),tint=s.decor==='custom'?dc:(j?'#ffe7be':'#fff7df');
- const header=L.scenicSide?[]:(L.headerInk||[]);
+ const header=L.headerInk||[];
+ const underCopy=(x,y,pad=0)=>L.split&&x>=L.X-pad&&x<=L.R+pad&&y>=L.bodyY-pad&&y<=L.end+pad;
  const guard=(x,x2,y,y2,pad)=>header.some(b=>b.left<Math.max(x,x2)+pad&&b.right>Math.min(x,x2)-pad&&b.top<Math.max(y,y2)+pad&&b.bottom>Math.min(y,y2)-pad);
  if(!j&&on('orbitLine')){
   g.save();g.fillStyle=tint;
@@ -787,18 +818,25 @@ function heavens(g,L){
    const v=({gold:(.2+.68*x-.23*Math.sin(x*4.9+1.4))*.83,ice:.51-x*.26,nocturne:.47-.19*Math.cos(x*6),aqua:.48+.19*Math.sin(x*5.6+.4)+.1*Math.sin(x*14.4+1.6)})[s.theme]??(cool?.025+x*.56:.59-x*.56);
    const posY=v+Math.sin(x*9)*.018+d;
    let radius=.18+r()**6*1.1;
-   g.globalAlpha=L.fade*(.15+r()*.67)*clamp(1-Math.abs(d)*1.7,.25,1)*(!L.scenicSide&&x<.6?.48:1);
-   g.fillRect(W*u,posY*head/.83,radius,radius)
+   const px=W*u,py=posY*head/.83;
+   const alpha=L.split?(guard(px,px,py,py,4)?.12:underCopy(px,py)?.24:.69):x<.6?.48:1;
+   g.globalAlpha=L.fade*(.15+r()*.67)*clamp(1-Math.abs(d)*1.7,.25,1)*alpha;
+   g.fillRect(px,py,radius,radius)
   }g.restore();
  }
  if(on(j?'coordgrid':'nightMargin')){
   const count=Math.floor((j?(s.theme==='nocturne'?1380:400):2200)*den),height=j?head*(cool?1.23:.565):H;
   for(let n=0;n<count;n++){
    let x=r()*W,y=r()*height,radius=.18+r()**4*1.08,a=(.25+r()*.71);
-   if(!j&&y>head*.91&&y<H*.88&&x>57&&x<663)a*=.22;
-   if(!L.scenicSide&&y>head*.14&&y<head*.88&&(s.align==='left'?x<447:s.align==='right'?x>264:Math.abs(x-360)<270))a*=.24;
+   if(L.split){
+    radius*=.77;
+    if(guard(x,x,y,y,5))a*=.12;
+    else if(underCopy(x,y))a*=.35;
+    else a*=.82
+   }else if(!j&&y>head*.91&&y<H*.88&&x>57&&x<663)a*=.22;
+   if(!L.split&&y>head*.14&&y<head*.88&&(s.align==='left'?x<447:s.align==='right'?x>264:Math.abs(x-360)<270))a*=.24;
    if(j)a*=1-.65*y/height;
-   if(n%31===0&&!L.scenicSide&&((y>L.bodyY&&y<L.end&&x>L.X-8&&x<L.R+8)||guard(x,x,y,y,10)||L.margin?.some(t=>x>t.box.left-6&&x<t.box.right+6&&y>t.box.top-6&&y<t.box.bottom+6)))a*=.12;
+   if(n%31===0&&((y>L.bodyY&&y<L.end&&x>L.X-8&&x<L.R+8)||guard(x,x,y,y,10)||L.margin?.some(t=>x>t.box.left-6&&x<t.box.right+6&&y>t.box.top-6&&y<t.box.bottom+6)))a*=.12;
    if(n%31===0)shine(g,x,y,2+r()**2*6,tint,a,.1);else dot(g,x,y,radius,tint,a)
   }
  }
@@ -806,27 +844,36 @@ function heavens(g,L){
   const points=j?[[.618,.288,.151,.166],[.213,.212,.086,.098],[.888,.437,.075,.07],[.48,.118,.042,.069],[.813,.263,.076,.066],[.081,.36,.079,.14],[.363,.242,.049,.052],[.92,.17,.041,.067]]:[[.145,.541,.191,.24],[.774,.352,.127,.16],[.593,.078,.082,.105],[.82,.83,.113,.109],[.368,.205,.049,.078],[.215,.85,.103,.185],[.91,.56,.044,.079]];
   for(const [i,p] of points.slice(0,Math.ceil(den*points.length)).entries()){
    let x=p[0]*W,y=p[1]*head,x2=x+p[2]*W,y2=y-p[3]*head;
-   if(!L.scenicSide&&guard(x,x2,y,y2,10)){
+   if(L.split){
+    if(L.flip){x=W-x;x2=W-x2}
+    if(guard(x,x2,y,y2,9))continue;
+    if(underCopy(x,y,5)||underCopy(x2,y2,5)){
+     const centre=(x+x2)*.5;
+     x=centre+(x-centre)*.6;x2=centre+(x2-centre)*.6;
+     g.save();g.globalAlpha*=.26
+    }else g.save()
+   }else if(guard(x,x2,y,y2,10)){
     const sign=s.align==='right'||s.align==='center'&&i%2?-1:1;
     const mid=sign>0?W-65-r()*56:62+r()*46;
     x=mid-p[2]*W*.36;x2=mid+p[2]*W*.36;
     if(guard(x,x2,y,y2,8))continue
    }
-   if(!L.scenicSide&&!j&&on('quartzSky')&&s.align!=='center'&&(s.align==='left'?x2>445:x<275)&&Math.abs(y/head-.49)<.27)continue;
-   if(!L.scenicSide&&!header.length&&y>L.bodyY-5)continue;
+   if(!L.split&&!j&&on('quartzSky')&&s.align!=='center'&&(s.align==='left'?x2>445:x<275)&&Math.abs(y/head-.49)<.27)continue;
+   if(!L.split&&!header.length&&y>L.bodyY-5)continue;
    let gr=g.createLinearGradient(x,y,x2,y2);gr.addColorStop(0,tint);gr.addColorStop(.14,hexA(tint,.57));gr.addColorStop(1,hexA(tint,0));
-   line(g,x,y,x2,y2,gr,i===0?1.25:.85,.82);glow(g,x,y,5,5,tint,.55);dot(g,x,y,i<2?1.25:.7,'#fffce5')
+   line(g,x,y,x2,y2,gr,i===0?1.25:.85,.82);glow(g,x,y,5,5,tint,.55);dot(g,x,y,i<2?1.25:.7,'#fffce5');if(L.split)g.restore()
   }
  }
- if(!j&&on('quartzSky')){
-  const top=Math.min(23,H*.035),empty=!L.scenicSide&&L.headerInk&&!header.length;
+ if(!j&&L.hasHeading&&on('quartzSky')){
+  const top=Math.min(23,H*.035),empty=!L.split&&L.headerInk&&!header.length;
   const room=Math.max(12,(empty?L.bodyY:L.titleTop??head*.37)-top);
   if(empty&&room<22)return;
-  const center=empty||s.align==='center'&&room>=29,heroX=L.scenicSide?315:center?360:s.align==='right'?158:s.align==='center'?605:562;
-  const offset=(s.align!==s.subalign&&L.f.subIn)?Math.min(head*.47,(L.subY??head)-28*L.u):head*.49;
-  const cy=L.scenicSide?head*.55:center?top+room*.5:Math.max(top+10,offset);
-  let sz=L.scenicSide?1.12:center?Math.min(.48,room/(cool?153:100)):Math.min(.64,head/250,Math.max(.15,(cy-top)/74));
-  if(!L.scenicSide&&!center){
+  const center=L.split||empty||s.align==='center'&&room>=29,heroX=L.split?(L.tx1+L.tx2)*.5:center?360:s.align==='right'?158:s.align==='center'?605:562;
+  const offset=(s.align!==s.subalign&&L.subtitle)?Math.min(head*.47,(L.subY??head)-28*L.u):head*.49;
+  const cy=center?top+room*.5:Math.max(top+10,offset);
+  let sz=L.split?Math.min(.57,(room-6)/(cool?157:130),(L.tx2-L.tx1)/366):center?Math.min(.48,room/(cool?153:100)):Math.min(.64,head/250,Math.max(.15,(cy-top)/74));
+  if(sz<.07)return;
+  if(!center){
    sz=Math.min(sz,(Math.min(heroX,W-heroX)-44)/181);
    while(sz>.075&&guard(heroX-181*sz,heroX+181*sz,cy-(cool?70:55)*sz,cy+(cool?70:55)*sz,8))sz*=.9;
    if(sz<=.075)return
@@ -851,10 +898,10 @@ function lightCurtain(g,L){
  const {s,f,W,H,head}=L,warm=!isDeep(s.theme),flip=s.align==='right';
  const hue=s.decor==='custom'?L.dc:({gold:'#ffd4a8',nocturne:'#9acbea',sonar:'#ffdda6',depth:'#b6ebff',ice:'#78ccff',aqua:'#9cfbe0'})[s.theme]||'#bbeaff';
  const w=Math.min(1180,Math.round(g.canvas.width)),h=Math.min(Math.round(w*H/W),Math.round(w*1.45));
- const key=[w,h,H,head,hue,s.theme,L.scenicSide,sunSource(L)].join('/');
+ const key=[w,h,H,head,hue,s.theme,L.split,sunSource(L)].join('/');
  if(!shaftCache.has(key)){
   const off=tempCanvas(w,h),ctx=off.getContext('2d'),im=ctx.createImageData(w,h);
-  const c=parseInt(hue.slice(1),16),src=warm?sunSource(L):L.scenicSide?.487:({ice:.56,aqua:.795,depth:.752})[s.theme]||.74;
+  const c=parseInt(hue.slice(1),16),src=warm?sunSource(L):L.split?.237:({ice:.56,aqua:.795,depth:.752})[s.theme]||.74;
   const rg=rand(1717+sceneIndex(s.theme)*29),N=4096,buf=new Float32Array(N),seed=rg()*340;
   for(let i=0;i<N;i++){
    const p=6*i/N-3;
@@ -1130,9 +1177,9 @@ function sceneDetail(g,L,head,h,mini){
   }
  }
  if(j&&t==='aqua'){
-  const sc=L.scenicSide?1.36:Math.min(.615,head/162);
+  const sc=L.split?Math.min(.73,head/260):Math.min(.615,head/162);
   g.save();
-  const fy=head*(L.scenicSide?.53:.51);g.translate(L.scenicSide?336:s.align==='center'?597:593,fy);g.scale(sc,sc);
+  const fy=head*(L.split?.44:.51);g.translate(L.split?158:s.align==='center'?597:593,fy);g.scale(sc,sc);
   g.rotate(-.14);
   const p=new Path2D('M-79 12 Q-87 15 -91 5 C-95 -2 -80 -11 -58 -16 Q-37 -21 -11 -15 C6 -13 21 -13 33 -21 Q37 -20 33 -16 L30 -12 C53 -12 77 -21 91 -31 Q88 -42 74 -46 Q94 -49 99 -38 Q108 -41 120 -34 Q108 -34 99 -28 C82 -11 53 0 31 8 Q-26 28 -79 12 Z');
   const c=g.createLinearGradient(0,-21,0,21);c.addColorStop(0,'#244654');c.addColorStop(.58,'#071a27');c.addColorStop(1,'#1c3740');
@@ -1148,17 +1195,17 @@ function sceneDetail(g,L,head,h,mini){
   dot(g,-66,3,1.1,'#a0dadc',.9);
   for(let i=0;i<46;i++){let x=pr()*126-77;dot(g,x,-6+pr()*10,.4+pr()*.66,'#abd6d5',pr()*.26)}
   g.restore();
-  for(let i=0;i<29;i++){let a=pr(),x=(L.scenicSide?212:537)-14*a+15*pr(),y=fy-a*head*.44,r=.5+pr()**4*2.4;ellipse(g,x,y,r,r*.91,0,'#e4fefa',.57,.65*pr())}
+  for(let i=0;i<29;i++){let a=pr(),x=(L.split?158-92*sc:537)-14*a+15*pr(),y=fy-a*head*.44,r=.5+pr()**4*2.4;ellipse(g,x,y,r,r*.91,0,'#e4fefa',.57,.65*pr())}
  }
  if(j&&t==='gold'){
   for(let i=0;i<12;i++){
-   const x=(L.scenicSide?236:s.align==='center'?564:493)+pr()*(s.align==='center'?98:171),y=(.23+pr()*.17)*head,sc=pr()*.65+.28;
+   const x=(L.split?91:s.align==='center'?564:493)+pr()*(L.split?139:s.align==='center'?98:171),y=(.23+pr()*.17)*head,sc=(pr()*.65+.28)*(L.split?.66:1);
    g.save();g.translate(x,y);g.scale(sc,sc);g.rotate(pr()-.65);
    g.strokeStyle='rgba(57,34,34,.75)';g.lineWidth=1.6;g.stroke(new Path2D('M-7 -3 Q-3 -4 0 0 Q2 -5 8 -5'));g.restore()
   }
  }
  if(j&&t==='nocturne'){
-  const x=L.scenicSide?257:s.align==='center'?566:520,y=head*.34;
+  const x=L.split?121:s.align==='center'?566:520,y=head*.34;
   shine(g,x,y,9,'#fff9d9',.98,.27);
   let trail=g.createLinearGradient(x,y,x+146,y-head*.28);
   trail.addColorStop(0,'#fff5cb');trail.addColorStop(1,'#9ecde000');
@@ -1168,16 +1215,18 @@ function sceneDetail(g,L,head,h,mini){
  if(!j&&t==='nocturne'){
   for(const [cx,cy,d,color] of [[555,.51,.78,'#e1d6b1'],[659,.15,.57,'#f8f6df'],[44,.68,.22,'#dde5ee']]){
    const y=head*cy;
+   g.save();if(L.split&&cx>320)g.globalAlpha*=.42;
    glow(g,cx,y,160*d,115*d,color,.26);glow(g,cx,y,63*d,52*d,color,.51);
    for(let i=0;i<2600;i++){
     const r=pr()**1.45,angle=pr()*TAU+r*3;
     const x=cx+Math.cos(angle)*r*245*d,py=y+Math.sin(angle)*r*146*d-.26*(x-cx);
     dot(g,x,py,pr()**5*.9+.19,color,pr()*(1-r)*.9)
    }
-   if(cx!==555)shine(g,cx,y,13*d,'#fff6d1',.9,.12)
+   if(cx!==555)shine(g,cx,y,13*d,'#fff6d1',.9,.12);g.restore()
   }
  }
  if(!j&&t==='gold'){
+  if(L.split)g.globalAlpha*=.54;
   for(let i=0;i<440;i++){
    const x=pr()*W,cy=.2+.68*x/W-.23*Math.sin(x/W*4.9+1.4),y=head*(cy+(pr()+pr()-1)*.51);
    const r=pr()**12*2+.22;dot(g,x,y,r,'#fff2d6',.52*pr());
@@ -1410,7 +1459,7 @@ function titleLines(title,size,face,width,mode){
 }
 function plan(o,manual=false){
  const [a,b]=o.S.ratio.split('/').map(Number);
- const mode=o.S.landscape,hasTitle=o.f.titleIn.trim()||o.f.subIn.trim();
+ const mode=o.S.landscape,hasTitle=o.S.heading!=='off'&&(o.f.titleIn.trim()||o.f.subIn.trim());
  const canSplit=a/b>1.09&&mode!=='stack';
  const blocks=parseBody(o.f.bodyIn,o.pair);
  if(canSplit&&mode==='split')return compose(o,manual,true,blocks);
@@ -1438,13 +1487,13 @@ function placeEmblem(L,titleInk,ruleY,limit,scale,rail){
  if(L.split){
   // The divider is a cord. Size the pendant to the real channel between the columns.
   const top=Math.max(31,45*u), span=L.end-top;
-  const lo=flip?R+(L.side?7.2*f.stillWidth+12:0):tx2;
+  const lo=flip?(L.side?L.photoX+L.photoWidth:R):tx2;
   const hi=flip?tx1:X;
   const h=Math.min(span*.54,clamp(H*.136,28,74)*scale);
   const k=h/76,half=Math.min(k*25,(hi-lo-10)*.5,Math.min(divider-lo,hi-divider)+1);
   if(half<3||h<12)return;
   const x=clamp(divider,lo+5+half,hi-5-half);
-  L.crest=emblemBox('split',x,top+span*.5-8*k,k,half/25);
+  L.crest=emblemBox('split',x,H*.5-8*k,k,half/25);
   return
  }
  // In the text layout, the point of the anchor touches the rule on the open side.
@@ -1481,19 +1530,19 @@ function placeEmblem(L,titleInk,ruleY,limit,scale,rail){
 function compose(o,manual,split,blocks){
  const L=parts(o,split),{f,s,X,R,H,thin,u,end,head,tx1,tx2,j,on}=L;
  const titleFont=family(f.titleFontIn),center=s.align==='center';
- const title=f.titleIn.trim(),sub=f.subIn.trim(),hasText=title||sub;
+ const {title,subtitle:sub,hasHeading:hasText}=L;
  const feature=j&&s.bgmode==='theme';
  const centerMax=feature?({gold:434,sonar:463,aqua:351,nocturne:369})[s.theme]||590:590;
  const edgeMax=!j&&on('quartzSky')?383:feature&&s.theme==='aqua'?Math.max(290,510-L.edge):429;
  const tw=split?tx2-tx1:Math.min(tx2-tx1,center?centerMax:edgeMax);
  const upperLimit=Math.min(23,H*.035)+(split?16:24)*u;
- const onTitleSide=split&&!j&&on('flora')&&s.flowerside!==(L.flip?'left':'right');
+ const onTitleSide=L.columns&&!j&&on('flora')&&s.flowerside!==(L.flip?'left':'right');
  const flowerBase=L.foot-Math.max(21,32*u),flowerScale=+f.flowerSize/100*u;
  const flowerGap=Math.max(8,13*u);
- const safeFlower=onTitleSide?Math.min(flowerScale*189,H*.139):0;
- const titleEnd=onTitleSide?Math.min(end-8,flowerBase-safeFlower-flowerGap):end-8;
- const titleStart=onTitleSide?Math.max(upperLimit,H*.36):upperLimit;
- const maxBlock=split?Math.max(26,Math.min(H*.45,titleEnd-titleStart)):Math.max(30,Math.min(330,H*.46-upperLimit));
+ const titleStart=upperLimit,titleEnd=Math.min(L.foot-11,Math.max(end-8,H*.68));
+ // Fit the measured title and subtitle symmetrically around the card's midline.
+ // The bouquet adapts to the free space below the text.
+ const maxBlock=split?Math.min(H*.45,2*(titleEnd-H*.5)):Math.max(30,Math.min(330,H*.46-upperLimit));
  const preferred=+f.titleSize;
  const lines=titleLines(title,preferred,titleFont,tw,f.titleWrap);
  const maxWidth=Math.max(1,...lines.map(t=>widthOf(t,fnt(titleFont,preferred),-preferred*.036)));
@@ -1512,7 +1561,7 @@ function compose(o,manual,split,blocks){
   tsize*=clamp((maxBlock-space-keep)/Math.max(1,th),.05,1)
  }
  const shift=(+f.titleGapIn-10)*Math.max(.6,u);
- let bandPos=split?H*.617+(head-H*.51)*.54:head*.5+Math.min(23,H*.035)*.5;
+ let bandPos=split?H*.5:head*.5+Math.min(23,H*.035)*.5;
  if(feature&&center&&!split&&!isDeep(s.theme)&&title&&sub){
   const seam=head*.616*1.22;
   const move=seam-(bandPos-tht*.5+th+space*.5);
@@ -1535,19 +1584,27 @@ function compose(o,manual,split,blocks){
    L.crest=emblemBox('classic',x,start-gap-46*k,k)
   }
  }
- if(split&&feature&&!isDeep(s.theme)&&title){
-  start=Math.min(titleMax,Math.max(start,head*.89*1.22*.616+46*u+shift))
- }
  const titleY=start+tbox.up,subY=start+th+space+sbox.up;
- let divY=split?0:Math.max(head-1,start+tht+28*u);
- L.titleTop=start;L.titleBottom=start+tht;
+ let divY=split||!hasText?0:Math.max(head-1,start+tht+28*u);
+ L.titleTop=hasText?start:0;L.titleBottom=hasText?start+tht:0;
  L.flowerBase=flowerBase;L.flowerScale=flowerScale;
  L.titleFlower=onTitleSide?Math.max(.01,Math.min(flowerScale,(flowerBase-L.titleBottom-flowerGap)/189)):flowerScale;
  let y=split?L.top:divY+(s.rule==='on'?(13+Number(f.ruleGap))*u:5*u);
  if(!split&&!hasText)y=Math.min(head*.9,Math.max(23,54*u));
  if(!split)y=Math.max(hasText?start+tht+6*u:20,y+H*f.bodyLift/100)+Math.max(0,L.pad-36)*.32;
- if(j&&!split&&hasText)divY=Math.min(divY,y-3);
+ if(!split&&hasText)divY=Math.min(divY,y-3);
  const beforePhoto=y;
+ if(L.show){
+  // Use the same rectangle for the image, decoration clearance and layer exports.
+  const left=L.photoX,w=L.side?L.photoWidth:R-X;
+  let top=y,h=L.wide?L.band:end-y;
+  if(L.side){
+   const floor=L.foot-Math.max(13,17*u);
+   top=clamp(y+f.stillY*H/100,split||!hasText?Math.min(23,H*.035)+8:Math.max(divY+4,start+tht+6),Math.max(y,end-16));
+   h=Math.min(h,floor-top)
+  }
+  L.photo={left,top,right:left+w,bottom:top+h,w,h}
+ }
  if(L.wide)y+=L.band+12;
  L.top=y;
  L.cx=(X+R)/2;
@@ -1708,39 +1765,29 @@ function crop(g,im,x,y,w,h,px,py,zoom=1){
  const k=Math.max(w/im.width,h/im.height)*zoom,sw=w/k,sh=h/k;
  g.drawImage(im,(im.width-sw)*px,(im.height-sh)*py,sw,sh,x,y,w,h)
 }
-// In a horizontal card the landscape occupies one side and gently shades into the reading area.
-const vignetteCache=new Map();
-function scenic(g,L,decor=false){
- const drawScene=(ctx,plan)=>{
-  if(!decor)ctx.drawImage(landscape(plan,ctx.canvas.width),0,0,720,plan.H);
-  else{heavens(ctx,plan);if(plan.j)water(ctx,plan)}
- };
- if(!L.split){drawScene(g,L);return}
- const {s,H,flip,j,f}=L,sw=354,k=sw/720,w=Math.round(g.canvas.width*k);
- if(!decor){
-  const bg=g.createLinearGradient(0,0,0,H);
-  const colors=j?(isDeep(s.theme)?['#0b2538','#051424','#020b15']:['#1e3440','#102534','#05101c']):(isDeep(s.theme)?['#142234','#0c1522','#070c13']:['#292622','#18181b','#100f11']);
-  colors.forEach((v,i)=>bg.addColorStop(i/2,v));g.fillStyle=bg;g.fillRect(0,0,720,H)
- }
- const id=[w,H,decor,L.head,j,s.theme,flip,decor?L.dc:'',decor?L.den:0,decor?L.fade:0,decor?s.overlay:'',decor?f.beamPower:0].join('|');
- if(!vignetteCache.has(id)){
-  const t=tempCanvas(w,g.canvas.height),p=t.getContext('2d');
-  p.setTransform(w/720,0,0,t.height*k/H,0,0);
-  const view={...L,s:{...s,align:'left'},H:H/k,head:(j?.89:.97)*L.head/k,scenicSide:true};
-  drawScene(p,view);
-  p.globalCompositeOperation='destination-in';
-  const mask=p.createLinearGradient(0,0,720,0);
-  mask.addColorStop(0,'black');mask.addColorStop(.56,'black');mask.addColorStop(.77,'#000b');mask.addColorStop(.91,'#0002');mask.addColorStop(1,'transparent');
-  p.fillStyle=mask;p.fillRect(0,0,720,H/k);
-  if(vignetteCache.size>=6)vignetteCache.delete(vignetteCache.keys().next().value);
-  vignetteCache.set(id,t)
- }
- g.save();if(flip){g.translate(720,0);g.scale(-1,1)}
- g.drawImage(vignetteCache.get(id),0,0,sw,H);g.restore()
+// When the body uses both columns, shade only the lines that cross the bright sky.
+// The background stays luminous elsewhere, including when the card has no copy.
+function skyShade(g,L,idx){
+ const {head,j,s,W}=L;
+ if(!j||L.hasHeading)return;
+ const cool=isDeep(s.theme),sky=head*(cool?.63:1.16);
+ const ink=placeRows(L,L.pages[idx]).map(r=>r.ink).filter(b=>b.top<sky);
+ if(!ink.length)return;
+ const src=sunSource(L),sun=(L.flip?1-src:src)*W;
+ const left=Math.min(...ink.map(b=>b.left)),right=Math.max(...ink.map(b=>b.right));
+ const x=(left+right)*.5,y=(ink[0].top+ink.at(-1).bottom)*.5;
+ const rx=(right-left)*.5+138,ry=(ink.at(-1).bottom-ink[0].top)*.5+91;
+ const overSun=!cool&&ink.some(b=>sun>b.left-12&&sun<b.right+12);
+ const strength=(overSun?.58:.35)*(1-smooth((ink[0].top/sky-.67)/.33));
+ g.save();g.translate(x,y);g.scale(rx,ry);
+ const shade=g.createRadialGradient(0,0,0,0,0,1),inkColor=cool?'#03141e':'#180e10';
+ for(const [at,a] of [[0,1],[.37,.90],[.59,.60],[.80,.19],[1,0]])shade.addColorStop(at,hexA(inkColor,a*strength));
+ g.fillStyle=shade;g.fillRect(-1,-1,2,2);g.restore()
 }
-function backdrop(g,L){
+function backdrop(g,L,idx=0){
  const {o,s,f,W,H}=L;
- if(s.bgmode==='theme'||(s.bgmode==='image'&&!o.bg))scenic(g,L);
+ const theme=s.bgmode==='theme'||(s.bgmode==='image'&&!o.bg);
+ if(theme)g.drawImage(landscape(L,g.canvas.width),0,0,W,H);
  else{
   let grad=f.bgC1;
   if(s.bgmode==='linear'){const a=+f.bgAng*Math.PI/180,c=Math.cos(a),si=Math.sin(a),len=(Math.abs(W*si)+Math.abs(H*c))*.5;
@@ -1749,20 +1796,13 @@ function backdrop(g,L){
   g.fillStyle=grad;g.fillRect(0,0,W,H);
   if(s.bgmode==='image'){g.save();g.globalAlpha=f.bgOpacityIn/100;crop(g,imgFor(o.bg),0,0,W,H,f.bgX/100,f.bgY/100,f.bgZ/100);g.restore()}
  }
- // Fade only the reflected band underneath a low, wide title.
- if(L.split&&L.j&&s.bgmode==='theme'&&!isDeep(s.theme)&&L.lines.length){
-  const horizon=L.head*.89*1.22*.616;
-  const upper=L.titleTop-horizon;
-  if(upper<.32*L.head){
-   const coverage=clamp(1-upper/(.32*L.head),0,1);
-   const k=H/405;
-   g.save();g.beginPath();g.rect(0,horizon,W,H-horizon);g.clip();
-   glow(g,L.flip?W-150:150,L.titleTop+14*k,202,95*k,'#021622',.79*coverage);
-   g.restore()
-  }
+ if(theme)skyShade(g,L,idx);
+ if(L.columns&&theme){
+  const x=(L.tx1+L.tx2)/2,y=(L.titleTop+L.titleBottom)/2;
+  glow(g,x,y,(L.tx2-L.tx1)*.99,(L.titleBottom-L.titleTop)*.61+H*.135,L.j?'#03131e':'#090b12',.54)
  }
  if(s.bgmode==='image'&&+f.copyShade>0){
-  const gr=L.split?g.createLinearGradient(L.flip?W:0,0,L.flip?0:W,0):g.createLinearGradient(0,0,0,H);gr.addColorStop(0,hexA('#030508',f.copyShade/150));gr.addColorStop(.26,hexA('#05080b',f.copyShade/100));gr.addColorStop(1,hexA('#030508',f.copyShade/112));
+  const gr=L.columns?g.createLinearGradient(L.flip?W:0,0,L.flip?0:W,0):g.createLinearGradient(0,0,0,H);gr.addColorStop(0,hexA('#030508',f.copyShade/150));gr.addColorStop(.26,hexA('#05080b',f.copyShade/100));gr.addColorStop(1,hexA('#030508',f.copyShade/112));
   g.fillStyle=gr;g.fillRect(0,0,W,H)
  }
  if(+f.shadeIn>0){g.fillStyle=hexA('#000000',+f.shadeIn/100);g.fillRect(0,0,W,H)}
@@ -1772,19 +1812,14 @@ function backdrop(g,L){
 function marginArt(L,idx){
  const {s,W,H,u,foot,f,split,flip,on,j}=L,out=[];
  const avoid=[...L.headerInk,...placeRows(L,L.pages[idx]).map(r=>r.ink)];
- if(L.show){
-  const w=L.side?f.stillWidth*7.2:L.R-L.X,h=L.side?L.end-L.top:L.band;
-  const left=clamp(L.side?L.R+12+f.stillX*7.2:L.X,0,W-w);
-  const top=clamp(L.side?L.top+f.stillY*H/100:L.top-h-12,0,H-h);
-  avoid.push({left,top,right:left+w,bottom:top+h})
- }
+ if(L.photo)avoid.push(L.photo);
  const within=(b,dx=7,dy=5)=>b.top>Math.max(25,split?H*.36:L.bodyY-5)&&b.left>=34&&b.right<=W-34&&b.bottom<=foot-Math.max(17,21*u)&&
    !avoid.some(v=>v.left<b.right+dx&&v.right>b.left-dx&&v.top<b.bottom+dy&&v.bottom>b.top-dy);
  const store=(part,box)=>{out.push({...part,box});avoid.push(box)};
  if(!j&&on('flora')){
   for(const dir of [1,-1]){
    if(s.flowerside===(dir===1?'right':'left'))continue;
-   const size=(split&&(dir===1?!flip:flip)?L.titleFlower:L.flowerScale)*(dir===-1&&s.flowerside==='both'?.85:1);
+   const size=(L.columns&&(dir===1?!flip:flip)?L.titleFlower:L.flowerScale)*(dir===-1&&s.flowerside==='both'?.85:1);
    const origin=24+Number(f.flowerInset),y=L.flowerBase;
    const bouquet=(type,inset,scale,yy)=>{
     const x=dir===1?inset:W-inset,single=type==='sprig';
@@ -1829,7 +1864,7 @@ function marginArt(L,idx){
 function accentArt(g,L,idx){
  const {j,s,f,dc,on,u}=L;
  g.save();g.globalAlpha*=L.fade;
- scenic(g,L,true);
+ heavens(g,L);if(j)water(g,L);
  const r=rand(928);
  for(const m of L.margin){
   g.save();
@@ -1884,18 +1919,18 @@ function tideRule(g,L){
 function drawBanner(g,L,layer,idx){
  const {W,H,X,R,tx1,tx2,titleY,subY,divY,tw,f,s,u,ac,j,tsize,ssize,foot,pages,split,divider}=L,is=k=>layer==='all'||k===layer;
  const spot=k=>k==='center'?(tx1+tx2)/2:k==='right'?tx2:tx1;
- if(is('outTitle')||is('outSub')){
+ if(L.hasHeading&&(is('outTitle')||is('outSub'))){
   g.save();
   g.shadowColor=s.glow==='on'?ac:'#040b17b8';g.shadowBlur=(s.glow==='on'?7:5)*g.getTransform().a;
   if(is('outTitle'))L.lines.forEach((t,i)=>atText(g,t,spot(s.align),titleY+i*L.step,tw,tsize,family(f.titleFontIn),f.textIn,s.align,-.036*tsize));
-  if(is('outSub'))atText(g,f.subIn.trim(),spot(s.subalign),subY,tw,ssize,mono,ac,s.subalign,1.6,false,.98);
+  if(is('outSub'))atText(g,L.subtitle,spot(s.subalign),subY,tw,ssize,mono,ac,s.subalign,1.6,false,.98);
   g.restore()
  }
- const showRule=is('rule')&&s.rule==='on'&&(L.lines.length||f.subIn.trim());
+ const showRule=is('rule')&&s.rule==='on'&&L.hasHeading;
  if(showRule&&j&&L.crest&&L.crest.kind!=='classic')tideRule(g,L);
  else if(showRule){
-  const span=split?(L.end-Math.max(31,45*u))/2:(tx2-tx1)/2,sz=clamp(u+.16,.65,1);
-  g.save();g.translate(split?divider:W/2,split?L.end-span:divY);
+  const span=split?Math.min(H/2-Math.max(31,45*u),L.end-H/2):(tx2-tx1)/2,sz=clamp(u+.16,.65,1);
+  g.save();g.translate(split?divider:W/2,split?H/2:divY);
   for(const sign of [-1,1]){
    const x=split?0:span*sign,y=split?span*sign:0,off=sign*23*sz;
    const gr=g.createLinearGradient(x,y,0,0);gr.addColorStop(0,hexA(ac,.07));gr.addColorStop(.7,hexA(ac,.56));gr.addColorStop(1,hexA(ac,.85));
@@ -1924,13 +1959,52 @@ function drawLogo(g,L){
  const w=f.logoWidth*7.2,h=H*f.logoHeight/100,sc=Math.min(w/im.width,h/im.height);
  g.save();g.globalAlpha=f.logoOpacity/100;g.drawImage(im,Math.min(W-w,f.logoLeft*7.2),Math.min(H-h,H*f.logoTop/100)+(h-im.height*sc)/2,im.width*sc,im.height*sc);g.restore()
 }
+// Work on a transparent crop at the output resolution. Only the edges fade
+// into the actual pixels behind the photo, including on a transparent export.
+function blendedStill(g,pic,L){
+ const {photo:{w,h},f,side,ac}=L;
+ const m=g.getTransform(),W=Math.max(1,Math.round(w*m.a)),H=Math.max(1,Math.round(h*m.d));
+ const key=[W,H,f.focusX,f.photoY,side,ac].join('/');
+ if(stillImage?.source===pic&&stillImage.key===key)return stillImage.canvas;
+ const canvas=tempCanvas(W,H),ctx=canvas.getContext('2d');
+ ctx.imageSmoothingQuality='high';
+ crop(ctx,pic,0,0,W,H,f.focusX/100,f.photoY/100);
+ const short=Math.min(W,H);
+ const ax=Math.min(.24,.10+short/W*.105),ay=Math.min(.24,.11+short/H*.105);
+ const ramp=(vertical,edge,tint)=>{
+  const gr=ctx.createLinearGradient(0,0,vertical?0:W,vertical?H:0);
+  const samples=tint?[[0,.18],[.42,.12],[1,0]]:[[0,0],[.16,.055],[.40,.34],[.63,.71],[.84,.95],[1,1]];
+  for(const [position,alpha] of samples){
+   const col=hexA(tint?ac:'#000000',alpha),d=position*edge;
+   gr.addColorStop(d,col);gr.addColorStop(1-d,col)
+  }
+  ctx.fillStyle=gr;ctx.fillRect(0,0,W,H)
+ };
+ // An accent-coloured rim vanishes before the middle, leaving the subject clear.
+ ctx.globalCompositeOperation='source-atop';
+ ramp(false,ax*1.28,true);ramp(true,ay*1.28,true);
+ ctx.globalCompositeOperation='destination-in';
+ ramp(false,ax,false);ramp(true,ay,false);
+ // Release the corners into the scene a little earlier than the straight edges.
+ ctx.save();ctx.translate(W/2,H/2);ctx.scale(W/2,H/2);
+ const vignette=ctx.createRadialGradient(0,0,0,0,0,1.31);
+ for(const [at,alpha] of [[0,1],[.54,1],[.7,.96],[.81,.67],[.93,.12],[1,0]])vignette.addColorStop(at,hexA('#000000',alpha));
+ ctx.fillStyle=vignette;ctx.fillRect(-1,-1,2,2);ctx.restore();
+ stillImage={source:pic,key,canvas};
+ return canvas
+}
 function still(g,L){
- const {o,f,s,X,R,pad,band,head,top,end,j,ac}=L,im=imgFor(o.still);if(!im)return;
- stillImage=im;const pic=finishedStill(),w=L.side?f.stillWidth*7.2:R-X,h=L.side?end-top:band;
- if(w<5||h<5)return;
- const x=clamp(L.side?R+12+f.stillX*7.2:X,0,720-w);
- const y=clamp(L.side?top+f.stillY*L.H/100:top-band-12,0,L.H-h);
- g.save();g.strokeStyle=hexA(ac,.7);g.lineWidth=1;g.strokeRect(x,y,w,h);crop(g,pic,x+3,y+3,w-6,h-6,f.focusX/100,f.photoY/100);g.restore()
+ const {o,f,ac,photo}=L,im=imgFor(o.still);
+ if(!im||!photo||photo.w<6||photo.h<6)return;
+ const {left:x,top:y,w,h}=photo,pic=finishedStill(im,f);
+ g.save();
+ if(f.stillEdge==='frame'){
+  g.strokeStyle=hexA(ac,.7);g.lineWidth=1;g.strokeRect(x,y,w,h);
+  crop(g,pic,x+3,y+3,w-6,h-6,f.focusX/100,f.photoY/100)
+ }else if(f.stillEdge==='plain'){
+  crop(g,pic,x,y,w,h,f.focusX/100,f.photoY/100)
+ }else g.drawImage(blendedStill(g,pic,L),x,y,w,h);
+ g.restore()
 }
 function stamp(g,L){
  const {o,f,s,W,H,ac}=L,[x,y]=({br:[.76,.81],center:[.5,.5],tr:[.76,.19],tl:[.24,.19],bl:[.24,.81]})[s.stamppos]||[.5,.5],sz=f.stampSize/100,t=f.stampIn.trim(),im=imgFor(o.stamp);
@@ -1948,7 +2022,7 @@ function render(canvas,L,idx,layer='all'){
  const g=canvas.getContext('2d'),{W,H,o,j,s}=L,all=layer==='all',yes=k=>all||layer===k;
  g.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);g.clearRect(0,0,W,H);
  g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
- if(yes('background'))backdrop(g,L);
+ if(yes('background'))backdrop(g,L,idx);
  if(yes('decoration')||yes('frame'))L.margin=marginArt(L,idx);
  if(yes('decoration'))accentArt(g,L,idx);
  if(yes('frame')){g.save();g.globalAlpha=L.fade;framing(g,L);g.restore()}
@@ -1977,6 +2051,7 @@ function merge(base,o){
  for(let k of ['bg','still','logo','stamp'])if(typeof o[k]==='string')n[k]=o[k].startsWith('data:image/')?o[k]:'';
  if(o.stk&&Array.isArray(o.stk))n.stk=o.stk.filter(i=>i&&typeof i.c==='string').map((i,k)=>({...i,id:Number(i.id)||Date.now()+k}));
  if(o.S?.align&&!o.S.subalign)n.S.subalign=o.S.align;
+ if(o.S&&o.f&&o.S.heading==null&&(o.S.headerMode||o.f.titleIn!=null))n.S.heading='on';
  // Old presets described their composition using the sky height and inset.
  if(!['wide','classic'].includes(o.S?.headerMode)&&(o.f?.headRoom!=null||o.f?.paddingIn!=null)){
   n.S.headerMode=(+n.f.headRoom===33&&+n.f.paddingIn===5||n.S.align==='center'&&+n.f.headRoom>=28)?'classic':'wide'
@@ -2145,7 +2220,8 @@ function useHeader(mode){
   S.ratio=S.returnRatio;S.returnRatio='';zoom=1
  }
  S.headerMode=center?'classic':'wide';
- S.align=S.subalign=center?'center':'left';
+ S.align=S.subalign=(center||split)?'center':'left';
+ if(split)fieldSet($('titleGapIn'),10);
  fieldSet($('headRoom'),center?33:20);fieldSet($('paddingIn'),center?5:2);
  const [a,b]=ratioParts();
  S.landscape=split?'split':(center||a/b>1.09)?'stack':'auto';
@@ -2252,7 +2328,7 @@ function fillOptions(id,arr){
  if(arr.some(([k])=>k===old))select.value=old
 }
 function layers(){
- const arr=Object.entries(supportedLayers);
+ const arr=Object.entries(supportedLayers).filter(([k])=>S.heading!=='off'||!['outTitle','outSub','rule'].includes(k));
  stickers.forEach((s,i)=>arr.push(['stk-'+s.id,'스티커 '+(i+1)]));fillOptions('layerChoice',arr)
 }
 function exportPresets(all){
@@ -2469,6 +2545,11 @@ function prepareControls(){
 }
 function showOptions(){
  const mode=S.bgmode,has=k=>S.overlay.split(',').includes(k);
+ const hidden=S.heading==='off';
+ $('showHeading').checked=!hidden;
+ $('headingFields').hidden=hidden;
+ $('ruleBtns').parentElement.hidden=hidden;
+ for(const b of all('[data-overlay="titleAnchor"],[data-overlay="quartzSky"]'))b.hidden=hidden;
  $('justifyTip').hidden=S.bodyalign!=='justify';
  $('themeSelector').hidden=mode!=='theme';
  $('photoInput').hidden=mode!=='image';
@@ -2481,19 +2562,19 @@ function showOptions(){
  $('stickerTools').hidden=!activeSticker();
  $('stampClear').hidden=!images.stamp;
  $('flowerTools').hidden=!has('flora');
- $('anchorSize').closest('.numberRow').hidden=pair!=='j'||!has('titleAnchor');
+ $('anchorSize').closest('.numberRow').hidden=hidden||pair!=='j'||!has('titleAnchor');
  $('talkerPx').closest('.numberRow').hidden=v('speakerScale')!=='custom';
  $('decorInk').hidden=S.decor!=='custom';
  const tall=v('stillLayout')==='portrait';
  for(const id of ['stillWidth','stillX','stillY'])$(id).closest('.numberRow').hidden=!tall;
  $('stillBand').closest('.numberRow').hidden=tall;
  $('finishAmount').closest('.numberRow').hidden=v('photoFinish')==='none';
- $('ruleGap').closest('.numberRow').hidden=S.rule!=='on';
+ $('ruleGap').closest('.numberRow').hidden=hidden||S.rule!=='on';
  $('clearBg').hidden=!images.bg;
  $('bgMsg').textContent=images.bg?'배경 사진을 바꿔도 문구와 장식은 그대로 남아요.':'사진을 선택하거나 여기로 끌어다 놓으세요.';
 }
 function showLayout(l){
- $('landOptions').hidden=!l.horizontal;
+ $('landOptions').hidden=!l.horizontal||S.heading==='off';
  $('autoLayout').checked=S.landscape==='auto';
  const header=l.composition;
  for(const b of all('[data-header]')){
@@ -2604,6 +2685,10 @@ $('quickRatio').add(new Option('직접 입력','custom'));
 $('quickRatio').onchange=e=>{
  if(e.target.value==='custom'){setTab('export');jump($('ratioW').closest('details'));syncRatioUI();return}
  flush();S.returnRatio='';S.ratio=e.target.value;zoom=1;page=0;syncBtns();changed(true)
+};
+$('showHeading').onchange=e=>{
+ flush();S.heading=e.target.checked?'on':'off';
+ page=0;syncBtns();changed(true)
 };
 $('autoLayout').onchange=e=>{
  flush();S.landscape=e.target.checked?'auto':curPlan.split?'split':'stack';
